@@ -1,5 +1,6 @@
 import { ArrowLeft, ListVideo, LoaderCircle, RotateCcw, TriangleAlert } from 'lucide-react';
 import { strings } from '@/lib/strings';
+import { PlayerIcon } from './player-motion';
 
 export interface PlayerStageProps {
   mode: 'resolving' | 'failed';
@@ -66,7 +67,7 @@ export function PlayerStage({
           {failed ? (
             <div role="alert" className="mt-6">
               <span className="mx-auto grid size-12 place-items-center rounded-full border border-media-border bg-media-scrim text-[var(--danger)]">
-                <TriangleAlert size={22} aria-hidden="true" />
+                <PlayerIcon icon={TriangleAlert} size={22} press="none" />
               </span>
               <p className="mt-3 text-body-strong font-semibold text-media-ink">
                 {sourceLabel ? strings.title.playbackUnavailableTitle : strings.title.noSourceWorked}
@@ -82,19 +83,24 @@ export function PlayerStage({
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 {onRetry ? (
                   <button type="button" onClick={onRetry} className={PRIMARY_ACTION}>
-                    <RotateCcw size={14} aria-hidden="true" />
+                    <PlayerIcon icon={RotateCcw} size={14} press="back" />
                     {strings.title.tryAgain}
                   </button>
                 ) : null}
                 {onChooseSource ? (
                   <button type="button" onClick={onChooseSource} className={SECONDARY_ACTION}>
-                    <ListVideo size={14} aria-hidden="true" />
+                    <PlayerIcon icon={ListVideo} size={14} />
                     {strings.title.chooseServer}
                   </button>
                 ) : null}
                 {onBack ? (
                   <button type="button" onClick={onBack} className={SECONDARY_ACTION}>
-                    <ArrowLeft size={14} aria-hidden="true" className="rtl:rotate-180" />
+                    <PlayerIcon
+                      icon={ArrowLeft}
+                      size={14}
+                      press="back"
+                      className="rtl:rotate-180"
+                    />
                     {strings.title.backToTitle}
                   </button>
                 ) : null}
@@ -103,7 +109,7 @@ export function PlayerStage({
           ) : (
             <div role="status" aria-live="polite" className="mt-6">
               <span className="mx-auto grid size-12 place-items-center rounded-full border border-media-border bg-media-scrim text-media-ink-muted">
-                <LoaderCircle size={22} aria-hidden="true" className="animate-spin" />
+                <PlayerIcon icon={LoaderCircle} size={22} press="none" className="animate-spin" />
               </span>
               <p className="mt-3 text-small text-media-ink-muted">{status}</p>
 
@@ -115,7 +121,7 @@ export function PlayerStage({
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     {onChooseSource ? (
                       <button type="button" onClick={onChooseSource} className={SECONDARY_ACTION}>
-                        <ListVideo size={14} aria-hidden="true" />
+                        <PlayerIcon icon={ListVideo} size={14} />
                         {strings.title.chooseServer}
                       </button>
                     ) : null}

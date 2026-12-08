@@ -36,6 +36,7 @@ import {
 } from '@/lib/playback/player-preferences';
 import { PlayerControls } from './player-controls';
 import { PlayerMobileDeck } from './player-mobile-deck';
+import { PlayerIcon, PlayerPlayPause } from './player-motion';
 import { PlayerSettingsMenu } from './player-settings-menu';
 import { PlayerSubtitlesPanel } from './player-subtitles-panel';
 import { useSmallPlayer } from './use-small-player';
@@ -1976,7 +1977,12 @@ export function NativePlayer({
               aria-hidden="true"
               className="flex items-center gap-2 rounded-full border border-media-border bg-media-scrim px-4 py-2 text-small font-medium tabular-nums text-media-ink-muted backdrop-blur"
             >
-              <Captions size={15} className="text-media-ink-faint" />
+              <PlayerIcon
+                icon={Captions}
+                size={15}
+                press="none"
+                className="text-media-ink-faint"
+              />
               <span className="font-normal text-media-ink-faint">{strings.subtitles.offset}</span>
               <span className="text-media-ink">{formatSubtitleOffset(subtitles.offsetMs)}</span>
             </span>
@@ -1984,7 +1990,12 @@ export function NativePlayer({
           {syncNoticeText ? (
             <span className="flex max-w-[min(90vw,560px)] flex-col items-center gap-0.5 rounded-2xl border border-media-border bg-media-scrim px-4 py-2 text-center text-small backdrop-blur">
               <span className="flex items-center gap-2 font-medium text-media-ink">
-                <Captions size={15} className="text-media-ink-faint" />
+                <PlayerIcon
+                  icon={Captions}
+                  size={15}
+                  press="none"
+                  className="text-media-ink-faint"
+                />
                 {syncNoticeText.title}
               </span>
               {syncNoticeText.detail ? (
@@ -2057,7 +2068,7 @@ export function NativePlayer({
       {(!ready || waiting) && !failed ? (
         <div className="pointer-events-none absolute inset-0 grid place-items-center">
           <span className="flex items-center gap-2 rounded-full border border-media-border bg-media-scrim px-3 py-1.5 text-small text-media-ink-muted backdrop-blur">
-            <LoaderCircle size={14} aria-hidden="true" className="animate-spin" />
+            <PlayerIcon icon={LoaderCircle} size={14} press="none" className="animate-spin" />
             {strings.title.buffering}
           </span>
         </div>
@@ -2070,7 +2081,7 @@ export function NativePlayer({
           className="pointer-events-none absolute inset-0 z-raised grid place-items-center"
         >
           <span className="grid size-16 place-items-center rounded-full bg-media-scrim text-media-ink shadow-lg backdrop-blur">
-            <Play size={28} aria-hidden="true" fill="currentColor" className="ml-1" />
+            <PlayerPlayPause playing={false} size={28} className="ml-1" />
           </span>
         </div>
       ) : null}
@@ -2096,7 +2107,7 @@ export function NativePlayer({
               }}
               className="mt-3 inline-flex items-center gap-2 rounded-full border border-media-border-strong bg-media-ink/5 px-3 py-1.5 text-small text-media-ink-muted hover:bg-media-ink/10"
             >
-              <RotateCcw size={13} aria-hidden="true" />
+              <PlayerIcon icon={RotateCcw} size={13} press="back" />
               {strings.title.playerRetry}
             </button>
           </div>
@@ -2130,7 +2141,7 @@ export function NativePlayer({
                   }}
                   className="inline-flex h-control-md items-center gap-2 rounded-full bg-media-ink px-4 text-small font-semibold text-media-surface hover:opacity-90"
                 >
-                  <Play size={14} aria-hidden="true" fill="currentColor" />
+                  <PlayerIcon icon={Play} size={14} fill="currentColor" />
                   {strings.title.playNext}
                 </button>
                 <button
@@ -2282,7 +2293,7 @@ export function NativePlayer({
                 onClick={() => setHelpOpen(false)}
                 className="grid size-8 place-items-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
               >
-                <X size={16} aria-hidden="true" />
+                <PlayerIcon icon={X} size={16} />
               </button>
             </div>
             <div className="grid max-h-[60vh] gap-3 overflow-y-auto px-4 py-3 text-small">

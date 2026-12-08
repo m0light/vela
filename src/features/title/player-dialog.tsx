@@ -20,6 +20,7 @@ import { useProgressList } from '@/features/library/use-library';
 import { normalizeEmbedHost, vidlinkEmbedUrl } from '@/lib/utils/vidlink';
 import { NativePlayer } from './native-player';
 import type { NativePlayerHandle } from './native-player';
+import { PlayerIcon } from './player-motion';
 import { PlayerStage } from './player-stage';
 import { PlayerSidePanel } from './player-panel';
 import { usePlaybackSession } from './use-playback-session';
@@ -574,7 +575,12 @@ export function PlayerButton({
                       aria-label={strings.actions.close}
                       className={mobileChromeButton}
                     >
-                      <ArrowLeft size={18} aria-hidden="true" className="rtl:rotate-180" />
+                      <PlayerIcon
+                        icon={ArrowLeft}
+                        size={18}
+                        press="back"
+                        className="rtl:rotate-180"
+                      />
                     </button>
                   </DialogPrimitive.Close>
 
@@ -617,7 +623,7 @@ export function PlayerButton({
                     onClick={() => setPanelOpen((value) => !value)}
                     className={mobileChromeButton}
                   >
-                    <ListVideo size={17} aria-hidden="true" />
+                    <PlayerIcon icon={ListVideo} size={17} />
                   </button>
                 </>
               ) : (
@@ -628,7 +634,12 @@ export function PlayerButton({
                       aria-label={strings.actions.close}
                       className="mt-0.5 grid size-control-md shrink-0 place-items-center rounded-full border border-media-border bg-media-scrim text-media-ink backdrop-blur transition-colors hover:bg-media-ink/15"
                     >
-                      <ArrowLeft size={18} aria-hidden="true" className="rtl:rotate-180" />
+                      <PlayerIcon
+                        icon={ArrowLeft}
+                        size={18}
+                        press="back"
+                        className="rtl:rotate-180"
+                      />
                     </button>
                   </DialogPrimitive.Close>
 
@@ -677,7 +688,7 @@ export function PlayerButton({
                       onClick={() => setPanelOpen((value) => !value)}
                       className="inline-flex h-9 items-center gap-2 rounded-full border border-media-border bg-media-scrim px-3 text-caption font-semibold text-media-ink-muted backdrop-blur transition-colors hover:bg-media-ink/10 hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink"
                     >
-                      <ListVideo size={16} aria-hidden="true" />
+                      <PlayerIcon icon={ListVideo} size={16} />
                       <span>{panelLabel}</span>
                     </button>
                   </div>
@@ -725,7 +736,8 @@ export function PlayerButton({
                   <p className="text-small text-media-ink-muted">{strings.title.playerSlow}</p>
                   <div className="mt-4 flex flex-wrap justify-center gap-2">
                     <Button size="sm" variant="secondary" onClick={retry}>
-                      <RotateCcw size={14} aria-hidden="true" /> {strings.title.playerRetry}
+                      <PlayerIcon icon={RotateCcw} size={14} press="back" />{' '}
+                      {strings.title.playerRetry}
                     </Button>
                     <Button
                       size="sm"

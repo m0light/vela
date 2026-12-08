@@ -64,4 +64,13 @@ describe('PlayerStage', () => {
       screen.getByText(`${strings.title.source}: Wattson`),
     ).toBeInTheDocument();
   });
+
+  it('puts the retry glyph inside the reactive icon frame', () => {
+    renderWithProviders(
+      <PlayerStage mode="failed" title="Fight Club" sourceLabel="Wattson" onRetry={vi.fn()} />,
+    );
+
+    const retry = screen.getByRole('button', { name: strings.title.tryAgain });
+    expect(retry.querySelector('.vela-player-icon')).not.toBeNull();
+  });
 });
