@@ -204,7 +204,7 @@ export default function HomePage(): React.JSX.Element {
   const catalogLoadingEmpty = catalogLoading && rails.every((rail) => rail.items.length === 0);
 
   return (
-    <section aria-label={strings.nav.home} className="mx-auto w-full max-w-content">
+    <section aria-label={strings.nav.home} className="-mt-topbar mx-auto w-full max-w-content">
       <h1 className="sr-only">{strings.nav.home}</h1>
 
       {catalogLoadingEmpty ? (

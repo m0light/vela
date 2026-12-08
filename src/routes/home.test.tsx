@@ -128,6 +128,14 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('runs the hero up under the app header', async () => {
+    catalogHandlers();
+    renderWithProviders(<HomePage />);
+
+    const page = await screen.findByRole('region', { name: strings.nav.home });
+    expect(page).toHaveClass('-mt-topbar');
+  });
+
   it('pauses the carousel and saves the hero title to My List', async () => {
     vi.stubEnv('VELA_TMDB_READ_TOKEN', 'test-token');
     vi.stubEnv('VELA_TMDB_API_KEY', '');

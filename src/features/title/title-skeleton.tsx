@@ -23,7 +23,7 @@ export function TitleSkeleton({
     <div className="mx-auto w-full max-w-content" aria-busy="true">
       <header
         ref={poster.stageRef}
-        className="bleed-page relative isolate overflow-hidden bg-media-deep text-media-ink"
+        className="-mt-topbar bleed-page relative isolate overflow-hidden bg-media-deep text-media-ink"
       >
         <div
           aria-hidden="true"

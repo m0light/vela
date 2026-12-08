@@ -87,6 +87,18 @@ describe('AppShell', () => {
     expect(header).toHaveClass('bg-surface/55');
   });
 
+  it('lays the header over the scroll region', async () => {
+    renderShell();
+    await screen.findByText('Home content');
+    const main = document.getElementById('main-content');
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (!main) throw new Error('main-content missing');
+    if (!header) throw new Error('header missing');
+
+    expect(main).toHaveClass('pt-topbar');
+    expect(main.contains(header)).toBe(false);
+  });
+
   it('restores a page scroll position after navigating back', async () => {
     const user = userEvent.setup();
     renderShell(createTestPlatform(), '/scroll-test');

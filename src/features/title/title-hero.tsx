@@ -249,7 +249,7 @@ export function TitleHero({
   return (
     <header
       ref={posterTransition.stageRef}
-      className="bleed-page relative isolate overflow-hidden bg-media-deep text-media-ink"
+      className="-mt-topbar bleed-page relative isolate overflow-hidden bg-media-deep text-media-ink"
     >
       <div aria-hidden="true" className="title-backdrop-settle absolute inset-0">
         {detail.backdropPath ? (
