@@ -112,7 +112,7 @@ export function AppShell(): React.JSX.Element {
           ref={mainRef}
           id="main-content"
           tabIndex={-1}
-          className="min-h-0 flex-1 overflow-y-auto px-page pt-topbar pb-20 focus:outline-none"
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-page pt-topbar pb-20 focus:outline-none"
         >
           <Outlet />
         </main>

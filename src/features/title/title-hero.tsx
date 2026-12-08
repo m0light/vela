@@ -269,7 +269,7 @@ export function TitleHero({
         <div className="absolute inset-0 media-scrim-bottom" />
       </div>
 
-      <div className="relative flex min-h-[clamp(500px,64vh,720px)] flex-col justify-end px-page pb-10 pt-24 sm:pb-12">
+      <div className="relative flex min-h-[clamp(500px,64vh,720px)] flex-col justify-end px-5 pb-10 pt-24 sm:px-6 sm:pb-12 md:px-8">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:gap-6 lg:gap-9">
           <div
             ref={posterTransition.posterRef}

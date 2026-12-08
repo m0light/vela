@@ -38,9 +38,9 @@ function useColumns(): number {
 function estimateRowHeight(columns: number): number {
   if (typeof window === 'undefined') return 480;
   const viewport = window.innerWidth;
-  // Matches the shell padding: px-4, sm:px-6, md:px-8.
-  const pagePadding = viewport >= 768 ? 64 : viewport >= 640 ? 48 : 32;
-  const width = Math.min(viewport - pagePadding, 1800);
+  // 2 × --page-gutter: 20px, 24px from sm, 32px from md. Keep in step with tokens.css.
+  const pagePadding = viewport >= 768 ? 64 : viewport >= 640 ? 48 : 40;
+  const width = Math.max(0, viewport - pagePadding);
   const cardWidth = Math.max(0, (width - (columns - 1) * 16) / columns);
   return Math.round(cardWidth * 1.5 + CAPTION_HEIGHT + ROW_GAP);
 }

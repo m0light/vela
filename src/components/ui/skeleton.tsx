@@ -35,16 +35,22 @@ function Cards({ count }: { count: number }): ReactNode {
 
 function RailSkeleton({ count }: { count: number }): ReactNode {
   return (
-    <div className="flex gap-4 overflow-hidden">
-      {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className={cn(
-            BLOCK,
-            'aspect-[2/3] w-[var(--layout-poster-sm)] shrink-0 sm:w-[var(--layout-poster-md)]',
-          )}
-        />
-      ))}
+    <div>
+      {/* Mirrors a real rail header so the shelf does not jump 60px on load. */}
+      <div className="mb-4 flex h-control-lg items-center">
+        <div className="h-7 w-44 rounded-full bg-bg-raised" />
+      </div>
+      <div className="flex gap-4 overflow-hidden">
+        {Array.from({ length: count }, (_, index) => (
+          <div
+            key={index}
+            className={cn(
+              BLOCK,
+              'aspect-[2/3] w-[var(--layout-poster-sm)] shrink-0 sm:w-[var(--layout-poster-md)]',
+            )}
+          />
+        ))}
+      </div>
     </div>
   );
 }

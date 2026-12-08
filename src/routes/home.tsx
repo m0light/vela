@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MediaCard } from '@/components/media/media-card';
 import { GenrePills } from '@/components/media/genre-pills';
-import { HeroCarousel, HERO_SLIDE_LIMIT } from '@/components/media/hero-carousel';
+import { HeroCarousel, HERO_HEIGHT, HERO_SLIDE_LIMIT } from '@/components/media/hero-carousel';
 import { Rail } from '@/components/media/rail';
 import { Button, Skeleton, toastError, toastSuccess } from '@/components/ui';
 import { useAnimeRail } from '@/features/anime/use-anime';
@@ -23,6 +23,7 @@ import { useTitleDetail } from '@/features/title/use-title';
 import { isComplete } from '@/lib/playback/progress';
 import { useSettings } from '@/lib/settings/use-settings';
 import { strings } from '@/lib/strings';
+import { cn } from '@/lib/utils/cn';
 import type { ContinueEntry } from '@/features/library/continue';
 import type { HistoryRow, ProgressRow } from '@/lib/db/types';
 
@@ -41,10 +42,12 @@ function ContinueRailSkeleton(): React.JSX.Element {
       role="status"
       aria-busy="true"
       aria-label={strings.home.continueWatching}
-      className="mt-4 mb-11"
+      className="mb-11"
     >
       <span className="sr-only">{strings.states.loading}</span>
-      <div className="mb-4 h-7 w-44 rounded-full bg-bg-raised" />
+      <div className="mb-4 flex h-control-lg items-center">
+        <div className="h-7 w-44 rounded-full bg-bg-raised" />
+      </div>
       <div className="flex gap-4 overflow-hidden">
         {Array.from({ length: 7 }, (_, index) => (
           <div key={index} className={CONTINUE_CARD_WIDTH}>
@@ -70,7 +73,7 @@ function ContinueRail({
   if (entries.length === 0) return isLoading ? <ContinueRailSkeleton /> : null;
 
   return (
-    <div className="mt-4">
+    <div>
       <Rail title={strings.home.continueWatching} seeAllTo="/library?tab=continue">
         {entries.map((entry) => (
           <div key={entry.key} role="listitem" className={CONTINUE_CARD_WIDTH}>
@@ -210,95 +213,101 @@ export default function HomePage(): React.JSX.Element {
       {catalogLoadingEmpty ? (
         <div role="status" aria-busy="true" className="bleed-page">
           <span className="sr-only">{strings.states.loading}</span>
-          <Skeleton variant="hero" />
+          <div aria-hidden="true" className={cn('skeleton-shimmer w-full', HERO_HEIGHT)} />
         </div>
       ) : (
         <HeroCarousel items={featured} headingLevel="h2" />
       )}
 
-      {limited ? (
-        <div
-          role="status"
-          className="mt-6 mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3"
-        >
-          <span className="text-caption font-semibold text-text">{strings.home.limitedTitle}</span>
-          <p className="flex-1 text-small text-muted">{strings.home.limitedBody}</p>
-          <Link
-            to="/settings?tab=connections"
-            className="text-small font-medium text-text underline-offset-4 hover:underline"
+      {/* The hero is the only full-bleed band; every shelf below it keeps a
+          content inset so headings and first cards agree with the hero copy. */}
+      <div className="pt-8">
+        {limited ? (
+          <div
+            role="status"
+            className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3"
           >
-            {strings.home.addKey} →
-          </Link>
-        </div>
-      ) : mode === 'error' ? (
-        <div
-          role="alert"
-          className="mt-6 mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-warning/25 bg-warning/5 py-3"
-        >
-          <span className="text-caption font-semibold text-warning">
-            {strings.home.failedTitle}
-          </span>
-          <p className="flex-1 text-small text-muted">{strings.home.failedBody}</p>
-          <Button size="sm" variant="secondary" onClick={retry}>
-            {strings.actions.retry}
-          </Button>
-        </div>
-      ) : null}
+            <span className="text-caption font-semibold text-text">
+              {strings.home.limitedTitle}
+            </span>
+            <p className="flex-1 text-small text-muted">{strings.home.limitedBody}</p>
+            <Link
+              to="/settings?tab=connections"
+              className="text-small font-medium text-text underline-offset-4 hover:underline"
+            >
+              {strings.home.addKey} →
+            </Link>
+          </div>
+        ) : mode === 'error' ? (
+          <div
+            role="alert"
+            className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-warning/25 bg-warning/5 py-3"
+          >
+            <span className="text-caption font-semibold text-warning">
+              {strings.home.failedTitle}
+            </span>
+            <p className="flex-1 text-small text-muted">{strings.home.failedBody}</p>
+            <Button size="sm" variant="secondary" onClick={retry}>
+              {strings.actions.retry}
+            </Button>
+          </div>
+        ) : null}
 
-      <ContinueRail
-        entries={continueNow.entries}
-        isLoading={continueNow.isLoading}
-        onRemove={handleRemoveProgress}
-        removing={removeFromContinue.pending}
-      />
+        <ContinueRail
+          entries={continueNow.entries}
+          isLoading={continueNow.isLoading}
+          onRemove={handleRemoveProgress}
+          removing={removeFromContinue.pending}
+        />
 
-      {personal.title ? (
-        <Rail title={personal.title}>
-          {personal.items.map((item) => (
-            <div key={`${item.mediaType}-${item.id}`} role="listitem" className={CARD_WIDTH}>
-              <MediaCard item={item} />
-            </div>
-          ))}
-        </Rail>
-      ) : null}
-
-      {savedForLater.length > 0 ? (
-        <Rail title={strings.home.myList} seeAllTo="/library">
-          {savedForLater.slice(0, 12).map((row) => (
-            <div key={`${row.mediaType}-${row.tmdbId}`} role="listitem" className={CARD_WIDTH}>
-              <MediaCard item={libraryToSummary(row)} />
-            </div>
-          ))}
-        </Rail>
-      ) : null}
-
-      <GenrePills />
-
-      {catalogLoadingEmpty ? (
-        <div role="status" aria-busy="true" className="space-y-10">
-          <span className="sr-only">{strings.states.loading}</span>
-          <Skeleton variant="rail" count={7} />
-          <Skeleton variant="rail" count={7} />
-        </div>
-      ) : (
-        genericRails.map((rail) => (
-          <Rail key={rail.title} title={rail.title} seeAllTo={rail.seeAllTo}>
-            {rail.items.map((item) => (
+        {personal.title ? (
+          <Rail title={personal.title}>
+            {personal.items.map((item) => (
               <div key={`${item.mediaType}-${item.id}`} role="listitem" className={CARD_WIDTH}>
-                <MediaCard item={item} showSampleBadge={rail.isSample} />
+                <MediaCard item={item} />
               </div>
             ))}
           </Rail>
-        ))
-      )}
+        ) : null}
 
-      {recentHistory.length > 0 ? (
-        <Rail title={strings.home.recentlyViewed} seeAllTo="/library?tab=history">
-          {recentHistory.slice(0, 12).map((row) => (
-            <HistoryRailItem key={`${row.mediaType}-${row.tmdbId}`} row={row} />
-          ))}
-        </Rail>
-      ) : null}
+        {savedForLater.length > 0 ? (
+          <Rail title={strings.home.myList} seeAllTo="/library">
+            {savedForLater.slice(0, 12).map((row) => (
+              <div key={`${row.mediaType}-${row.tmdbId}`} role="listitem" className={CARD_WIDTH}>
+                <MediaCard item={libraryToSummary(row)} />
+              </div>
+            ))}
+          </Rail>
+        ) : null}
+
+        <GenrePills />
+
+        {catalogLoadingEmpty ? (
+          <div role="status" aria-busy="true" className="space-y-11">
+            <span className="sr-only">{strings.states.loading}</span>
+            <Skeleton variant="rail" count={7} />
+            <Skeleton variant="rail" count={7} />
+          </div>
+        ) : (
+          genericRails.map((rail) => (
+            <Rail key={rail.title} title={rail.title} seeAllTo={rail.seeAllTo}>
+              {rail.items.map((item) => (
+                <div key={`${item.mediaType}-${item.id}`} role="listitem" className={CARD_WIDTH}>
+                  <MediaCard item={item} showSampleBadge={rail.isSample} />
+                </div>
+              ))}
+            </Rail>
+          ))
+        )}
+
+        {recentHistory.length > 0 ? (
+          <Rail title={strings.home.recentlyViewed} seeAllTo="/library?tab=history">
+            {recentHistory.slice(0, 12).map((row) => (
+              <HistoryRailItem key={`${row.mediaType}-${row.tmdbId}`} row={row} />
+            ))}
+          </Rail>
+        ) : null}
+      </div>
     </section>
   );
 }

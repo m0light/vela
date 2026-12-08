@@ -190,7 +190,7 @@ export function MediaCard({
       mainLeft: (mainRect?.left ?? 0) + (main?.clientLeft ?? 0),
       mainWidth: main?.clientWidth ?? window.innerWidth,
       contentTop: mainRect?.top ?? 0,
-      gutter: pixelToken(rootStyle, '--page-gutter', 16),
+      gutter: pixelToken(rootStyle, '--page-gutter', 0),
       posterWidth: pixelToken(rootStyle, '--layout-poster-lg', 180),
       posterWidthLarge: pixelToken(rootStyle, '--layout-poster-xl', 220),
       posterWidthSmall: pixelToken(rootStyle, '--layout-poster-sm', 148),
@@ -360,7 +360,7 @@ export function MediaCard({
       <Link
         to={href}
         onClick={openTitleLink}
-        className="mt-2.5 block rounded-sm px-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+        className="mt-2.5 block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
       >
         <p className="flex items-center gap-1.5 text-caption font-medium text-[var(--text-muted)]">
           {watched ? (
@@ -393,7 +393,7 @@ export function MediaCard({
             </>
           )}
         </p>
-        <p className="mt-1 truncate text-body font-medium leading-5 text-[var(--text)] transition-colors group-hover:text-[var(--text)]">
+        <p className="mt-1 truncate text-body font-strong leading-5 text-[var(--text)] transition-colors group-hover:text-[var(--text)]">
           {item.title}
         </p>
       </Link>

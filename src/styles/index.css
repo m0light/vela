@@ -261,12 +261,16 @@ html[dir='rtl'] * {
   background-image: var(--media-scrim-bottom);
 }
 
+/* The page gutter: one inset shared by page content, page headers and the top
+ * bar. A display cutout may inset content further, so landscape phones stay
+ * usable. */
 @utility px-page {
-  padding-inline: var(--page-gutter);
+  padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+  padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
 }
 
 /* Full-bleed media bands: pull a child back out to the viewport edge while
- * its own content keeps the page gutter. Used for the cinematic heroes. */
+ * its own content keeps the page inset. */
 @utility bleed-page {
   margin-inline: calc(var(--page-gutter) * -1);
 }

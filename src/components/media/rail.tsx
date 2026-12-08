@@ -42,7 +42,7 @@ export function Rail({ title, children, seeAllTo }: RailProps): React.JSX.Elemen
   return (
     <section aria-label={title} className="mb-11">
       <header className="mb-4 flex items-center justify-between gap-4">
-        <h2 className="min-w-0 text-h3 font-semibold leading-7 text-text">{title}</h2>
+        <h2 className="min-w-0 text-h3 font-semibold text-text">{title}</h2>
         <div className="flex items-center gap-3">
           {seeAllTo ? (
             <Link

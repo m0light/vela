@@ -259,7 +259,7 @@
   --icon-xl: 20px;
   --icon-2xl: 24px;
 
-  --layout-content: 1800px;
+  --layout-content: none;
   --layout-dev: 1600px;
   --layout-settings: 1240px;
   --layout-reading: 65ch;
@@ -279,8 +279,10 @@
   --layout-poster-lg: 180px;
   --layout-poster-xl: 220px;
 
-  /* page gutter follows the app's px-4 → sm:px-6 → md:px-8 rhythm */
-  --page-gutter: 16px;
+  /* One horizontal inset for page content, page headers and the top bar.
+     Media bands pull back out to the edge with `bleed-page`; a display cutout
+     widens the safe-area side of `px-page` on top of this. */
+  --page-gutter: var(--space-5);
 
   /* ==========================================================================
    * 6. Focus, elevation and motion
@@ -336,18 +338,6 @@
   --opacity-muted: 0.7;
 }
 
-@media (min-width: 640px) {
-  :root {
-    --page-gutter: 24px;
-  }
-}
-
-@media (min-width: 768px) {
-  :root {
-    --page-gutter: 32px;
-  }
-}
-
 /* ==========================================================================
  * Light theme
  *
@@ -392,6 +382,19 @@ html[data-theme='light'] {
   --vela-shadow-card: 0 14px 30px rgb(13 14 16 / 0.12);
   --vela-shadow-pop: 0 28px 80px rgb(13 14 16 / 0.2);
   --vela-shadow-glow: 0 0 0 1px rgb(13 14 16 / 0.12), 0 0 30px rgb(13 14 16 / 0.08);
+}
+
+/* Page gutter steps match the page content inset: 20px → 24px (sm) → 32px (md). */
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: var(--space-6);
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: var(--space-8);
+  }
 }
 
 /* Reduced motion: transitions become instant and motion becomes opacity-only. */
