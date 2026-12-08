@@ -9,12 +9,14 @@ import {
   RotateCcw,
   RotateCw,
   Scaling,
+  Settings2,
   SkipBack,
   SkipForward,
   Timer,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PlayerIcon, PlayerIconFrame, PlayerPlayPause, PlayerStateIcon } from './player-motion';
+import { playerIconButton, playerPrimaryButton, playerTextButton } from './player-chrome';
 import {
   formatSubtitleDownloads,
   SubtitleOffsetBar,
@@ -43,7 +45,7 @@ export interface MobileAudioTrack {
 
 export type MobileQuality = number | 'auto';
 
-export type MobileDeckTab = 'captions' | 'quality' | 'audio' | 'speed' | 'sleep';
+export type MobileDeckTab = 'captions' | 'quality' | 'audio' | 'speed' | 'sleep' | 'display';
 
 export interface PlayerMobileDeckProps {
   clock: PlaybackClockSource;
@@ -78,15 +80,6 @@ export interface PlayerMobileDeckProps {
   onSleepChange: ((deadline: number | null, atEnd: boolean) => void) | undefined;
   onSheetOpenChange: (open: boolean) => void;
 }
-
-const DECK_CONTROL =
-  'grid shrink-0 place-items-center rounded-full text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink active:bg-media-ink/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink disabled:opacity-30';
-
-const CHIP =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-caption font-medium transition-colors';
-const CHIP_IDLE =
-  'border-media-border bg-media-ink/[0.05] text-media-ink-muted hover:bg-media-ink/10 hover:text-media-ink';
-const CHIP_ACTIVE = 'border-media-ink/45 bg-media-ink/15 text-media-ink';
 
 const SHEET_ROW =
   'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start transition-colors active:bg-media-ink/[0.06]';
@@ -460,6 +453,34 @@ function SpeedPanel({
   );
 }
 
+function DisplayPanel({
+  label,
+  onCycle,
+}: {
+  label: string;
+  onCycle: (() => void) | undefined;
+}): React.JSX.Element {
+  return (
+    <div className="px-2 pb-2">
+      <button
+        type="button"
+        data-testid="player-display-mode"
+        aria-label={`${strings.title.displayMode}: ${label}`}
+        onClick={onCycle}
+        className="flex w-full items-center gap-3 rounded-xl border border-media-border bg-media-ink/[0.03] p-3 text-start"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-media-ink/10">
+          <PlayerIcon icon={Scaling} size={18} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="text-body font-semibold">{strings.title.displayMode}</span>
+          <span className="mt-0.5 block text-caption text-media-ink-faint">{label}</span>
+        </span>
+      </button>
+    </div>
+  );
+}
+
 function SleepPanel({
   sleepDeadline,
   sleepAtEnd,
@@ -588,21 +609,20 @@ export function PlayerMobileDeck({
       ? activeCaption.language.slice(0, 2).toUpperCase()
       : 'CC'
     : strings.subtitles.off;
-  const qualityLevel = levels.find((level) => level.index === quality);
-  const qualityLabel =
-    quality === 'auto' ? strings.title.qualityAuto : (qualityLevel?.label ?? '—');
-  const audio = audioTracks.find((track) => track.index === audioTrack);
-  const audioCode = audio
-    ? audio.lang
-      ? audio.lang.slice(0, 2).toUpperCase()
-      : audio.label.slice(0, 2)
-    : '';
-  const sleepActive = Boolean(sleepDeadline) || sleepAtEnd;
   const displayModeLabel = playerDisplayModeLabel(displayMode);
 
   const tabs: { id: MobileDeckTab; label: string; icon: React.JSX.Element }[] = [
     { id: 'captions', label: 'CC', icon: <PlayerIcon icon={Captions} size={15} /> },
     { id: 'quality', label: strings.title.quality, icon: <PlayerIcon icon={Gauge} size={15} /> },
+    ...(onCycleDisplayMode
+      ? [
+          {
+            id: 'display' as const,
+            label: strings.title.displayMode,
+            icon: <PlayerIcon icon={Scaling} size={15} />,
+          },
+        ]
+      : []),
     ...(audioTracks.length > 1
       ? [
           {
@@ -620,167 +640,122 @@ export function PlayerMobileDeck({
     <>
       <div
         inert={!active}
-        className={`absolute inset-x-0 bottom-0 z-player-controls px-2.5 transition-opacity duration-[var(--dur-base)] ${
+        className={`absolute inset-x-0 bottom-0 z-player-controls media-scrim-bottom px-3 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] pt-12 transition-opacity duration-[var(--dur-base)] ${
           active ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
-        style={{ paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom, 0px))' }}
       >
-        <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[26px] border border-media-border bg-media-scrim-strong shadow-[var(--media-shadow)] backdrop-blur-2xl">
-          <div className="px-3.5 pt-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <PlaybackClock
-                clock={clock}
-                active={active}
-                className="block select-none text-micro font-medium tabular-nums text-media-ink-faint"
-              />
-              <div className="flex shrink-0 items-center gap-0.5">
-                {onRotate ? (
-                  <button
-                    type="button"
-                    aria-label={
-                      landscape ? strings.title.rotateToPortrait : strings.title.rotateToLandscape
-                    }
-                    data-testid="player-rotate"
-                    onClick={onRotate}
-                    className={`${DECK_CONTROL} size-8`}
-                  >
-                    <PlayerStateIcon
-                      icon={Rotate3d}
-                      size={16}
-                      on={landscape}
-                      onRotation={180}
-                      press="rotate"
-                    />
-                  </button>
-                ) : null}
-                {onHideControls ? (
-                  <button
-                    type="button"
-                    aria-label={strings.title.hideControls}
-                    data-testid="player-hide-controls"
-                    onClick={onHideControls}
-                    className={`${DECK_CONTROL} size-8`}
-                  >
-                    <PlayerIcon icon={EyeOff} size={16} />
-                  </button>
-                ) : null}
-              </div>
-            </div>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
             <SeekBar clock={clock} active={active} loopA={loopA} loopB={loopB} onSeek={onSeek} />
-
-            <div className="mt-1 grid grid-cols-5 items-center justify-items-center">
-              <button
-                type="button"
-                aria-label={strings.title.previousEpisode}
-                disabled={!onPrevious}
-                onClick={onPrevious}
-                className={`${DECK_CONTROL} size-9`}
-              >
-                <PlayerIcon icon={SkipBack} size={18} press="back" />
-              </button>
-              <button
-                type="button"
-                aria-label={strings.title.shortcutLabels.seekBack}
-                onClick={() => onSeekBy(-10)}
-                className={`${DECK_CONTROL} size-10`}
-              >
-                <PlayerIcon icon={RotateCcw} size={20} press="back" />
-              </button>
-              <button
-                type="button"
-                aria-label={playing ? strings.title.pause : strings.title.play}
-                onClick={onTogglePlay}
-                className="grid size-[52px] place-items-center rounded-full bg-media-ink text-media-surface shadow-lg"
-              >
-                <PlayerPlayPause playing={playing} size={21} className="ms-0.5" />
-              </button>
-              <button
-                type="button"
-                aria-label={strings.title.shortcutLabels.seekForward}
-                onClick={() => onSeekBy(10)}
-                className={`${DECK_CONTROL} size-10`}
-              >
-                <PlayerIcon icon={RotateCw} size={20} press="forward" />
-              </button>
-              <button
-                type="button"
-                aria-label={strings.title.nextEpisode}
-                disabled={!onNext}
-                onClick={onNext}
-                className={`${DECK_CONTROL} size-9`}
-              >
-                <PlayerIcon icon={SkipForward} size={18} press="forward" />
-              </button>
-            </div>
           </div>
+          <PlaybackClock
+            clock={clock}
+            active={active}
+            className="shrink-0 select-none text-caption tabular-nums text-media-ink-muted"
+          />
+        </div>
 
-          <div className="no-scrollbar mt-1 flex gap-1.5 overflow-x-auto px-3 pb-3 pt-2">
-            <button
-              type="button"
-              aria-label={`${strings.subtitles.title}: ${captionCode}`}
-              onClick={() => openSheet('captions')}
-              className={`${CHIP} ${activeCaption ? CHIP_ACTIVE : CHIP_IDLE}`}
-            >
-              <PlayerIcon icon={Captions} size={13} />
-              {captionCode}
-            </button>
-            <button
-              type="button"
-              aria-label={`${strings.title.quality}: ${qualityLabel}`}
-              onClick={() => openSheet('quality')}
-              className={`${CHIP} ${quality !== 'auto' ? CHIP_ACTIVE : CHIP_IDLE}`}
-            >
-              <PlayerIcon icon={Gauge} size={13} />
-              {qualityLabel}
-            </button>
-            {onCycleDisplayMode ? (
+        <div className="mt-1.5 flex items-center gap-1.5">
+          <button
+            type="button"
+            aria-label={strings.title.previousEpisode}
+            disabled={!onPrevious}
+            onClick={onPrevious}
+            className={playerIconButton}
+          >
+            <PlayerIcon icon={SkipBack} size={17} press="back" />
+          </button>
+          <button
+            type="button"
+            aria-label={strings.title.shortcutLabels.seekBack}
+            onClick={() => onSeekBy(-10)}
+            className={playerIconButton}
+          >
+            <PlayerIcon icon={RotateCcw} size={17} press="back" />
+          </button>
+          <button
+            type="button"
+            aria-label={playing ? strings.title.pause : strings.title.play}
+            onClick={onTogglePlay}
+            className={playerPrimaryButton}
+          >
+            <PlayerPlayPause playing={playing} size={19} className="ms-0.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={strings.title.shortcutLabels.seekForward}
+            onClick={() => onSeekBy(10)}
+            className={playerIconButton}
+          >
+            <PlayerIcon icon={RotateCw} size={17} press="forward" />
+          </button>
+          <button
+            type="button"
+            aria-label={strings.title.nextEpisode}
+            disabled={!onNext}
+            onClick={onNext}
+            className={playerIconButton}
+          >
+            <PlayerIcon icon={SkipForward} size={17} press="forward" />
+          </button>
+
+          <div className="ml-auto flex items-center gap-1">
+            {onRotate ? (
               <button
                 type="button"
-                aria-label={`${strings.title.displayMode}: ${displayModeLabel}`}
-                data-testid="player-display-mode"
-                onClick={onCycleDisplayMode}
-                className={`${CHIP} ${displayMode !== 'fit' ? CHIP_ACTIVE : CHIP_IDLE}`}
+                aria-label={
+                  landscape ? strings.title.rotateToPortrait : strings.title.rotateToLandscape
+                }
+                data-testid="player-rotate"
+                onClick={onRotate}
+                className={playerIconButton}
               >
-                <PlayerIcon icon={Scaling} size={13} />
-                {displayModeLabel}
+                <PlayerStateIcon
+                  icon={Rotate3d}
+                  size={17}
+                  on={landscape}
+                  onRotation={180}
+                  press="rotate"
+                />
               </button>
             ) : null}
-            {audioTracks.length > 1 ? (
+            {onHideControls ? (
               <button
                 type="button"
-                aria-label={`${strings.title.audio}: ${audioCode}`}
-                onClick={() => openSheet('audio')}
-                className={`${CHIP} ${audioTrack !== 0 ? CHIP_ACTIVE : CHIP_IDLE}`}
+                aria-label={strings.title.hideControls}
+                data-testid="player-hide-controls"
+                onClick={onHideControls}
+                className={playerIconButton}
               >
-                <PlayerIcon icon={AudioLines} size={13} />
-                {audioCode}
+                <PlayerIcon icon={EyeOff} size={17} />
               </button>
             ) : null}
-            <button
-              type="button"
-              aria-label={`${strings.title.speed}: ${rate}×`}
-              onClick={() => openSheet('speed')}
-              className={`${CHIP} ${rate !== 1 ? CHIP_ACTIVE : CHIP_IDLE}`}
-            >
-              <SpeedGlyph />
-              {rate}×
-            </button>
-            <button
-              type="button"
-              aria-label={`${strings.title.sleepTimer}: ${
-                sleepAtEnd
-                  ? strings.title.sleepEndOfEpisode
-                  : sleepDeadline
-                    ? strings.title.sleepShort
-                    : strings.title.sleepOff
-              }`}
-              onClick={() => openSheet('sleep')}
-              className={`${CHIP} ${sleepActive ? CHIP_ACTIVE : CHIP_IDLE}`}
-            >
-              <PlayerIcon icon={Timer} size={13} />
-              {sleepAtEnd || sleepDeadline ? strings.title.sleepShort : strings.title.sleepOff}
-            </button>
           </div>
+        </div>
+
+        <div className="mt-1.5 flex items-center gap-1.5">
+          <button
+            type="button"
+            aria-label={`${strings.subtitles.title}: ${captionCode}`}
+            onClick={() => openSheet('captions')}
+            className={playerTextButton}
+          >
+            <PlayerIcon icon={Captions} size={17} />
+            <span>
+              {strings.subtitles.title}
+              {activeCaption ? ` · ${captionCode}` : ''}
+            </span>
+          </button>
+          <button
+            type="button"
+            aria-label={strings.nav.settings}
+            aria-haspopup="dialog"
+            onClick={() => openSheet('quality')}
+            className={playerTextButton}
+          >
+            <PlayerIcon icon={Settings2} size={17} />
+            <span>{strings.nav.settings}</span>
+          </button>
         </div>
       </div>
 
@@ -904,6 +879,9 @@ export function PlayerMobileDeck({
               ) : null}
               {tab === 'quality' ? (
                 <QualityPanel quality={quality} levels={levels} onChooseQuality={onChooseQuality} />
+              ) : null}
+              {tab === 'display' ? (
+                <DisplayPanel label={displayModeLabel} onCycle={onCycleDisplayMode} />
               ) : null}
               {tab === 'audio' ? (
                 <AudioPanel

@@ -105,7 +105,7 @@ describe('PlayerMobileDeck', () => {
     const onChooseQuality = vi.fn();
     renderWithProviders(<Deck overrides={{ onChooseQuality }} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Quality: Auto' }));
+    fireEvent.click(screen.getByRole('button', { name: strings.nav.settings }));
     expect(screen.getByRole('dialog', { name: 'Playback' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /720p/ }));
@@ -127,11 +127,12 @@ describe('PlayerMobileDeck', () => {
     const onSleepChange = vi.fn();
     renderWithProviders(<Deck overrides={{ onChooseRate, onSleepChange }} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Speed: 1/ }));
+    fireEvent.click(screen.getByRole('button', { name: strings.nav.settings }));
+    fireEvent.click(screen.getByRole('button', { name: strings.title.speed }));
     fireEvent.click(screen.getByRole('button', { name: /1\.25/ }));
     expect(onChooseRate).toHaveBeenCalledWith(1.25);
 
-    fireEvent.click(screen.getByRole('button', { name: /Sleep timer: Off/ }));
+    fireEvent.click(screen.getByRole('button', { name: strings.title.sleepShort }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: '30 minutes' }));
     expect(onSleepChange).toHaveBeenCalledWith(expect.any(Number), false);
     const deadline = onSleepChange.mock.calls[0]?.[0] as number;
@@ -141,7 +142,7 @@ describe('PlayerMobileDeck', () => {
   it('closes the sheet with Escape', () => {
     renderWithProviders(<Deck />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Quality: Auto' }));
+    fireEvent.click(screen.getByRole('button', { name: strings.nav.settings }));
     expect(screen.getByRole('dialog', { name: 'Playback' })).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: 'Escape' });
