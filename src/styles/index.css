@@ -360,7 +360,7 @@ html[dir='rtl'] * {
 
 @utility menu-enter {
   animation: vela-menu-in var(--dur-fast) var(--ease-out);
-  transform-origin: bottom center;
+  transform-origin: top center;
 }
 
 @utility skeleton-shimmer {

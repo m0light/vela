@@ -73,6 +73,13 @@ describe('AppHeader', () => {
     expect(within(menu).getByRole('menuitem', { name: strings.nav.anime })).toBeInTheDocument();
   });
 
+  it('opens the compact menu below the bar', async () => {
+    renderHeader('/tv');
+    await userEvent.click(screen.getByRole('button', { name: strings.nav.primary }));
+
+    expect(await screen.findByRole('menu')).toHaveAttribute('data-side', 'bottom');
+  });
+
   it('links the brand home', () => {
     renderHeader('/movies');
 

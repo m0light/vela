@@ -13,8 +13,8 @@ function isCurrent(pathname: string, to: string): boolean {
 }
 
 /**
- * The Dock hides the desktop links below `md`; this menu keeps every
- * destination reachable without adding a second bar under the capsule.
+ * The header hides the desktop links below `md`; this menu keeps every
+ * destination reachable from the bar.
  */
 export function NavMenu({ items }: { items: readonly NavItem[] }): React.JSX.Element {
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export function NavMenu({ items }: { items: readonly NavItem[] }): React.JSX.Ele
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           align="center"
-          side="top"
+          side="bottom"
           sideOffset={10}
           aria-label={strings.nav.primary}
           className="menu-enter z-tooltip min-w-48 rounded-xl border border-border bg-surface p-1.5 shadow-pop"
