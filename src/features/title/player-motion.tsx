@@ -69,13 +69,14 @@ export interface PlayerIconProps {
   icon: LucideIcon;
   size: number;
   press?: PlayerPress | undefined;
+  /** Glyph classes: colour, spacing, offsets — applied to the `<svg>`, not the frame. */
   className?: string | undefined;
   fill?: string | undefined;
   strokeWidth?: number | undefined;
   pop?: boolean | undefined;
 }
 
-/** One glyph in a press frame. `className` lands on the `<svg>` for colour and spacing. */
+/** One glyph in a press frame. */
 export function PlayerIcon({
   icon: Icon,
   size,
@@ -104,6 +105,10 @@ export interface PlayerIconSwapProps {
   size: number;
   mode?: 'fade' | 'tilt' | 'spin' | undefined;
   press?: PlayerPress | undefined;
+  /**
+   * Container classes on the press frame, not the glyphs: `.vela-player-icon`'s
+   * unlayered transition wins over utility transitions on this element.
+   */
   className?: string | undefined;
   fill?: string | undefined;
 }
