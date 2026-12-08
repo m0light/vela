@@ -330,7 +330,7 @@ function CaptionsPanel({ subtitles }: { subtitles: SubtitleController }): React.
           disabled={!activeTrack}
           className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-media-border bg-media-ink/5 text-caption font-medium text-media-ink-muted active:bg-media-ink/10 disabled:opacity-40"
         >
-          <SkipForward size={14} aria-hidden="true" />
+          <PlayerIcon icon={SkipForward} size={14} press="forward" />
           {strings.subtitles.tryNext}
         </button>
       </div>
@@ -361,7 +361,7 @@ function QualityPanel({
         }`}
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-media-ink/10">
-          <Gauge size={18} aria-hidden="true" />
+          <PlayerIcon icon={Gauge} size={18} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="text-body font-semibold">{strings.title.qualityAuto}</span>
