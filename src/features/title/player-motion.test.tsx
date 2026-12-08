@@ -16,6 +16,15 @@ describe('player-motion', () => {
     expect(svg).toHaveAttribute('fill', 'none');
   });
 
+  it('leaves a decorative glyph alone while its control is pressed', () => {
+    const { container } = render(<PlayerIcon icon={Play} size={17} press="none" />);
+    const frame = container.querySelector('.vela-player-icon') as HTMLElement;
+
+    expect(frame.style.getPropertyValue('--press-scale')).toBe('1');
+    expect(frame.style.getPropertyValue('--press-x')).toBe('');
+    expect(frame.style.getPropertyValue('--press-rotate')).toBe('');
+  });
+
   it('keeps both meanings mounted and reports which one is showing', () => {
     const { container, rerender } = render(
       <PlayerIconSwap first={Play} second={Pause} active={false} size={19} />,

@@ -11,7 +11,8 @@
   display: block;
 }
 
-:is(button, a, [role='menuitem'], [role='menuitemradio']):active .vela-player-icon {
+:is(button, a, [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox']):active
+  .vela-player-icon {
   transform: translateX(var(--press-x, 0)) rotate(var(--press-rotate, 0deg))
     scale(var(--press-scale, 0.88));
 }

@@ -6,7 +6,8 @@ import './player-motion.css';
 /**
  * What the glyph does while the control around it is pressed. The intent is
  * carried as CSS custom properties so the `:active` rule in `player-motion.css`
- * applies it without JavaScript, pointer listeners or a re-render.
+ * applies it without JavaScript, pointer listeners or a re-render. `none` is a
+ * decorative glyph: it carries identity values, so it does not move at all.
  */
 export type PlayerPress = 'scale' | 'back' | 'forward' | 'rotate' | 'gear' | 'none';
 
@@ -16,16 +17,20 @@ type PressStyle = CSSProperties & {
   '--press-rotate'?: string;
 };
 
-const PRESS_STYLES: Record<Exclude<PlayerPress, 'none'>, PressStyle> = {
+const PRESS_STYLES: Record<PlayerPress, PressStyle> = {
   scale: { '--press-scale': '0.88' },
   back: { '--press-scale': '0.86', '--press-x': '-2px' },
   forward: { '--press-scale': '0.86', '--press-x': '2px' },
   rotate: { '--press-scale': '0.86', '--press-rotate': '-45deg' },
   gear: { '--press-scale': '0.9', '--press-rotate': '-30deg' },
+  // Identity values, because the `:active` rule applies its transform to every
+  // frame and falls back to `0.88`: omitting the vars would still shrink a
+  // decorative glyph. `none` has to resolve to a genuine no-op.
+  none: { '--press-scale': '1' },
 };
 
-function pressStyle(press: PlayerPress): PressStyle | undefined {
-  return press === 'none' ? undefined : PRESS_STYLES[press];
+function pressStyle(press: PlayerPress): PressStyle {
+  return PRESS_STYLES[press];
 }
 
 const GLYPH_MOTION = 'transition-[rotate,scale,opacity] duration-[var(--dur-base)] ease-spring';
