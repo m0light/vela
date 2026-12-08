@@ -2,7 +2,7 @@
  * CeeMax brand marks for the UI.
  *
  * The final logo files live in `brand/ceemax/final/`; these components mirror
- * the same filled geometry with `currentColor` so the mark follows the dock's
+ * the same filled geometry with `currentColor` so the mark follows the header's
  * theme (cream on the dark surface, ink on the light one). The wordmark is the
  * "eemax" half of the lockup: the symbol supplies the C, so together they read
  * CeeMax without a duplicated C.
