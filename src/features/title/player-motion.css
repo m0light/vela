@@ -1,0 +1,32 @@
+/* Player icon motion. Recipe: docs/superpowers/specs/2026-12-08-player-reactive-icons-design.md */
+.vela-player-icon {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+  vertical-align: middle;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.vela-player-icon > svg {
+  display: block;
+}
+
+:is(button, a, [role='menuitem'], [role='menuitemradio']):active .vela-player-icon {
+  transform: translateX(var(--press-x, 0)) rotate(var(--press-rotate, 0deg))
+    scale(var(--press-scale, 0.88));
+}
+
+.vela-icon-pop {
+  animation: vela-icon-pop var(--dur-slow) var(--ease-spring) both;
+}
+
+@keyframes vela-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
