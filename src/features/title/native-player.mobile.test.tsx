@@ -157,7 +157,7 @@ describe('NativePlayer on a small screen', () => {
     );
 
     expect(screen.getByRole('button', { name: /Subtitles: Off/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Quality: Auto/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: strings.nav.settings })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: strings.title.mute })).not.toBeInTheDocument();
     expect(screen.getByRole('slider', { name: strings.title.seek })).toBeInTheDocument();
   });
@@ -358,6 +358,8 @@ describe('NativePlayer on a small screen', () => {
     );
 
     await waitFor(() => expect(player.calls.open).toHaveLength(1));
+    fireEvent.click(screen.getByRole('button', { name: strings.nav.settings }));
+    fireEvent.click(screen.getByRole('button', { name: strings.title.displayMode }));
     fireEvent.click(screen.getByTestId('player-display-mode'));
     expect(
       await screen.findByRole('button', { name: `${strings.title.displayMode}: Stretch` }),
