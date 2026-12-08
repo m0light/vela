@@ -20,6 +20,7 @@ import { appLanguageDirection } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/use-settings';
 import { strings } from '@/lib/strings';
 import { playerMenuRow, playerPopoverPanel, playerTextButton } from './player-chrome';
+import { PlayerIcon, PlayerStateIcon } from './player-motion';
 import type { AudioOption, PlayerQuality, QualityLevel } from './player-types';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
@@ -89,7 +90,7 @@ function SubTrigger({
       </span>
       <span className="flex shrink-0 items-center gap-1.5 text-caption text-media-ink-faint">
         {value}
-        <ChevronRight size={13} aria-hidden="true" className="rtl:rotate-180" />
+        <PlayerIcon icon={ChevronRight} size={13} press="none" className="rtl:rotate-180" />
       </span>
     </DropdownMenu.SubTrigger>
   );
@@ -105,7 +106,7 @@ function Choice({
   return (
     <DropdownMenu.RadioItem value={value} className={playerMenuRow}>
       <DropdownMenu.ItemIndicator>
-        <Check size={13} aria-hidden="true" className="shrink-0 text-media-ink" />
+        <PlayerIcon icon={Check} size={13} press="none" pop className="shrink-0 text-media-ink" />
       </DropdownMenu.ItemIndicator>
       <span className="min-w-0 flex-1">{children}</span>
     </DropdownMenu.RadioItem>
@@ -160,7 +161,7 @@ export function PlayerSettingsMenu({
           aria-expanded={open}
           className={playerTextButton}
         >
-          <Settings2 size={17} aria-hidden="true" />
+          <PlayerStateIcon icon={Settings2} size={17} on={open} onRotation={90} press="gear" />
           <span className="hidden lg:inline">{strings.nav.settings}</span>
         </button>
       </DropdownMenu.Trigger>
@@ -175,7 +176,7 @@ export function PlayerSettingsMenu({
           <SubTrigger
             label={strings.title.quality}
             value={qualityLabel(quality)}
-            icon={<Gauge size={15} />}
+            icon={<PlayerIcon icon={Gauge} size={15} />}
           />
           <DropdownMenu.SubContent className={`${playerPopoverPanel} z-tooltip w-60`}>
             <DropdownMenu.RadioGroup
@@ -222,7 +223,7 @@ export function PlayerSettingsMenu({
             <SubTrigger
               label={strings.title.audio}
               value={currentAudio?.lang ? currentAudio.lang.toUpperCase() : (currentAudio?.label ?? '')}
-              icon={<AudioLines size={15} />}
+              icon={<PlayerIcon icon={AudioLines} size={15} />}
             />
             <DropdownMenu.SubContent className={`${playerPopoverPanel} z-tooltip w-64`}>
               <DropdownMenu.RadioGroup
@@ -248,7 +249,7 @@ export function PlayerSettingsMenu({
           <SubTrigger
             label={strings.title.displayMode}
             value={playerDisplayModeLabel(displayMode)}
-            icon={<Scaling size={15} />}
+            icon={<PlayerIcon icon={Scaling} size={15} />}
           />
           <DropdownMenu.SubContent className={`${playerPopoverPanel} z-tooltip w-64`}>
             <DropdownMenu.RadioGroup
@@ -271,7 +272,7 @@ export function PlayerSettingsMenu({
           <SubTrigger
             label={strings.title.sleepTimer}
             value={sleepValue}
-            icon={<Timer size={15} />}
+            icon={<PlayerIcon icon={Timer} size={15} />}
           />
           <DropdownMenu.SubContent className={`${playerPopoverPanel} z-tooltip w-64`}>
             <DropdownMenu.Item className={playerMenuRow} onSelect={() => onSleepChange(null, false)}>
@@ -296,7 +297,7 @@ export function PlayerSettingsMenu({
 
         {canPip ? (
           <DropdownMenu.Item className={playerMenuRow} onSelect={onTogglePip}>
-            <PictureInPicture2 size={15} aria-hidden="true" className="text-media-ink-faint" />
+            <PlayerIcon icon={PictureInPicture2} size={15} className="text-media-ink-faint" />
             <span className="min-w-0 flex-1">
               {pipActive ? strings.title.exitPictureInPicture : strings.title.pictureInPicture}
             </span>
@@ -304,9 +305,9 @@ export function PlayerSettingsMenu({
         ) : null}
 
         <DropdownMenu.Item className={playerMenuRow} onSelect={onToggleStats}>
-          <Activity size={15} aria-hidden="true" className="text-media-ink-faint" />
+          <PlayerIcon icon={Activity} size={15} className="text-media-ink-faint" />
           <span className="min-w-0 flex-1">{strings.title.stats}</span>
-          {statsOpen ? <Check size={13} aria-hidden="true" /> : null}
+          {statsOpen ? <PlayerIcon icon={Check} size={13} press="none" pop /> : null}
         </DropdownMenu.Item>
 
         <DropdownMenu.Item

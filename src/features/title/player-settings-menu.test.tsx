@@ -21,10 +21,11 @@ function menu(overrides: {
   onChooseRate?: (value: number) => void;
   onChooseDisplayMode?: (mode: PlayerDisplayMode) => void;
   quality?: PlayerQuality;
+  open?: boolean;
 } = {}) {
   return (
     <PlayerSettingsMenu
-      open
+      open={overrides.open ?? true}
       onOpenChange={() => undefined}
       quality={overrides.quality ?? 'auto'}
       levels={levels}
@@ -88,5 +89,15 @@ describe('PlayerSettingsMenu', () => {
     fireEvent.click(await screen.findByRole('menuitemradio', { name: /Cover/ }));
 
     expect(onChooseDisplayMode).toHaveBeenCalledWith('zoom');
+  });
+
+  it('turns the settings glyph with the menu state', () => {
+    const { rerender } = renderWithProviders(menu({ open: false }));
+    const trigger = screen.getByRole('button', { name: strings.nav.settings });
+
+    expect(trigger.querySelector('[data-state]')).toHaveAttribute('data-state', 'off');
+
+    rerender(menu({ open: true }));
+    expect(trigger.querySelector('[data-state]')).toHaveAttribute('data-state', 'on');
   });
 });
