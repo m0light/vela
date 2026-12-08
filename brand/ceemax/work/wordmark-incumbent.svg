@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 772 132" role="img" aria-label="CeeMax wordmark">
+  <title>CeeMax wordmark - incumbent</title>
+  <g fill="#0B0B0D" transform="translate(0 1)">
+    <path d="M 82.92 126.48 A 65 65 0 1 1 130 64 L 106 64 A 41 41 0 1 0 76.3 103.41 Z"/>
+    <path d="M 12 56 H 118 V 72 H 12 Z"/>
+    <path d="M 220.92 126.48 A 65 65 0 1 1 268 64 L 244 64 A 41 41 0 1 0 214.3 103.41 Z"/>
+    <path d="M 150 56 H 256 V 72 H 150 Z"/>
+    <path d="M 278 63 H 318 V 128 H 278 Z"/>
+    <path d="M 368 63 H 408 V 128 H 368 Z"/>
+    <path d="M 458 63 H 498 V 128 H 458 Z"/>
+    <path d="M 278 64 A 65 65 0 0 1 408 64 L 368 64 A 25 25 0 0 0 318 64 Z"/>
+    <path d="M 368 64 A 65 65 0 0 1 498 64 L 458 64 A 25 25 0 0 0 408 64 Z"/>
+    <path fill-rule="evenodd" d="M 514 64 A 65 65 0 1 1 644 64 A 65 65 0 1 1 514 64 M 554 64 A 25 25 0 1 0 604 64 A 25 25 0 1 0 554 64"/>
+    <path d="M 604 0 H 644 V 128 H 604 Z"/>
+    <path d="M 660.52 26.63 L 740.24 126.35 L 771.48 101.37 L 691.76 1.65 Z"/>
+    <path d="M 740.24 1.65 L 660.52 101.37 L 691.76 126.35 L 771.48 26.63 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CeeMax symbol audit</title>
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3df; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #fafaf8; color: var(--ink);
+         font: 13px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  p.sub { margin: 0 0 24px; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 120px 220px repeat(4, 90px) 130px; align-items: center;
+         gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .name { font-weight: 600; }
+  .name small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cell span { font-size: 10px; color: var(--muted); }
+  .dark { background: #0b0b0d; border-radius: 10px; padding: 12px; }
+  .dark img { filter: invert(1); }
+  .big { width: 200px; height: 200px; }
+  img { display: block; }
+</style>
+</head>
+<body>
+  <h1>CeeMax symbol — triangle gap audit</h1>
+  <p class="sub">Same C, four triangle placements. True 64 / 32 / 24 / 16 px. The incumbent tip sits 8 units from the inner edge and fuses at UI size.</p>
+
+  <div class="row">
+    <div class="name">Incumbent<small>tip gap 8</small></div>
+    <div class="cell big"><img src="symbol-incumbent.svg" width="200" height="200"></div>
+    <div class="cell"><img src="symbol-incumbent.svg" width="64" height="64"><span>64</span></div>
+    <div class="cell"><img src="symbol-incumbent.svg" width="32" height="32"><span>32</span></div>
+    <div class="cell"><img src="symbol-incumbent.svg" width="24" height="24"><span>24</span></div>
+    <div class="cell"><img src="symbol-incumbent.svg" width="16" height="16"><span>16</span></div>
+    <div class="cell dark"><img src="symbol-incumbent.svg" width="64" height="64"><span style="color:#888">64 reversed</span></div>
+  </div>
+
+  <div class="row">
+    <div class="name">v2<small>tip gap 24</small></div>
+    <div class="cell big"><img src="symbol-v2.svg" width="200" height="200"></div>
+    <div class="cell"><img src="symbol-v2.svg" width="64" height="64"><span>64</span></div>
+    <div class="cell"><img src="symbol-v2.svg" width="32" height="32"><span>32</span></div>
+    <div class="cell"><img src="symbol-v2.svg" width="24" height="24"><span>24</span></div>
+    <div class="cell"><img src="symbol-v2.svg" width="16" height="16"><span>16</span></div>
+    <div class="cell dark"><img src="symbol-v2.svg" width="64" height="64"><span style="color:#888">64 reversed</span></div>
+  </div>
+
+  <div class="row">
+    <div class="name">v3<small>tip gap 28, smaller</small></div>
+    <div class="cell big"><img src="symbol-v3.svg" width="200" height="200"></div>
+    <div class="cell"><img src="symbol-v3.svg" width="64" height="64"><span>64</span></div>
+    <div class="cell"><img src="symbol-v3.svg" width="32" height="32"><span>32</span></div>
+    <div class="cell"><img src="symbol-v3.svg" width="24" height="24"><span>24</span></div>
+    <div class="cell"><img src="symbol-v3.svg" width="16" height="16"><span>16</span></div>
+    <div class="cell dark"><img src="symbol-v3.svg" width="64" height="64"><span style="color:#888">64 reversed</span></div>
+  </div>
+
+  <div class="row">
+    <div class="name">v4<small>tip gap 20, larger</small></div>
+    <div class="cell big"><img src="symbol-v4.svg" width="200" height="200"></div>
+    <div class="cell"><img src="symbol-v4.svg" width="64" height="64"><span>64</span></div>
+    <div class="cell"><img src="symbol-v4.svg" width="32" height="32"><span>32</span></div>
+    <div class="cell"><img src="symbol-v4.svg" width="24" height="24"><span>24</span></div>
+    <div class="cell"><img src="symbol-v4.svg" width="16" height="16"><span>16</span></div>
+    <div class="cell dark"><img src="symbol-v4.svg" width="64" height="64"><span style="color:#888">64 reversed</span></div>
+  </div>
+
+  <div class="row">
+    <div class="name">v5<small>tip gap 16, shifted</small></div>
+    <div class="cell big"><img src="symbol-v5.svg" width="200" height="200"></div>
+    <div class="cell"><img src="symbol-v5.svg" width="64" height="64"><span>64</span></div>
+    <div class="cell"><img src="symbol-v5.svg" width="32" height="32"><span>32</span></div>
+    <div class="cell"><img src="symbol-v5.svg" width="24" height="24"><span>24</span></div>
+    <div class="cell"><img src="symbol-v5.svg" width="16" height="16"><span>16</span></div>
+    <div class="cell dark"><img src="symbol-v5.svg" width="64" height="64"><span style="color:#888">64 reversed</span></div>
+  </div>
+</body>
+</html>

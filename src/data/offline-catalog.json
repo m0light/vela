@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "note": "Hand-written demo metadata for keyless/offline preview. This is not live TMDB data and makes no availability or rights claim.",
+  "items": [
+    {
+      "id": 9001,
+      "mediaType": "movie",
+      "title": "The General",
+      "year": "1926",
+      "overview": "A railroad engineer is denied notice of his conscription and pursues his stolen locomotive across the Civil War South.",
+      "genres": ["Comedy", "Action"]
+    },
+    {
+      "id": 9002,
+      "mediaType": "movie",
+      "title": "Nosferatu",
+      "year": "1922",
+      "overview": "A Gothic horror tale of a vampire who sets his sights on a young woman in a remote European village.",
+      "genres": ["Horror", "Fantasy"]
+    },
+    {
+      "id": 9003,
+      "mediaType": "movie",
+      "title": "Sherlock Jr.",
+      "year": "1924",
+      "overview": "A film projectorist dreams of becoming a detective and finds himself inside the movie he is projecting.",
+      "genres": ["Comedy", "Mystery"]
+    },
+    {
+      "id": 9004,
+      "mediaType": "movie",
+      "title": "The Kid",
+      "year": "1921",
+      "overview": "A tramp adopts an abandoned boy, forming an unlikely family in a rapidly changing city.",
+      "genres": ["Comedy", "Drama"]
+    },
+    {
+      "id": 9005,
+      "mediaType": "movie",
+      "title": "Metropolis",
+      "year": "1927",
+      "overview": "In a futuristic city, the wealthy live above ground while workers toil beneath it in service of the machines.",
+      "genres": ["Science Fiction", "Drama"]
+    },
+    {
+      "id": 9006,
+      "mediaType": "movie",
+      "title": "Night of the Living Dead",
+      "year": "1968",
+      "overview": "A group of strangers barricades itself in a farmhouse as the recently dead begin to rise.",
+      "genres": ["Horror", "Thriller"]
+    },
+    {
+      "id": 9007,
+      "mediaType": "tv",
+      "title": "The Adventures of Sherlock Holmes",
+      "year": "1939",
+      "overview": "The Baker Street detective and Dr Watson take on cases involving blackmailers, missing jewels and eerie country houses.",
+      "genres": ["Mystery", "Crime"]
+    },
+    {
+      "id": 9008,
+      "mediaType": "tv",
+      "title": "The Life of Riley",
+      "year": "1949",
+      "overview": "A working-class family navigates work, neighbours and the small absurdities of everyday life.",
+      "genres": ["Comedy"]
+    },
+    {
+      "id": 9009,
+      "mediaType": "movie",
+      "title": "The Phantom of the Opera",
+      "year": "1925",
+      "overview": "A masked figure haunts the Paris Opera House and obsesses over a young singer.",
+      "genres": ["Horror", "Drama"]
+    },
+    {
+      "id": 9010,
+      "mediaType": "movie",
+      "title": "Intolerance",
+      "year": "1916",
+      "overview": "Four stories across history explore the causes and consequences of human intolerance.",
+      "genres": ["Drama", "History"]
+    },
+    {
+      "id": 9011,
+      "mediaType": "movie",
+      "title": "The Gold Rush",
+      "year": "1925",
+      "overview": "A prospector braves the Klondike, falls in love and strikes it rich by accident.",
+      "genres": ["Comedy", "Adventure"]
+    },
+    {
+      "id": 9012,
+      "mediaType": "tv",
+      "title": "Topper",
+      "year": "1953",
+      "overview": "A mild-mannered businessman is haunted by the ghosts of his former employers and their playful antics.",
+      "genres": ["Comedy", "Fantasy"]
+    }
+  ]
+}

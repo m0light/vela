@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 160" role="img" aria-label="CeeMax wordmark mixed weight">
+  <title>CeeMax wordmark - eeMax, mixed weight</title>
+  <g fill="none" stroke="#0B0B0D" stroke-linecap="butt" stroke-linejoin="miter">
+    <g stroke-width="24">
+      <g>
+        <path d="M 90 141.03 A 52 52 0 1 1 112.86 113.78"/>
+        <rect x="0" y="87" width="128" height="18" fill="#0B0B0D" stroke="none"/>
+      </g>
+      <g transform="translate(152 0)">
+        <path d="M 90 141.03 A 52 52 0 1 1 112.86 113.78"/>
+        <rect x="0" y="87" width="128" height="18" fill="#0B0B0D" stroke="none"/>
+      </g>
+    </g>
+    <g stroke-width="34">
+      <path d="M 323 158 L 323 17 L 383 120 L 443 17 L 443 158"/>
+      <circle cx="550" cy="96" r="47"/>
+      <rect x="584" y="32" width="34" height="126" fill="#0B0B0D" stroke="none"/>
+      <path d="M 638 32 L 764 158 M 764 32 L 638 158"/>
+    </g>
+  </g>
+</svg>

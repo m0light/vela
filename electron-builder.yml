@@ -1,0 +1,36 @@
+appId: app.vela.desktop
+productName: CeeMax
+
+directories:
+  output: release
+  buildResources: build
+
+# The renderer (dist) and the bundled main/preload (dist-electron). Native
+# modules are absent by design: SQLite comes from Electron's bundled Node.
+files:
+  - dist/**
+  - dist-electron/**
+  - build/icon.png
+  - package.json
+
+# uBlock Origin is not bundled by default because it is GPL-3.0. To ship it,
+# drop an unpacked build in vendor/ublock and uncomment the block below.
+# extraResources:
+#   - from: vendor/ublock
+#     to: extensions/ublock
+#     filter:
+#       - '**/*'
+
+win:
+  target:
+    - nsis
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.entertainment
+
+linux:
+  target:
+    - AppImage
+  category: AudioVideo

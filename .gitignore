@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+dist-ssr/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# electron
+dist-electron/
+release/
+vendor/ublock/*
+!vendor/ublock/README.md
+
+# env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# editor / os
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# local research output (candidates are review artifacts, not shipped data)
+research/candidates.json

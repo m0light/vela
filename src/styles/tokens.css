@@ -1,0 +1,423 @@
+/**
+ * Vela design tokens — the single source of truth for design values.
+ *
+ * Every colour literal lives in this file; all other styles consume tokens.
+ * Components use either the generated Tailwind utilities (`bg-surface`,
+ * `text-muted`, `h-control-lg`, `z-modal`, …) or `var(--token)` directly.
+ *
+ * Layers:
+ *   1. Semantic colour      — theme-swapped surfaces, ink and status
+ *   2. Media colour         — always dark, for artwork/video/player surfaces
+ *   3. Typography           — one modular scale, no ad-hoc font sizes
+ *   4. Space and shape      — 4-pt rhythm, one radius ladder
+ *   5. Controls and layout  — hit targets, icon sizes, container widths
+ *   6. Elevation and motion
+ *   7. Stacking order
+ *
+ * The default palette is the cinematic dark theme; `html[data-theme='light']`
+ * swaps in the airy light theme. Both themes share the same semantic names,
+ * so components never branch on the active theme.
+ *
+ * Contrast: every text/surface pair below meets WCAG 2.2 AA (≥ 4.5:1 for
+ * normal text, ≥ 3:1 for large text and UI boundaries). Status tones are
+ * tuned twice — once for the dark surface and once for the light surface —
+ * because one luminance cannot pass on both.
+ */
+:root {
+  /* ==========================================================================
+   * 0. Palette
+   *
+   * The product ships one six-step neutral ramp. Every colour below resolves
+   * to one of these values; the rgb() variants repeat the same ink with alpha
+   * for hairlines, scrims and secondary text.
+   * ========================================================================== */
+  --palette-seasalt: #f8fafa;
+  --palette-silver: #c5c9c8;
+  --palette-gray: #818283;
+  --palette-davy-gray: #4f5052;
+  --palette-raisin-black: #282728;
+  --palette-night: #0d0e10;
+
+  /* ==========================================================================
+   * 1. Semantic colour
+   * ========================================================================== */
+
+  /* surfaces — Night is the page and floating layer, Raisin is the raised
+     control/input step, Davy is the nested step */
+  --bg: var(--palette-night);
+  --bg-elevated: var(--palette-raisin-black);
+  --bg-raised: var(--palette-raisin-black);
+  --bg-hover: var(--palette-raisin-black);
+  --surface: var(--palette-night);
+  --surface-soft: var(--palette-raisin-black);
+  --surface-strong: var(--palette-davy-gray);
+  --frame-border: rgb(248 250 250 / 0.07);
+  --frame-shadow: 0 40px 120px rgb(13 14 16 / 0.7);
+  --overlay: rgb(13 14 16 / 0.62);
+
+  /* lines */
+  --border: rgb(248 250 250 / 0.08);
+  --border-strong: rgb(248 250 250 / 0.16);
+
+  /* text — Seasalt 18.43:1 / Silver 11.55:1 / Silver 72% 6.37:1 on Night */
+  --text: var(--palette-seasalt);
+  --text-muted: var(--palette-silver);
+  --text-faint: rgb(197 201 200 / 0.72);
+  --text-inverse: var(--palette-night);
+
+  /* accent — Seasalt ink keeps the artwork in charge */
+  --accent: var(--palette-seasalt);
+  --accent-hover: color-mix(in srgb, var(--palette-seasalt) 88%, var(--palette-silver));
+  --accent-press: var(--palette-silver);
+  --accent-soft: rgb(248 250 250 / 0.1);
+
+  /* status — tonal only: danger takes the brightest ink, the rest sit on
+     Silver. Copy and icons carry the meaning; hue is never the signal.
+     Each value passes 4.5:1 on that status's 15% tint. */
+  --success: var(--palette-silver);
+  --warning: var(--palette-silver);
+  --danger: var(--palette-seasalt);
+  --info: var(--palette-silver);
+
+  /* rating star — Silver reads on the dark page and media layer */
+  --star: var(--palette-silver);
+
+  /* ==========================================================================
+   * 2. Media colour — theme-invariant
+   *
+   * Artwork, subtitles and the native player must stay legible on top of
+   * arbitrary video frames, so these values are locked to the dark theme even
+   * when the app chrome switches to light.
+   * ========================================================================== */
+  --media-surface: var(--palette-night);
+  --media-surface-raised: var(--palette-raisin-black);
+  --media-surface-deep: var(--palette-night);
+  --media-surface-art: var(--palette-raisin-black);
+  --media-surface-art-deep: var(--palette-night);
+  --media-ink: var(--palette-seasalt);
+  --media-ink-muted: rgb(248 250 250 / 0.72);
+  --media-ink-faint: rgb(248 250 250 / 0.55);
+  --media-border: rgb(248 250 250 / 0.14);
+  --media-border-strong: rgb(248 250 250 / 0.3);
+  --media-scrim: rgb(13 14 16 / 0.62);
+  --media-scrim-strong: rgb(13 14 16 / 0.8);
+  --media-scrim-heavy: rgb(13 14 16 / 0.85);
+  --media-scrim-soft: rgb(13 14 16 / 0.2);
+  --media-scrim-faint: rgb(13 14 16 / 0.1);
+  --media-track: rgb(248 250 250 / 0.22);
+  --media-shadow: 0 24px 60px rgb(13 14 16 / 0.5);
+  --media-play-shadow: 0 18px 50px rgb(13 14 16 / 0.4);
+  --media-hero-text-shadow: 0 2px 24px rgb(13 14 16 / 0.45);
+  --media-text-shadow:
+    0 1px 2px rgb(13 14 16 / 0.95), 0 0 8px rgb(13 14 16 / 0.9), 0 0 2px rgb(13 14 16 / 0.85);
+  --media-scrim-top: linear-gradient(
+    to bottom,
+    rgb(13 14 16 / 0.85),
+    rgb(13 14 16 / 0.35),
+    transparent
+  );
+  --media-scrim-bottom: linear-gradient(
+    to top,
+    rgb(13 14 16 / 0.9),
+    rgb(13 14 16 / 0.25),
+    transparent
+  );
+  --avatar-gradient: linear-gradient(135deg, var(--palette-davy-gray), var(--palette-raisin-black));
+
+  /* ==========================================================================
+   * 3. Typography
+   * ========================================================================== */
+  --vela-font-sans:
+    'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', 'Noto Sans Arabic',
+    'Noto Naskh Arabic', 'Geeza Pro', Tahoma, sans-serif;
+  --vela-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: var(--vela-font-sans);
+  --font-mono: var(--vela-font-mono);
+
+  /* Weights — Inter Variable supports the intermediate 550/650 steps. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 550;
+  --weight-semibold: 600;
+  --weight-heading: 650;
+  --weight-bold: 700;
+
+  /* Type scale — rem-based so OS text scaling still applies.
+     Sizes: 56 / 40 / 28 / 20 / 15 / 15 / 13 / 12 / 11 px at 16 px root. */
+  --type-display-size: 3.5rem;
+  --type-display-line: 3.75rem;
+  --type-display-weight: var(--weight-bold);
+  --type-display-tracking: -0.03em;
+
+  --type-h1-size: 2.5rem;
+  --type-h1-line: 2.75rem;
+  --type-h1-weight: var(--weight-bold);
+  --type-h1-tracking: -0.02em;
+
+  --type-h2-size: 1.75rem;
+  --type-h2-line: 2.125rem;
+  --type-h2-weight: var(--weight-heading);
+  --type-h2-tracking: -0.01em;
+
+  --type-h3-size: 1.25rem;
+  --type-h3-line: 1.625rem;
+  --type-h3-weight: var(--weight-semibold);
+  --type-h3-tracking: 0em;
+
+  --type-body-size: 0.9375rem;
+  --type-body-line: 1.5rem;
+  --type-body-weight: var(--weight-regular);
+  --type-body-tracking: 0em;
+
+  --type-body-strong-size: 0.9375rem;
+  --type-body-strong-line: 1.5rem;
+  --type-body-strong-weight: var(--weight-strong);
+  --type-body-strong-tracking: 0em;
+
+  --type-small-size: 0.8125rem;
+  --type-small-line: 1.125rem;
+  --type-small-weight: var(--weight-regular);
+  --type-small-tracking: 0em;
+
+  --type-caption-size: 0.75rem;
+  --type-caption-line: 1rem;
+  --type-caption-weight: var(--weight-regular);
+  --type-caption-tracking: 0em;
+
+  --type-micro-size: 0.6875rem;
+  --type-micro-line: 0.875rem;
+  --type-micro-weight: var(--weight-medium);
+  --type-micro-tracking: 0.04em;
+  --type-micro-transform: uppercase;
+
+  /* Page titles scale fluidly between the h2 and h1 steps. */
+  --type-page-title-size: clamp(1.875rem, 4vw, 2.75rem);
+  --type-page-title-line: 1.05;
+  --type-page-title-weight: var(--weight-semibold);
+  --type-page-title-tracking: -0.035em;
+
+  /* Campaign/hero titles scale with the viewport but stay on the display ramp. */
+  --type-hero-size: clamp(2.125rem, 4.8vw, 3.75rem);
+  --type-hero-line: 1.02;
+  --type-hero-weight: var(--weight-semibold);
+  --type-hero-tracking: -0.045em;
+
+  /* ==========================================================================
+   * 4. Space and shape
+   * ========================================================================== */
+
+  /* spacing — 4-pt base with an 8-pt rhythm for layout gaps */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* radius — soft, pill-forward like the reference */
+  --vela-radius-xs: 4px;
+  --vela-radius-sm: 8px;
+  --vela-radius-md: 12px;
+  --vela-radius-lg: 18px;
+  --vela-radius-xl: 26px;
+  --vela-radius-2xl: 34px;
+  --vela-radius-full: 999px;
+  --radius-xs: var(--vela-radius-xs);
+  --radius-sm: var(--vela-radius-sm);
+  --radius-md: var(--vela-radius-md);
+  --radius-lg: var(--vela-radius-lg);
+  --radius-xl: var(--vela-radius-xl);
+  --radius-2xl: var(--vela-radius-2xl);
+  --radius-full: var(--vela-radius-full);
+
+  /* ==========================================================================
+   * 5. Controls, icons and layout
+   *
+   * Compact toolbar controls may be 32–40 px; primary actions, inputs and
+   * anything destructive use the 44 px target. Never shrink a hit area below
+   * 32 px, and keep at least 8 px between adjacent targets.
+   * ========================================================================== */
+  --control-xs: 28px;
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 44px;
+  --control-xl: 48px;
+  --hit-target: 44px;
+
+  --icon-xs: 12px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 18px;
+  --icon-xl: 20px;
+  --icon-2xl: 24px;
+
+  --layout-content: 1800px;
+  --layout-dev: 1600px;
+  --layout-settings: 1240px;
+  --layout-reading: 65ch;
+  --layout-reading-tight: 52ch;
+  --layout-reading-wide: 82ch;
+  --layout-dialog: 640px;
+  --layout-dialog-sm: 480px;
+  --layout-sheet: 420px;
+  --layout-player-panel: 420px;
+  --layout-onboarding: 560px;
+  --layout-tooltip: 280px;
+  --layout-search: 280px;
+  --layout-search-wide: 320px;
+  --layout-topbar: 64px;
+  --layout-poster-sm: 148px;
+  --layout-poster-md: 164px;
+  --layout-poster-lg: 180px;
+  --layout-poster-xl: 220px;
+
+  /* page gutter follows the app's px-4 → sm:px-6 → md:px-8 rhythm */
+  --page-gutter: 16px;
+
+  /* ==========================================================================
+   * 6. Focus, elevation and motion
+   * ========================================================================== */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--accent);
+
+  --vela-shadow-card: 0 10px 28px rgb(13 14 16 / 0.35);
+  --vela-shadow-pop: 0 24px 70px rgb(13 14 16 / 0.62);
+  --vela-shadow-glow: 0 0 0 1px rgb(248 250 250 / 0.18), 0 0 30px rgb(248 250 250 / 0.12);
+  --shadow-card: var(--vela-shadow-card);
+  --shadow-pop: var(--vela-shadow-pop);
+  --shadow-glow: var(--vela-shadow-glow);
+
+  --vela-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --vela-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --vela-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --vela-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: var(--vela-ease-out);
+  --ease-in: var(--vela-ease-in);
+  --ease-in-out: var(--vela-ease-in-out);
+  --ease-spring: var(--vela-ease-spring);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --dur-slower: 400ms;
+
+  /* ==========================================================================
+   * 7. Stacking order
+   *
+   * One ladder for the whole app. Player chrome has its own rungs because it
+   * stacks inside a full-screen surface, not against the app shell.
+   * ========================================================================== */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-player: 60;
+  --z-toast: 70;
+  --z-tooltip: 80;
+
+  --z-player-chrome: 20;
+  --z-player-controls: 30;
+  --z-player-overlay: 40;
+
+  /* ==========================================================================
+   * 8. Opacity
+   * ========================================================================== */
+  --opacity-disabled: 0.5;
+  --opacity-muted: 0.7;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 32px;
+  }
+}
+
+/* ==========================================================================
+ * Light theme
+ *
+ * Faint ink and status hues are darker than the dark-theme values so they
+ * keep ≥ 4.5:1 on white, --surface-soft and the page wallpaper. The star can
+ * sit at 3:1 because it is only used as a graphical rating cue.
+ * ========================================================================== */
+html[data-theme='light'] {
+  --bg: var(--palette-seasalt);
+  --bg-elevated: var(--palette-silver);
+  --bg-raised: var(--palette-silver);
+  --bg-hover: var(--palette-silver);
+  --surface: var(--palette-seasalt);
+  --surface-soft: var(--palette-silver);
+  --surface-strong: var(--palette-gray);
+  --frame-border: rgb(13 14 16 / 0.05);
+  --frame-shadow: 0 40px 120px rgb(13 14 16 / 0.16);
+  --overlay: rgb(13 14 16 / 0.52);
+
+  --border: rgb(13 14 16 / 0.08);
+  --border-strong: rgb(13 14 16 / 0.16);
+
+  /* text — Night 18.43:1 / Davy 7.70:1 / Night 70% 7.13:1 on Seasalt */
+  --text: var(--palette-night);
+  --text-muted: var(--palette-davy-gray);
+  --text-faint: rgb(13 14 16 / 0.7);
+  --text-inverse: var(--palette-seasalt);
+
+  --accent: var(--palette-night);
+  --accent-hover: var(--palette-davy-gray);
+  --accent-press: var(--palette-night);
+  --accent-soft: rgb(13 14 16 / 0.06);
+
+  --success: var(--palette-davy-gray);
+  --warning: var(--palette-davy-gray);
+  --danger: var(--palette-night);
+  --info: var(--palette-davy-gray);
+
+  /* graphical rating cue: 3.68:1 on Seasalt, 5.02:1 on the media layer */
+  --star: var(--palette-gray);
+
+  --vela-shadow-card: 0 14px 30px rgb(13 14 16 / 0.12);
+  --vela-shadow-pop: 0 28px 80px rgb(13 14 16 / 0.2);
+  --vela-shadow-glow: 0 0 0 1px rgb(13 14 16 / 0.12), 0 0 30px rgb(13 14 16 / 0.08);
+}
+
+/* Reduced motion: transitions become instant and motion becomes opacity-only. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vela-ease-out: linear;
+    --ease-out: linear;
+    --ease-in: linear;
+    --ease-in-out: linear;
+    --ease-spring: linear;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+    --dur-slower: 0ms;
+  }
+}
+
+/* The in-app Reduce motion setting must behave exactly like the OS preference. */
+html[data-reduce-motion='true'] {
+  --vela-ease-out: linear;
+  --ease-out: linear;
+  --ease-in: linear;
+  --ease-in-out: linear;
+  --ease-spring: linear;
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+  --dur-slower: 0ms;
+}

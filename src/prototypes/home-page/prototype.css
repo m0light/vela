@@ -1,0 +1,58 @@
+/* Prototype-only motion. Picker chrome is separate and verbatim. */
+
+.proto-stage {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.proto-enter {
+  animation: proto-enter var(--dur-base, 180ms) var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
+  transform-origin: center top;
+}
+
+@keyframes proto-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.proto-press {
+  transition: transform var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+  transform-origin: center;
+}
+.proto-press:active {
+  transform: scale(0.97);
+}
+
+.proto-fade {
+  transition: opacity var(--dur-base, 180ms) var(--ease-out, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-enter {
+    animation: none;
+  }
+  .proto-press {
+    transition: none;
+  }
+  .proto-press:active {
+    transform: none;
+  }
+  .proto-fade {
+    transition: none;
+  }
+}
+
+/* Respect the app's in-app reduce-motion switch too, mirroring tokens.css. */
+html[data-reduce-motion='true'] .proto-enter,
+html[data-reduce-motion='true'] .proto-press,
+html[data-reduce-motion='true'] .proto-fade {
+  animation: none;
+  transition: none;
+}

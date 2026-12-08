@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CeeMax lockup audit</title>
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3df; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px; background:#fafaf8; color:var(--ink);
+         font:13px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size:24px; margin:0 0 4px; letter-spacing:-0.02em; }
+  p.sub { margin:0 0 24px; color:var(--muted); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin:26px 0 10px; color:var(--muted); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:14px; }
+  .dark { background:#0b0b0d; border-color:#0b0b0d; }
+  .dark img { filter:invert(1); }
+  .label { font-size:11px; color:var(--muted); margin-top:8px; }
+  .row { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  .ui { background:#0b0b0d; border-radius:999px; padding:10px 16px; display:inline-flex; align-items:center; gap:0; }
+  .ui img { filter:invert(1); }
+  .ui .sym { height:26px; width:auto; }
+  .ui .wm { height:22px; width:auto; }
+  .ui-new .sym { height:26px; }
+  .ui-new .wm { height:26px; }
+  .note { color:var(--muted); font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+  <h1>CeeMax — lockup weight &amp; scale audit</h1>
+  <p class="sub">Incumbent (cee·max all lowercase, wordmark heavier than the symbol) vs proposed (Cee·Max title case, one monoline weight, taller M).</p>
+
+  <h2>Large lockups, 120 px tall</h2>
+  <div class="panel">
+    <div class="row">
+      <div><img src="lockup-incumbent.svg" height="120"><div class="label">Incumbent</div></div>
+      <div><img src="lockup-eeMax-stroke.svg" height="120"><div class="label">Proposed</div></div>
+    </div>
+  </div>
+  <div class="panel dark">
+    <div class="row">
+      <div><img src="lockup-incumbent.svg" height="120"><div class="label" style="color:#888">Incumbent reversed</div></div>
+      <div><img src="lockup-eeMax-stroke.svg" height="120"><div class="label" style="color:#888">Proposed reversed</div></div>
+    </div>
+  </div>
+
+  <h2>At 26 px / 22 px in the dock</h2>
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="ui"><img class="sym" src="symbol-incumbent.svg"><img class="wm" src="wordmark-incumbent.svg"></div>
+        <div class="label">Incumbent: symbol 26, wordmark 22</div>
+      </div>
+      <div>
+        <div class="ui ui-new"><img class="sym" src="symbol-v2.svg"><img class="wm" src="wordmark-eeMax-stroke.svg"></div>
+        <div class="label">Proposed: symbol 26, wordmark 22</div>
+      </div>
+      <div>
+        <div class="ui ui-new"><img class="sym" src="symbol-v2.svg"><img class="wm" src="wordmark-eeMax-stroke.svg"></div>
+        <div class="label">Proposed: same, 26 px wordmark</div>
+      </div>
+    </div>
+  </div>
+  <div class="panel dark">
+    <div class="row">
+      <div>
+        <div class="ui"><img class="sym" src="symbol-incumbent.svg"><img class="wm" src="wordmark-incumbent.svg"></div>
+        <div class="label" style="color:#888">Incumbent reversed</div>
+      </div>
+      <div>
+        <div class="ui ui-new"><img class="sym" src="symbol-v2.svg"><img class="wm" src="wordmark-eeMax-stroke.svg"></div>
+        <div class="label" style="color:#888">Proposed reversed</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Wordmark only, 22 px high</h2>
+  <div class="panel">
+    <div class="row" style="align-items:flex-end">
+      <div><img src="wordmark-incumbent.svg" height="22"><div class="label">Incumbent (eemax)</div></div>
+      <div><img src="wordmark-eeMax-stroke.svg" height="22"><div class="label">Proposed (eeMax)</div></div>
+      <div><img src="wordmark-eeMax-stroke.svg" height="18"><div class="label">Proposed at 18 px</div></div>
+      <div><img src="wordmark-eeMax-stroke.svg" height="35"><div class="label">Proposed at 35 px</div></div>
+    </div>
+  </div>
+</body>
+</html>

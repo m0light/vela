@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+docs
+research
+.superpowers
+src/data/anime-tmdb-map.json

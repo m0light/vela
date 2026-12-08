@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CeeMax lockup audit 2</title>
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3df; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:#fafaf8; color:var(--ink);
+         font:13px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size:22px; margin:0 0 2px; letter-spacing:-0.02em; }
+  p.sub { margin:0 0 18px; color:var(--muted); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:0.08em; margin:22px 0 8px; color:var(--muted); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+  .dark { background:#0b0b0d; border-color:#0b0b0d; }
+  .dark img, .ui img { filter:invert(1); }
+  .label { font-size:11px; color:var(--muted); margin-top:6px; }
+  .row { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+  .ui { background:#0b0b0d; border-radius:999px; padding:9px 15px; display:inline-flex; align-items:center; }
+  .ui .sym { height:26px; width:auto; }
+  .ui .wm22 { height:22px; width:auto; }
+  .ui .wm26 { height:26px; width:auto; }
+</style>
+</head>
+<body>
+  <h1>CeeMax — weight &amp; scale audit</h1>
+  <p class="sub">Incumbent (all lowercase, mixed weights) vs title-case ee·Max: monoline bold, and mixed (quiet Cee / loud Max).</p>
+
+  <h2>Large lockups — 100 px tall</h2>
+  <div class="panel">
+    <div class="row">
+      <div><img src="lockup-incumbent.svg" height="100"><div class="label">Incumbent</div></div>
+      <div><img src="lockup-eeMax-stroke.svg" height="100"><div class="label">eeMax — monoline bold</div></div>
+      <div><img src="lockup-eeMax-mixed.svg" height="100"><div class="label">eeMax — mixed</div></div>
+    </div>
+  </div>
+  <div class="panel dark">
+    <div class="row">
+      <div><img src="lockup-incumbent.svg" height="100"><div class="label" style="color:#888">Incumbent</div></div>
+      <div><img src="lockup-eeMax-stroke.svg" height="100"><div class="label" style="color:#888">Monoline bold</div></div>
+      <div><img src="lockup-eeMax-mixed.svg" height="100"><div class="label" style="color:#888">Mixed</div></div>
+    </div>
+  </div>
+
+  <h2>In the dock — symbol 26 px, wordmark 22 px</h2>
+  <div class="panel">
+    <div class="row">
+      <div><div class="ui"><img class="sym" src="symbol-incumbent.svg"><img class="wm22" src="wordmark-incumbent.svg"></div><div class="label">Incumbent</div></div>
+      <div><div class="ui"><img class="sym" src="symbol-v2.svg"><img class="wm22" src="wordmark-eeMax-stroke.svg"></div><div class="label">Monoline bold</div></div>
+      <div><div class="ui"><img class="sym" src="symbol-v2.svg"><img class="wm22" src="wordmark-eeMax-mixed.svg"></div><div class="label">Mixed</div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <div><div class="ui"><img class="sym" src="symbol-v2.svg"><img class="wm26" src="wordmark-eeMax-stroke.svg"></div><div class="label">Monoline bold — wordmark 26</div></div>
+      <div><div class="ui"><img class="sym" src="symbol-v2.svg"><img class="wm26" src="wordmark-eeMax-mixed.svg"></div><div class="label">Mixed — wordmark 26</div></div>
+    </div>
+  </div>
+
+  <h2>Wordmark only</h2>
+  <div class="panel">
+    <div class="row" style="align-items:flex-end">
+      <div><img src="wordmark-incumbent.svg" height="22"><div class="label">Incumbent 22</div></div>
+      <div><img src="wordmark-eeMax-stroke.svg" height="22"><div class="label">Bold 22</div></div>
+      <div><img src="wordmark-eeMax-mixed.svg" height="22"><div class="label">Mixed 22</div></div>
+      <div><img src="wordmark-eeMax-mixed.svg" height="35"><div class="label">Mixed 35</div></div>
+    </div>
+  </div>
+</body>
+</html>

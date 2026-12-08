@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The native video surface sits below the WebView. A TextureView is required:
+  a SurfaceView punches through the window and would cover the React chrome.
+  The transparent shutter and background let the WebView's dark stage show
+  through letterbox areas instead of painting a second black rectangle.
+-->
+<androidx.media3.ui.PlayerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/vela_player_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:clickable="false"
+    android:focusable="false"
+    android:keepScreenOn="true"
+    app:keep_content_on_player_reset="false"
+    app:resize_mode="fit"
+    app:shutter_background_color="@android:color/transparent"
+    app:surface_type="texture_view"
+    app:use_controller="false" />

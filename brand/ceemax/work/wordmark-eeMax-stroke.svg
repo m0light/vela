@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 160" role="img" aria-label="CeeMax wordmark exploration">
+  <title>CeeMax wordmark - eeMax, stroke exploration</title>
+  <g fill="none" stroke="#0B0B0D" stroke-width="30" stroke-linecap="butt" stroke-linejoin="miter">
+    <g>
+      <path d="M 88.5 138.43 A 49 49 0 1 1 110.04 112.76"/>
+      <rect x="0" y="84" width="128" height="24" fill="#0B0B0D" stroke="none"/>
+    </g>
+    <g transform="translate(152 0)">
+      <path d="M 88.5 138.43 A 49 49 0 1 1 110.04 112.76"/>
+      <rect x="0" y="84" width="128" height="24" fill="#0B0B0D" stroke="none"/>
+    </g>
+    <path d="M 323 158 L 323 15 L 383 118 L 443 15 L 443 158"/>
+    <circle cx="550" cy="96" r="49"/>
+    <rect x="584" y="32" width="30" height="126" fill="#0B0B0D" stroke="none"/>
+    <path d="M 638 32 L 764 158 M 764 32 L 638 158"/>
+  </g>
+</svg>

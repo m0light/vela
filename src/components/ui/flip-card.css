@@ -1,0 +1,124 @@
+/**
+ * FlipCard geometry is component-internal; colour, radius and motion values
+ * default to Vela tokens, and callers may override them through props.
+ */
+@layer components {
+  .flip-card {
+    --fc-w: 300px;
+    --fc-h: 400px;
+    --fc-radius: var(--radius-md);
+    --fc-bg: var(--media-surface-raised);
+    --fc-ink: var(--media-ink);
+    --fc-shadow: var(--media-surface-deep);
+    --fc-shadow-o: 0.45;
+    --fc-glare: 0.22;
+
+    position: relative;
+    display: inline-block;
+    width: var(--fc-w);
+    max-width: 100%;
+    height: var(--fc-h);
+    border-radius: var(--fc-radius);
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: pan-y;
+  }
+
+  .flip-card:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .flip-card[data-axis='x'] {
+    touch-action: pan-x;
+  }
+
+  .flip-card[data-draggable] {
+    cursor: grab;
+  }
+
+  .flip-card[data-dragging] {
+    cursor: grabbing;
+  }
+
+  .flip-card[data-disabled] {
+    cursor: default;
+    opacity: var(--opacity-disabled);
+  }
+
+  .flip-card[data-static] {
+    cursor: inherit;
+  }
+
+  .flip-card__shadow {
+    position: absolute;
+    inset: 12% 9% -5%;
+    border-radius: var(--fc-radius);
+    background: color-mix(in srgb, var(--fc-shadow) calc(var(--fc-shadow-o) * 100%), transparent);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
+  .flip-card__rotor {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card__face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--fc-radius);
+    background: var(--fc-bg);
+    color: var(--fc-ink);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-card__face img {
+    -webkit-user-drag: none;
+  }
+
+  .flip-card__face--back {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card[data-axis='x'] .flip-card__face--back {
+    transform: rotateX(180deg);
+  }
+
+  .flip-card__glare {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle farthest-side at var(--fc-gx, 50%) var(--fc-gy, 50%),
+      var(--media-ink) 0%,
+      color-mix(in srgb, var(--media-ink) 76%, transparent) 12%,
+      color-mix(in srgb, var(--media-ink) 50%, transparent) 26%,
+      color-mix(in srgb, var(--media-ink) 28%, transparent) 42%,
+      color-mix(in srgb, var(--media-ink) 12%, transparent) 60%,
+      color-mix(in srgb, var(--media-ink) 4%, transparent) 78%,
+      transparent 100%
+    );
+    opacity: calc(var(--fc-sheen, 0) * var(--fc-glare, 0.22));
+    pointer-events: none;
+  }
+
+  .flip-card[data-fade] .flip-card__face {
+    transform: none;
+    opacity: 0;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .flip-card[data-fade='front'] .flip-card__face--front,
+  .flip-card[data-fade='back'] .flip-card__face--back {
+    opacity: 1;
+  }
+}

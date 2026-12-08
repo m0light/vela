@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "title": "Design System: Vela",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0d0e10",
+        "lightValue": "#f8fafa",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0d0e10",
+        "lightValue": "#f8fafa",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "surface-soft": {
+        "role": "neutral",
+        "displayName": "Raisin Black",
+        "canonical": "#282728",
+        "lightValue": "#c5c9c8"
+      },
+      "surface-strong": {
+        "role": "neutral",
+        "displayName": "Davy's Gray",
+        "canonical": "#4f5052",
+        "lightValue": "#818283"
+      },
+      "bg-raised": {
+        "role": "neutral",
+        "displayName": "Raisin Black",
+        "canonical": "#282728",
+        "lightValue": "#c5c9c8"
+      },
+      "bg-hover": {
+        "role": "neutral",
+        "displayName": "Raisin Black",
+        "canonical": "#282728",
+        "lightValue": "#c5c9c8"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Seasalt",
+        "canonical": "#f8fafa",
+        "lightValue": "#0d0e10",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Silver",
+        "canonical": "#c5c9c8",
+        "lightValue": "#4f5052"
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Silver 72%",
+        "canonical": "rgb(197 201 200 / 0.72)",
+        "lightValue": "rgb(13 14 16 / 0.7)"
+      },
+      "inverse": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0d0e10",
+        "lightValue": "#f8fafa"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Seasalt Ink",
+        "canonical": "#f8fafa",
+        "lightValue": "#0d0e10",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Seasalt/Silver Mix",
+        "canonical": "color-mix(in srgb, #f8fafa 88%, #c5c9c8)",
+        "lightValue": "#4f5052"
+      },
+      "accent-press": {
+        "role": "primary",
+        "displayName": "Silver",
+        "canonical": "#c5c9c8",
+        "lightValue": "#0d0e10"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Seasalt Whisper",
+        "canonical": "rgb(248 250 250 / 0.1)",
+        "lightValue": "rgb(13 14 16 / 0.06)"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Seasalt Hairline",
+        "canonical": "rgb(248 250 250 / 0.08)",
+        "lightValue": "rgb(13 14 16 / 0.08)"
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Seasalt Hairline Firm",
+        "canonical": "rgb(248 250 250 / 0.16)",
+        "lightValue": "rgb(13 14 16 / 0.16)"
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Night Scrim",
+        "canonical": "rgb(13 14 16 / 0.62)",
+        "lightValue": "rgb(13 14 16 / 0.52)"
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Silver Tone",
+        "canonical": "#c5c9c8",
+        "lightValue": "#4f5052",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Silver Tone",
+        "canonical": "#c5c9c8",
+        "lightValue": "#4f5052",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Seasalt Tone",
+        "canonical": "#f8fafa",
+        "lightValue": "#0d0e10",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Silver Tone",
+        "canonical": "#c5c9c8",
+        "lightValue": "#4f5052",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      },
+      "star": {
+        "role": "status",
+        "displayName": "Silver Rating",
+        "canonical": "#c5c9c8",
+        "lightValue": "#818283",
+        "tonalRamp": ["#0d0e10", "#282728", "#4f5052", "#818283", "#c5c9c8", "#f8fafa"]
+      }
+    },
+    "typographyMeta": {
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "App page header; fluid clamp(30px, 4vw, 44px), the screen's loudest line."
+      },
+      "h3": {
+        "displayName": "Card Title",
+        "purpose": "Settings/dialog card and panel headings (20px/600)."
+      },
+      "body-strong": {
+        "displayName": "Row Label",
+        "purpose": "Setting labels and emphasized copy; the 550 optical weight."
+      },
+      "small": {
+        "displayName": "Dense UI",
+        "purpose": "State lines, pill-select text, compact buttons (13px)."
+      },
+      "caption": {
+        "displayName": "Hint / Metadata",
+        "purpose": "Row hints, chips, save-status line; the 12px label floor."
+      },
+      "micro": {
+        "displayName": "Overline",
+        "purpose": "Uppercase badges and eyebrows only; 11px, never body text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 10px 28px rgb(13 14 16 / 0.35)",
+        "purpose": "Poster cards; switch thumb. Light: 0 14px 30px rgb(13 14 16 / 0.12)."
+      },
+      {
+        "name": "shadow-pop",
+        "value": "0 24px 70px rgb(13 14 16 / 0.62)",
+        "purpose": "Dialogs, menus — anything that floats. Light: 0 28px 80px rgb(13 14 16 / 0.2)."
+      },
+      {
+        "name": "shadow-glow",
+        "value": "0 0 0 1px rgb(248 250 250 / 0.18), 0 0 30px rgb(248 250 250 / 0.12)",
+        "purpose": "Focused media surfaces."
+      },
+      {
+        "name": "frame-shadow",
+        "value": "0 40px 120px rgb(13 14 16 / 0.7)",
+        "purpose": "Desktop app frame over its wallpaper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-fast",
+        "value": "120ms",
+        "purpose": "Color/border state transitions — the settings-screen default."
+      },
+      {
+        "name": "dur-base",
+        "value": "180ms",
+        "purpose": "Dialog enter/exit."
+      },
+      {
+        "name": "dur-slow",
+        "value": "260ms",
+        "purpose": "Larger moves; exits must stay at or below enter durations."
+      },
+      {
+        "name": "dur-slower",
+        "value": "400ms",
+        "purpose": "Rare, deliberate transitions."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Standard easing for all state transitions."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.4, 0, 1, 1)",
+        "purpose": "Exits."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Paired enter/exit moves."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "ADVISORY (pre-existing, carried honestly): overshoot easing still defined in tokens.css; not a default for new surfaces — prefer ease-out. Reduced motion linearizes it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "layout": [
+      {
+        "name": "layout-settings",
+        "value": "1240px",
+        "purpose": "NEW this build: max-w-settings; the settings status board's two-column container."
+      },
+      {
+        "name": "range-vela",
+        "value": "@utility in index.css",
+        "purpose": "NEW this build: token-themed native range (4px rail, 16px thumb, accent progress, 2px focus outline); replaces appearance-none resets."
+      },
+      {
+        "name": "layout-content",
+        "value": "1800px",
+        "purpose": "max-w-content app canvas."
+      },
+      {
+        "name": "layout-dialog",
+        "value": "640px",
+        "purpose": "Centered dialogs."
+      },
+      {
+        "name": "layout-sheet",
+        "value": "420px",
+        "purpose": "Side sheets and the player panel."
+      },
+      {
+        "name": "layout-reading",
+        "value": "65ch",
+        "purpose": "max-w-reading prose/label measure."
+      },
+      {
+        "name": "page-gutter",
+        "value": "16px / 24px / 32px",
+        "purpose": "px-page at <640 / 640 / 768+."
+      },
+      {
+        "name": "layout-topbar",
+        "value": "64px",
+        "purpose": "h-topbar."
+      },
+      {
+        "name": "settings-grid",
+        "value": "2 cols at md+, gap 20px",
+        "purpose": "Two flowing card columns; mobile keeps reading order via CSS order."
+      },
+      {
+        "name": "focus-ring",
+        "value": "2px solid var(--accent), offset 2px",
+        "purpose": "Global :focus-visible; tabindex=-1 targets stay silent."
+      }
+    ],
+    "classMerge": {
+      "name": "cn()",
+      "value": "src/lib/utils/cn.ts",
+      "purpose": "PROVEN THIS BUILD: tailwind-merge extended with Vela's text-* font-size and text-color class groups, so text-small and text-inverse coexist (stock merge dropped one and blanked primary-button labels). All conditional styling must go through cn()."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Light-on-dark pill for the single primary action on a surface.",
+      "html": "<button class=\"ds-btn-primary\">Resume</button>",
+      "css": ".ds-btn-primary { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control-lg, 44px); min-width: var(--control-lg, 44px); padding-inline: 20px; border: none; border-radius: var(--radius-full, 999px); background: var(--accent, #f8fafa); color: var(--text-inverse, #0d0e10); font-size: var(--type-body-size, 15px); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast, 120ms) var(--ease-out), transform var(--dur-fast, 120ms) var(--ease-out); } .ds-btn-primary:hover { background: var(--accent-hover, #f8fafa); } .ds-btn-primary:active { background: var(--accent-press, #d9d8d4); transform: scale(0.985); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline pill inside cards; sm size is the settings-screen default.",
+      "html": "<button class=\"ds-btn-secondary\">Replace key</button>",
+      "css": ".ds-btn-secondary { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: var(--control-md, 40px); padding-inline: 16px; border: 1px solid var(--border, rgb(248 250 250 / 0.08)); border-radius: var(--radius-full, 999px); background: var(--surface-soft, #282728); color: var(--text, #f8fafa); font-size: var(--type-small-size, 13px); font-weight: 600; white-space: nowrap; cursor: pointer; transition: border-color var(--dur-fast, 120ms) var(--ease-out), background-color var(--dur-fast, 120ms) var(--ease-out); } .ds-btn-secondary:hover { border-color: var(--border-strong, rgb(248 250 250 / 0.16)); background: var(--bg-hover, #282728); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Settings Card",
+      "kind": "card",
+      "refersTo": "settings-card",
+      "description": "The status-board card: title, mandatory state line, hairline-divided rows.",
+      "html": "<section class=\"ds-card\"><h2 class=\"ds-card-title\">Watching</h2><p class=\"ds-card-state\">Autoplay on · Quality adapts to your connection</p><div class=\"ds-row\"><div><p class=\"ds-row-label\">Autoplay next episode</p><p class=\"ds-row-hint\">Rolls straight into the next episode.</p></div><button class=\"ds-chip\" style=\"cursor:default\">On</button></div><div class=\"ds-row\"><div><p class=\"ds-row-label\">Preferred quality</p></div><span class=\"ds-select\">Auto</span></div></section>",
+      "css": ".ds-card { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); border-radius: var(--vela-radius-lg, 18px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--surface-soft, #282728); padding: 24px 24px 12px; max-width: 640px; } .ds-card-title { margin: 0; font-size: var(--type-h3-size, 20px); line-height: var(--type-h3-line, 26px); font-weight: 600; color: var(--text, #f8fafa); } .ds-card-state { margin: 8px 0 0; font-size: var(--type-small-size, 13px); line-height: var(--type-small-line, 18px); color: var(--text-muted, #c5c9c8); } .ds-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 16px; border-top: 1px solid var(--border, rgb(248 250 250 / 0.08)); margin-top: 8px; } .ds-row-label { margin: 0; font-size: 15px; line-height: 24px; font-weight: 550; color: var(--text, #f8fafa); } .ds-row-hint { margin: 4px 0 0; font-size: 12px; line-height: 20px; color: var(--text-muted, #c5c9c8); } .ds-chip { margin-left: 8px; display: inline-flex; align-items: center; border: none; border-radius: var(--radius-full, 999px); background: var(--bg-raised, #282728); padding: 2px 8px; font-size: 12px; line-height: 16px; color: var(--text-muted, #c5c9c8); } .ds-select { display: inline-flex; align-items: center; height: var(--control-md, 40px); padding-inline: 16px 36px; border: 1px solid var(--border, rgb(248 250 250 / 0.08)); border-radius: var(--radius-full, 999px); background: var(--surface, #0d0e10); color: var(--text, #f8fafa); font-size: 13px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "44px text field, soft-cornered (26px), hairline; invalid shifts to danger.",
+      "html": "<input class=\"ds-input\" placeholder=\"api_key…\">",
+      "css": ".ds-input { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); height: var(--control-lg, 44px); width: 100%; box-sizing: border-box; border-radius: var(--vela-radius-xl, 26px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--surface-soft, #282728); padding-inline: 16px; color: var(--text, #f8fafa); font-size: 15px; transition: border-color var(--dur-fast, 120ms) var(--ease-out); } .ds-input::placeholder { color: var(--text-faint, rgb(197 201 200 / 0.72)); } .ds-input:hover { border-color: var(--border-strong, rgb(248 250 250 / 0.16)); } .ds-input:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; } .ds-input:invalid, .ds-input[aria-invalid='true'] { border-color: var(--danger, #f8fafa); } .ds-input:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "refersTo": "switch-track",
+      "description": "44×24 pill; track swaps to accent, thumb from ink to inverse.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-switch-thumb\"></span></button>",
+      "css": ".ds-switch { position: relative; width: 44px; height: 24px; border-radius: var(--radius-full, 999px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--bg-hover, #282728); cursor: pointer; padding: 0; transition: background-color var(--dur-fast, 120ms) var(--ease-out), border-color var(--dur-fast, 120ms) var(--ease-out); } .ds-switch-thumb { position: absolute; top: 50%; left: 2px; width: 20px; height: 20px; border-radius: var(--radius-full, 999px); background: var(--text, #f8fafa); box-shadow: var(--shadow-card, 0 10px 28px rgb(13 14 16 / 0.35)); transform: translateY(-50%); transition: transform var(--dur-fast, 120ms) var(--ease-out), background-color var(--dur-fast, 120ms) var(--ease-out); } .ds-switch[aria-checked='true'] { border-color: transparent; background: var(--accent, #f8fafa); } .ds-switch[aria-checked='true'] .ds-switch-thumb { transform: translate(20px, -50%); background: var(--text-inverse, #0d0e10); } .ds-switch:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; } .ds-switch:disabled { opacity: 0.5; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segmented-active",
+      "description": "Pill group; the active segment inverts like the primary button.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn\">System</button><button class=\"ds-seg-btn ds-seg-on\">Dark</button><button class=\"ds-seg-btn\">Light</button></div>",
+      "css": ".ds-seg { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); display: inline-flex; gap: 4px; border-radius: var(--radius-full, 999px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--surface, #0d0e10); padding: 4px; } .ds-seg-btn { border: none; border-radius: var(--radius-full, 999px); background: transparent; padding: 8px 16px; font-size: 13px; color: var(--text-muted, #c5c9c8); cursor: pointer; transition: color var(--dur-fast, 120ms) var(--ease-out), background-color var(--dur-fast, 120ms) var(--ease-out); } .ds-seg-btn:hover { color: var(--text, #f8fafa); } .ds-seg-on { background: var(--text, #f8fafa); color: var(--text-inverse, #0d0e10); font-weight: 550; } .ds-seg-btn:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Uppercase micro pill; 15% status tint with the full status ink.",
+      "html": "<span class=\"ds-badge-success\">Stored in keychain</span>",
+      "css": ".ds-badge-success { font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); display: inline-flex; align-items: center; gap: 4px; border-radius: var(--radius-full, 999px); border: 1px solid transparent; background: rgb(197 201 200 / 0.15); color: var(--success, #c5c9c8); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; }"
+    },
+    {
+      "name": "Range Slider (range-vela)",
+      "kind": "input",
+      "description": "Token-themed native range landed this build; rail, thumb, progress and focus all from the palette.",
+      "html": "<input type=\"range\" class=\"ds-range\" min=\"12\" max=\"48\" value=\"24\">",
+      "css": ".ds-range { appearance: none; width: 100%; height: 4px; border-radius: var(--radius-full, 999px); background: var(--surface-strong, #4f5052); cursor: pointer; } .ds-range::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: var(--radius-full, 999px); background: var(--text, #f8fafa); transition: background-color var(--dur-fast, 120ms) var(--ease-out), transform var(--dur-fast, 120ms) var(--ease-out); } .ds-range:hover::-webkit-slider-thumb { background: var(--accent, #f8fafa); } .ds-range:active::-webkit-slider-thumb { transform: scale(1.12); } .ds-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; } .ds-range::-moz-range-thumb { width: 16px; height: 16px; border: none; border-radius: var(--radius-full, 999px); background: var(--text, #f8fafa); } .ds-range::-moz-range-track { height: 4px; border-radius: var(--radius-full, 999px); background: var(--surface-strong, #4f5052); } .ds-range::-moz-range-progress { height: 4px; border-radius: var(--radius-full, 999px); background: var(--accent, #f8fafa); } .ds-range:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "description": "Floating 640px panel: 26px corners, popover shadow over a blurred scrim.",
+      "html": "<div class=\"ds-dialog-scrim\"><div class=\"ds-dialog\"><h3 class=\"ds-dialog-title\">Clear metadata cache</h3><p class=\"ds-dialog-desc\">Titles will re-fetch on next visit.</p><div class=\"ds-dialog-actions\"><button class=\"ds-btn-secondary\">Cancel</button><button class=\"ds-btn-danger\">Clear cache</button></div></div></div>",
+      "css": ".ds-dialog-scrim { position: fixed; inset: 0; background: var(--overlay, rgb(13 14 16 / 0.62)); backdrop-filter: blur(4px); display: grid; place-items: center; font-family: var(--font-sans, 'Inter Variable', Inter, system-ui, sans-serif); } .ds-dialog { width: min(var(--layout-dialog, 640px), calc(100vw - 32px)); border-radius: var(--vela-radius-xl, 26px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--surface, #0d0e10); box-shadow: var(--shadow-pop, 0 24px 70px rgb(13 14 16 / 0.62)); padding: 24px; } .ds-dialog-title { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text, #f8fafa); } .ds-dialog-desc { margin: 8px 0 0; font-size: 15px; line-height: 24px; color: var(--text-muted, #c5c9c8); } .ds-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; } .ds-btn-secondary { height: 44px; padding-inline: 20px; border-radius: var(--radius-full, 999px); border: 1px solid var(--border, rgb(248 250 250 / 0.08)); background: var(--surface-soft, #282728); color: var(--text, #f8fafa); font-size: 15px; font-weight: 600; cursor: pointer; } .ds-btn-danger { height: 44px; padding-inline: 20px; border-radius: var(--radius-full, 999px); border: none; background: var(--danger, #f8fafa); color: var(--text-inverse, #0d0e10); font-size: 15px; font-weight: 600; cursor: pointer; } .ds-btn-secondary:hover { border-color: var(--border-strong, rgb(248 250 250 / 0.16)); background: var(--bg-hover, #282728); } .ds-btn-danger:hover { opacity: 0.9; } .ds-btn-secondary:focus-visible, .ds-btn-danger:focus-visible { outline: 2px solid var(--accent, #f8fafa); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Darkened Room",
+    "overview": "Vela is built like a room with the lights down: a near-black ground that recedes so posters, artwork and video are the brightest things on screen. Depth is tonal, not literal — each nesting level steps one surface token lighter and is separated by a 1-pixel hairline, and shadows appear only when something actually floats. The accent is ink, not color: the primary action is a light-on-dark pill, the same cool white as headline ink, so no hue competes with the artwork. Colour comes from one six-step neutral ramp — Seasalt, Silver, Gray, Davy's gray, Raisin black and Night — and status is reported with tone, icon and copy. Both themes are first-class, and the media layer stays locked to dark in both.",
+    "keyCharacteristics": [
+      "Near-black tonal ground; hairline borders instead of surface shadows",
+      "Monochrome ink accent — light-on-dark pills for primary actions",
+      "Status tones are meaning, never decoration",
+      "Every card answers 'what is it set to right now?' before any control (the state line)",
+      "Soft, pill-forward shapes; one radius ladder, nothing in between",
+      "12px label floor, rem-based type, visible focus, reduced-motion parity"
+    ],
+    "rules": [
+      {
+        "name": "The Artwork Leads Rule",
+        "body": "The accent is ink, not chroma. No hue outside the six-step ramp may appear on screen; status is reported with tone, icon and copy, and the moment color decorates, it stops signaling.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Orphan-Value Rule",
+        "body": "Every literal lives in src/styles/tokens.css. A one-off value in a component is a missing token or a documented exception.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Floor Rule",
+        "body": "Nothing user-facing ships below 12px; 11px exists only as uppercase micro. Prose lines cap around the reading measure (65ch).",
+        "section": "typography"
+      },
+      {
+        "name": "The Optical Weight Rule",
+        "body": "550 and 650 are intentional Inter Variable steps; never round them to 500/700.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Ad-Hoc-Step Rule",
+        "body": "Never write text-[13px], leading-[17px] or tracking-[-0.035em]; if the scale is missing a step, add it to tokens.css first.",
+        "section": "typography"
+      },
+      {
+        "name": "The State Line Rule",
+        "body": "No card is complete without it: one plain-prose sentence under the title that answers 'what is it set to right now?', joined with ' · ' separators, before any control.",
+        "section": "components"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "If a surface is docked, it has a hairline, not a shadow. A shadow means 'this can leave.'",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put a state line under every card title; the card must answer \"what is it set to right now?\" in one sentence before its controls.",
+      "Do use generated token utilities (bg-surface-soft, text-muted, h-control-lg, max-w-settings) or var(--token); add a token to tokens.css + @theme inline + #/dev/ui before using any new value.",
+      "Do combine classes through cn() so Vela's font-size and text-color groups survive the merge.",
+      "Do keep primary actions at the 44px pill (--control-lg/--hit-target); compact controls may run 32–40px but keep 8px between targets.",
+      "Do use status tones and --star only for real status, and check every surface in both themes plus the media layer's fixed-dark values.",
+      "Do convey depth tonally — one surface step + one hairline; reserve the shadow vocabulary for floating layers."
+    ],
+    "donts": [
+      "Don't write raw hex, text-[Npx], rounded-[Npx], z-[N] or off-ladder radii in feature components.",
+      "Don't decorate with color: no gradient outside the media layer and the avatar fallback, no status tone without a state to report, no second accent competing with the artwork.",
+      "Don't ship a label below 12px or replace the 550/650 optical weights with 500/700.",
+      "Don't make a control's state hover-only — hover is additive; focus-visible and active states are required, and the global 2px accent focus ring stays intact.",
+      "Don't adopt --ease-spring's overshoot as a routine easing for new surfaces; the shipped default is --ease-out at --dur-fast/--dur-base.",
+      "Don't branch components on the active theme; semantic tokens already swap, and the media layer intentionally does not."
+    ]
+  }
+}
