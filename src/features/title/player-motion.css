@@ -1,0 +1,36 @@
+/* Player icon motion. Recipe: docs/superpowers/specs/2026-12-08-player-reactive-icons-design.md */
+.vela-player-icon {
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+  vertical-align: middle;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.vela-player-icon > svg {
+  display: block;
+}
+
+:is(button, a, [role='menuitem'], [role='menuitemradio'], [role='menuitemcheckbox']):active
+  .vela-player-icon {
+  transform: translateX(var(--press-x, 0)) rotate(var(--press-rotate, 0deg))
+    scale(var(--press-scale, 0.88));
+}
+
+.vela-icon-pop {
+  animation: vela-icon-pop var(--dur-slow) var(--ease-spring) both;
+}
+
+/* The pop animates the `scale` longhand, not `transform`: `both` would otherwise
+   pin `transform: scale(1)` at the cascade origin and outrank the `:active` press
+   rule, so a popped icon would never react. Scale composes with the press transform. */
+@keyframes vela-icon-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

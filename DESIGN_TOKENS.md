@@ -269,6 +269,13 @@ Exit animations should be at or below the enter duration. Reduced motion
 duration to 0 and every easing to `linear`; opacity-only transitions are the
 fallback.
 
+Player icons follow the same contract: a press scales the glyph to `0.88`
+(directional glyphs nudge 2 px, rotate/settings glyphs turn 30–45°) over
+`--dur-base` with `--ease-spring`; two-meaning glyphs crossfade with a small
+rotate/scale; selected ticks pop in once at `--dur-slow`. The shared components
+live in `src/features/title/player-motion.tsx`. Reduced motion collapses all of
+it through the duration tokens above.
+
 ---
 
 ## 7. Stacking order

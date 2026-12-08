@@ -61,7 +61,7 @@ function Deck(props: {
       <PlayerMobileDeck
         clock={clock}
         active
-        playing={false}
+        playing={props.overrides?.playing ?? false}
         title="1. The Copper Beeches"
         seriesTitle="The Adventures of Sherlock Holmes"
         onTogglePlay={props.overrides?.onTogglePlay ?? vi.fn()}
@@ -169,6 +169,20 @@ describe('PlayerMobileDeck', () => {
     fireEvent.click(screen.getByRole('tab', { name: strings.subtitles.style }));
 
     expect(scroll.scrollTop).toBe(0);
+  });
+
+  it('keeps the play control as one two-state swap', () => {
+    const { rerender } = renderWithProviders(<Deck overrides={{ playing: false }} />);
+
+    expect(
+      screen.getByRole('button', { name: strings.title.play }).querySelector('[data-state]'),
+    ).toHaveAttribute('data-state', 'first');
+
+    rerender(<Deck overrides={{ playing: true }} />);
+
+    expect(
+      screen.getByRole('button', { name: strings.title.pause }).querySelector('[data-state]'),
+    ).toHaveAttribute('data-state', 'second');
   });
 
   it('pins the offset bar outside the caption scroll area', () => {

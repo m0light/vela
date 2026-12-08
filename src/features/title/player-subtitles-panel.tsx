@@ -11,6 +11,7 @@ import { strings } from '@/lib/strings';
 import { cn } from '@/lib/utils/cn';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui';
 import { playerPopoverPanel, playerTextButton } from './player-chrome';
+import { PlayerIcon } from './player-motion';
 
 export interface PlayerSubtitlesPanelProps {
   controller: SubtitleController;
@@ -42,7 +43,7 @@ export function PlayerSubtitlesPanel({
           aria-expanded={open}
           className={playerTextButton}
         >
-          <Captions size={17} aria-hidden="true" />
+          <PlayerIcon icon={Captions} size={17} />
           <span className="hidden lg:inline">{strings.subtitles.title}</span>
           {activeCode ? (
             <span className="text-caption text-media-ink-faint">{activeCode}</span>
@@ -71,7 +72,7 @@ export function PlayerSubtitlesPanel({
             onClick={() => onOpenChange(false)}
             className="grid size-9 shrink-0 place-items-center rounded-full text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink"
           >
-            <X size={16} aria-hidden="true" />
+            <PlayerIcon icon={X} size={16} />
           </button>
         </header>
 

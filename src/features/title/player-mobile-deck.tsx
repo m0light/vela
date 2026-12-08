@@ -5,8 +5,6 @@ import {
   EyeOff,
   Gauge,
   LoaderCircle,
-  Pause,
-  Play,
   Rotate3d,
   RotateCcw,
   RotateCw,
@@ -16,6 +14,7 @@ import {
   Timer,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { PlayerIcon, PlayerIconFrame, PlayerPlayPause, PlayerStateIcon } from './player-motion';
 import {
   formatSubtitleDownloads,
   SubtitleOffsetBar,
@@ -84,7 +83,7 @@ const DECK_CONTROL =
   'grid shrink-0 place-items-center rounded-full text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink active:bg-media-ink/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink disabled:opacity-30';
 
 const CHIP =
-  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-caption font-medium transition-colors active:scale-95';
+  'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-caption font-medium transition-colors';
 const CHIP_IDLE =
   'border-media-border bg-media-ink/[0.05] text-media-ink-muted hover:bg-media-ink/10 hover:text-media-ink';
 const CHIP_ACTIVE = 'border-media-ink/45 bg-media-ink/15 text-media-ink';
@@ -94,28 +93,32 @@ const SHEET_ROW =
 
 function SpeedGlyph(): React.JSX.Element {
   return (
-    <svg viewBox="0 0 16 16" width={13} height={13} aria-hidden="true" fill="none">
-      <path
-        d="M3 12a6 6 0 1 1 10 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path d="M8 9l3-2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
+    <PlayerIconFrame>
+      <svg viewBox="0 0 16 16" width={13} height={13} aria-hidden="true" fill="none">
+        <path
+          d="M3 12a6 6 0 1 1 10 0"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path d="M8 9l3-2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    </PlayerIconFrame>
   );
 }
 
 function XGlyph(): React.JSX.Element {
   return (
-    <svg viewBox="0 0 16 16" width={15} height={15} aria-hidden="true" fill="none">
-      <path
-        d="M3.5 3.5l9 9m0-9l-9 9"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
+    <PlayerIconFrame>
+      <svg viewBox="0 0 16 16" width={15} height={15} aria-hidden="true" fill="none">
+        <path
+          d="M3.5 3.5l9 9m0-9l-9 9"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </PlayerIconFrame>
   );
 }
 
@@ -151,7 +154,7 @@ function SheetOption({
         }`}
         aria-hidden="true"
       >
-        {selected ? <Check size={12} strokeWidth={3} /> : null}
+        {selected ? <PlayerIcon icon={Check} size={12} strokeWidth={3} press="none" pop /> : null}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-small font-medium text-media-ink">{label}</span>
@@ -206,9 +209,10 @@ function CaptionsPanel({ subtitles }: { subtitles: SubtitleController }): React.
         onClick={() => void subtitles.select(track.id)}
         trailing={
           loadingTrackId === track.id ? (
-            <LoaderCircle
+            <PlayerIcon
+              icon={LoaderCircle}
               size={14}
-              aria-hidden="true"
+              press="none"
               className="shrink-0 animate-spin text-media-ink-muted"
             />
           ) : syncedTrackIds.includes(track.id) ? (
@@ -246,7 +250,7 @@ function CaptionsPanel({ subtitles }: { subtitles: SubtitleController }): React.
     } else if ((status === 'loading' || status === 'idle') && onlineTracks.length === 0) {
       note = (
         <p className="flex items-center gap-2 px-3 py-2 text-caption text-media-ink-faint">
-          <LoaderCircle size={13} aria-hidden="true" className="animate-spin" />
+          <PlayerIcon icon={LoaderCircle} size={13} press="none" className="animate-spin" />
           {strings.subtitles.searching}
         </p>
       );
@@ -326,7 +330,7 @@ function CaptionsPanel({ subtitles }: { subtitles: SubtitleController }): React.
           disabled={!activeTrack}
           className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-media-border bg-media-ink/5 text-caption font-medium text-media-ink-muted active:bg-media-ink/10 disabled:opacity-40"
         >
-          <SkipForward size={14} aria-hidden="true" />
+          <PlayerIcon icon={SkipForward} size={14} press="forward" />
           {strings.subtitles.tryNext}
         </button>
       </div>
@@ -357,7 +361,7 @@ function QualityPanel({
         }`}
       >
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-media-ink/10">
-          <Gauge size={18} aria-hidden="true" />
+          <PlayerIcon icon={Gauge} size={18} />
         </span>
         <span className="min-w-0 flex-1">
           <span className="text-body font-semibold">{strings.title.qualityAuto}</span>
@@ -365,7 +369,7 @@ function QualityPanel({
             {strings.title.qualityAutoHint}
           </span>
         </span>
-        {quality === 'auto' ? <Check size={16} aria-hidden="true" /> : null}
+        {quality === 'auto' ? <PlayerIcon icon={Check} size={16} press="none" pop /> : null}
       </button>
 
       {sorted.length > 0 ? (
@@ -386,7 +390,9 @@ function QualityPanel({
               >
                 <span className="text-body font-semibold tabular-nums">{level.label}</span>
                 {selected ? (
-                  <Check size={13} aria-hidden="true" className="absolute end-2 top-2" />
+                  <span className="absolute end-2 top-2 grid place-items-center">
+                    <PlayerIcon icon={Check} size={13} press="none" pop />
+                  </span>
                 ) : null}
               </button>
             );
@@ -595,19 +601,19 @@ export function PlayerMobileDeck({
   const displayModeLabel = playerDisplayModeLabel(displayMode);
 
   const tabs: { id: MobileDeckTab; label: string; icon: React.JSX.Element }[] = [
-    { id: 'captions', label: 'CC', icon: <Captions size={15} aria-hidden="true" /> },
-    { id: 'quality', label: strings.title.quality, icon: <Gauge size={15} aria-hidden="true" /> },
+    { id: 'captions', label: 'CC', icon: <PlayerIcon icon={Captions} size={15} /> },
+    { id: 'quality', label: strings.title.quality, icon: <PlayerIcon icon={Gauge} size={15} /> },
     ...(audioTracks.length > 1
       ? [
           {
             id: 'audio' as const,
             label: strings.title.audio,
-            icon: <AudioLines size={15} aria-hidden="true" />,
+            icon: <PlayerIcon icon={AudioLines} size={15} />,
           },
         ]
       : []),
     { id: 'speed', label: strings.title.speed, icon: <SpeedGlyph /> },
-    { id: 'sleep', label: strings.title.sleepShort, icon: <Timer size={15} aria-hidden="true" /> },
+    { id: 'sleep', label: strings.title.sleepShort, icon: <PlayerIcon icon={Timer} size={15} /> },
   ];
 
   return (
@@ -638,7 +644,13 @@ export function PlayerMobileDeck({
                     onClick={onRotate}
                     className={`${DECK_CONTROL} size-8`}
                   >
-                    <Rotate3d size={16} aria-hidden="true" />
+                    <PlayerStateIcon
+                      icon={Rotate3d}
+                      size={16}
+                      on={landscape}
+                      onRotation={180}
+                      press="rotate"
+                    />
                   </button>
                 ) : null}
                 {onHideControls ? (
@@ -649,7 +661,7 @@ export function PlayerMobileDeck({
                     onClick={onHideControls}
                     className={`${DECK_CONTROL} size-8`}
                   >
-                    <EyeOff size={16} aria-hidden="true" />
+                    <PlayerIcon icon={EyeOff} size={16} />
                   </button>
                 ) : null}
               </div>
@@ -664,7 +676,7 @@ export function PlayerMobileDeck({
                 onClick={onPrevious}
                 className={`${DECK_CONTROL} size-9`}
               >
-                <SkipBack size={18} aria-hidden="true" />
+                <PlayerIcon icon={SkipBack} size={18} press="back" />
               </button>
               <button
                 type="button"
@@ -672,19 +684,15 @@ export function PlayerMobileDeck({
                 onClick={() => onSeekBy(-10)}
                 className={`${DECK_CONTROL} size-10`}
               >
-                <RotateCcw size={20} aria-hidden="true" />
+                <PlayerIcon icon={RotateCcw} size={20} press="back" />
               </button>
               <button
                 type="button"
                 aria-label={playing ? strings.title.pause : strings.title.play}
                 onClick={onTogglePlay}
-                className="grid size-[52px] place-items-center rounded-full bg-media-ink text-media-surface shadow-lg transition-transform active:scale-95"
+                className="grid size-[52px] place-items-center rounded-full bg-media-ink text-media-surface shadow-lg"
               >
-                {playing ? (
-                  <Pause size={21} aria-hidden="true" fill="currentColor" />
-                ) : (
-                  <Play size={21} aria-hidden="true" fill="currentColor" className="ms-0.5" />
-                )}
+                <PlayerPlayPause playing={playing} size={21} className="ms-0.5" />
               </button>
               <button
                 type="button"
@@ -692,7 +700,7 @@ export function PlayerMobileDeck({
                 onClick={() => onSeekBy(10)}
                 className={`${DECK_CONTROL} size-10`}
               >
-                <RotateCw size={20} aria-hidden="true" />
+                <PlayerIcon icon={RotateCw} size={20} press="forward" />
               </button>
               <button
                 type="button"
@@ -701,7 +709,7 @@ export function PlayerMobileDeck({
                 onClick={onNext}
                 className={`${DECK_CONTROL} size-9`}
               >
-                <SkipForward size={18} aria-hidden="true" />
+                <PlayerIcon icon={SkipForward} size={18} press="forward" />
               </button>
             </div>
           </div>
@@ -713,7 +721,7 @@ export function PlayerMobileDeck({
               onClick={() => openSheet('captions')}
               className={`${CHIP} ${activeCaption ? CHIP_ACTIVE : CHIP_IDLE}`}
             >
-              <Captions size={13} aria-hidden="true" />
+              <PlayerIcon icon={Captions} size={13} />
               {captionCode}
             </button>
             <button
@@ -722,7 +730,7 @@ export function PlayerMobileDeck({
               onClick={() => openSheet('quality')}
               className={`${CHIP} ${quality !== 'auto' ? CHIP_ACTIVE : CHIP_IDLE}`}
             >
-              <Gauge size={13} aria-hidden="true" />
+              <PlayerIcon icon={Gauge} size={13} />
               {qualityLabel}
             </button>
             {onCycleDisplayMode ? (
@@ -733,7 +741,7 @@ export function PlayerMobileDeck({
                 onClick={onCycleDisplayMode}
                 className={`${CHIP} ${displayMode !== 'fit' ? CHIP_ACTIVE : CHIP_IDLE}`}
               >
-                <Scaling size={13} aria-hidden="true" />
+                <PlayerIcon icon={Scaling} size={13} />
                 {displayModeLabel}
               </button>
             ) : null}
@@ -744,7 +752,7 @@ export function PlayerMobileDeck({
                 onClick={() => openSheet('audio')}
                 className={`${CHIP} ${audioTrack !== 0 ? CHIP_ACTIVE : CHIP_IDLE}`}
               >
-                <AudioLines size={13} aria-hidden="true" />
+                <PlayerIcon icon={AudioLines} size={13} />
                 {audioCode}
               </button>
             ) : null}
@@ -769,7 +777,7 @@ export function PlayerMobileDeck({
               onClick={() => openSheet('sleep')}
               className={`${CHIP} ${sleepActive ? CHIP_ACTIVE : CHIP_IDLE}`}
             >
-              <Timer size={13} aria-hidden="true" />
+              <PlayerIcon icon={Timer} size={13} />
               {sleepAtEnd || sleepDeadline ? strings.title.sleepShort : strings.title.sleepOff}
             </button>
           </div>

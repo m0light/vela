@@ -16,6 +16,7 @@ import { AUTO_SERVER, type ServerOption } from '@/lib/playback/server-labels';
 import { strings } from '@/lib/strings';
 import { playerMenuRow, playerPopoverPanel } from './player-chrome';
 import { countLabel, formatRuntime } from './format';
+import { PlayerIcon } from './player-motion';
 import type { NativeSeries, NativeSeriesEpisode } from './player-types';
 
 interface PlayerSidePanelProps {
@@ -76,7 +77,7 @@ function EpisodeCard({
           />
           <span className="absolute inset-0 grid place-items-center">
             <span className="grid size-9 place-items-center rounded-full border border-media-border-strong bg-media-scrim text-media-ink shadow-lg backdrop-blur transition-transform group-hover:scale-105">
-              <Play size={14} aria-hidden="true" fill="currentColor" className="translate-x-px" />
+              <PlayerIcon icon={Play} size={14} className="translate-x-px" fill="currentColor" />
             </span>
           </span>
           {current ? (
@@ -85,13 +86,13 @@ function EpisodeCard({
             </span>
           ) : item.watched ? (
             <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-media-ink text-media-surface">
-              <Check size={14} aria-hidden="true" />
+              <PlayerIcon icon={Check} size={14} press="none" pop />
               <span className="sr-only">{strings.title.watched}</span>
             </span>
           ) : null}
           {hidden ? (
             <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-media-scrim py-1.5 text-caption font-medium text-media-ink-muted backdrop-blur">
-              <EyeOff size={11} aria-hidden="true" /> {strings.title.revealSpoiler}
+              <PlayerIcon icon={EyeOff} size={11} /> {strings.title.revealSpoiler}
             </span>
           ) : null}
         </span>
@@ -198,7 +199,7 @@ export function PlayerSidePanel({
           onClick={onClose}
           className="grid size-9 shrink-0 place-items-center rounded-full border border-media-border bg-media-ink/5 text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink"
         >
-          <X size={16} aria-hidden="true" />
+          <PlayerIcon icon={X} size={16} press="scale" />
         </button>
       </header>
 
@@ -217,9 +218,10 @@ export function PlayerSidePanel({
               <span className="min-w-0 flex-1 truncate text-caption font-semibold text-media-ink">
                 {valueLabel}
               </span>
-              <ChevronDown
+              <PlayerIcon
+                icon={ChevronDown}
                 size={13}
-                aria-hidden="true"
+                press="none"
                 className="shrink-0 text-media-ink-faint"
               />
             </button>
@@ -240,7 +242,13 @@ export function PlayerSidePanel({
                     className={playerMenuRow}
                   >
                     <DropdownMenu.ItemIndicator>
-                      <Check size={13} aria-hidden="true" className="shrink-0 text-media-ink" />
+                      <PlayerIcon
+                        icon={Check}
+                        size={13}
+                        press="none"
+                        pop
+                        className="shrink-0 text-media-ink"
+                      />
                     </DropdownMenu.ItemIndicator>
                     <span className="min-w-0 flex-1">
                       {option.id === AUTO_SERVER ? strings.title.sourceAuto : option.label}
@@ -279,9 +287,10 @@ export function PlayerSidePanel({
                     </option>
                   ))}
                 </select>
-                <ChevronDown
+                <PlayerIcon
+                  icon={ChevronDown}
                   size={13}
-                  aria-hidden="true"
+                  press="none"
                   className="shrink-0 text-media-ink-faint"
                 />
               </label>
@@ -292,7 +301,12 @@ export function PlayerSidePanel({
             )}
 
             <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full border border-media-border bg-media-ink/5 px-3 focus-within:border-media-border-strong">
-              <Search size={13} aria-hidden="true" className="shrink-0 text-media-ink-faint" />
+              <PlayerIcon
+                icon={Search}
+                size={13}
+                press="none"
+                className="shrink-0 text-media-ink-faint"
+              />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -309,7 +323,7 @@ export function PlayerSidePanel({
               aria-label={strings.title.nextEpisode}
               className="grid size-9 shrink-0 place-items-center rounded-full border border-media-border bg-media-ink/5 text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink disabled:opacity-30"
             >
-              <SkipForward size={15} aria-hidden="true" />
+              <PlayerIcon icon={SkipForward} size={15} press="forward" />
             </button>
           </div>
 
@@ -325,9 +339,9 @@ export function PlayerSidePanel({
               }`}
             >
               {spoilers ? (
-                <EyeOff size={12} aria-hidden="true" />
+                <PlayerIcon icon={EyeOff} size={12} />
               ) : (
-                <Eye size={12} aria-hidden="true" />
+                <PlayerIcon icon={Eye} size={12} />
               )}{' '}
               {spoilers ? strings.title.hideSpoilers : strings.title.showSpoilers}
             </button>
@@ -389,7 +403,8 @@ export function PlayerSidePanel({
               onClick={onOpenExternal}
               className="inline-flex items-center gap-1.5 text-caption font-medium text-media-ink-muted hover:text-media-ink"
             >
-              {strings.actions.openInBrowser} <ExternalLink size={12} aria-hidden="true" />
+              {strings.actions.openInBrowser}{' '}
+              <PlayerIcon icon={ExternalLink} size={12} press="none" />
             </button>
           </div>
         )}

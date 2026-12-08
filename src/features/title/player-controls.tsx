@@ -1,20 +1,15 @@
-import {
-  Maximize2,
-  Minimize2,
-  Pause,
-  Play,
-  Repeat2,
-  SkipBack,
-  SkipForward,
-  Timer,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
+import { Repeat2, SkipBack, SkipForward, Timer } from 'lucide-react';
 import { Tooltip } from '@/components/ui';
 import { formatPlaybackTime } from '@/lib/playback/time';
 import type { PlaybackClock } from '@/lib/playback/clock';
 import { strings } from '@/lib/strings';
 import { playerIconButton, playerPrimaryButton } from './player-chrome';
+import {
+  PlayerFullscreenIcon,
+  PlayerIcon,
+  PlayerPlayPause,
+  PlayerVolumeIcon,
+} from './player-motion';
 import { PlaybackClock as ClockReadout, SeekBar } from './player-timeline';
 
 export interface PlayerControlsProps {
@@ -107,7 +102,7 @@ export function PlayerControls({
               onClick={onPrevious}
               className={playerIconButton}
             >
-              <SkipBack size={17} aria-hidden="true" />
+              <PlayerIcon icon={SkipBack} size={17} press="back" />
             </button>
           </Tooltip>
         ) : null}
@@ -119,11 +114,7 @@ export function PlayerControls({
             onClick={onTogglePlay}
             className={playerPrimaryButton}
           >
-            {playing ? (
-              <Pause size={19} aria-hidden="true" fill="currentColor" />
-            ) : (
-              <Play size={19} aria-hidden="true" fill="currentColor" className="translate-x-px" />
-            )}
+            <PlayerPlayPause playing={playing} size={19} className="translate-x-px" />
           </button>
         </Tooltip>
 
@@ -136,7 +127,7 @@ export function PlayerControls({
               onClick={onNext}
               className={playerIconButton}
             >
-              <SkipForward size={17} aria-hidden="true" />
+              <PlayerIcon icon={SkipForward} size={17} press="forward" />
             </button>
           </Tooltip>
         ) : null}
@@ -149,11 +140,7 @@ export function PlayerControls({
               onClick={onToggleMute}
               className={playerIconButton}
             >
-              {muted || volume === 0 ? (
-                <VolumeX size={18} aria-hidden="true" />
-              ) : (
-                <Volume2 size={18} aria-hidden="true" />
-              )}
+              <PlayerVolumeIcon muted={muted || volume === 0} size={18} />
             </button>
           </Tooltip>
           <input
@@ -188,7 +175,7 @@ export function PlayerControls({
             title={strings.title.sleepTimer}
             className="inline-flex h-7 items-center gap-1.5 rounded-full border border-media-border-strong px-2 text-caption tabular-nums text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink"
           >
-            <Timer size={12} aria-hidden="true" />
+            <PlayerIcon icon={Timer} size={12} />
             {formatPlaybackTime(sleepRemaining)}
           </button>
         ) : null}
@@ -200,7 +187,7 @@ export function PlayerControls({
             title={strings.title.loopClear}
             className="inline-flex h-7 items-center gap-1.5 rounded-full border border-media-border-strong px-2 text-caption font-semibold text-media-ink-muted transition-colors hover:bg-media-ink/10 hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink"
           >
-            <Repeat2 size={12} aria-hidden="true" />
+            <PlayerIcon icon={Repeat2} size={12} />
             {strings.title.loopActive}
           </button>
         ) : null}
@@ -208,20 +195,16 @@ export function PlayerControls({
         <div className="ml-auto flex items-center gap-1">
           {subtitlesMenu}
           {settingsMenu}
-          <Tooltip content={fullscreen ? strings.actions.exitFullscreen : strings.actions.fullscreen}>
+          <Tooltip
+            content={fullscreen ? strings.actions.exitFullscreen : strings.actions.fullscreen}
+          >
             <button
               type="button"
-              aria-label={
-                fullscreen ? strings.actions.exitFullscreen : strings.actions.fullscreen
-              }
+              aria-label={fullscreen ? strings.actions.exitFullscreen : strings.actions.fullscreen}
               onClick={onToggleFullscreen}
               className={playerIconButton}
             >
-              {fullscreen ? (
-                <Minimize2 size={18} aria-hidden="true" />
-              ) : (
-                <Maximize2 size={18} aria-hidden="true" />
-              )}
+              <PlayerFullscreenIcon fullscreen={fullscreen} size={18} />
             </button>
           </Tooltip>
         </div>
