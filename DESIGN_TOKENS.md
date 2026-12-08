@@ -233,7 +233,7 @@ Layout containers feed `max-w-*` utilities:
 | `--layout-sheet`         | 420 px      | `max-w-sheet`                                           |
 | `--layout-onboarding`    | 560 px      | `max-w-onboarding`                                      |
 | `--layout-tooltip`       | 280 px      | `max-w-tooltip`                                         |
-| `--layout-topbar`        | 64 px       | Legacy top-bar height; the bottom dock capsule is 56 px |
+| `--layout-topbar`        | 64 px       | `h-topbar`; content clears it, heroes run under it      |
 | `--page-gutter`          | 16/24/32 px | `px-page`                                               |
 
 Player panel: `--layout-player-panel: 420px`; poster widths: 148/164/180/220 px.
@@ -277,7 +277,7 @@ fallback.
 | ------------- | ------- | ------------------------ |
 | `--z-raised`  | 10      | Badges over artwork      |
 | `--z-sticky`  | 20      | In-flow sticky elements  |
-| `--z-header`  | 30      | Floating dock            |
+| `--z-header`  | 30      | App header bar           |
 | `--z-overlay` | 40      | Scrims                   |
 | `--z-modal`   | 50      | Dialogs, command palette |
 | `--z-player`  | 60      | Full-screen player       |
@@ -357,7 +357,7 @@ z-\[|z-(10|20|30|40|50|60)\b
 ```
 
 Migrated to tokens: core primitives (`Button`, `IconButton`, `Badge`, `Input`,
-`Field`, `Tabs`, `Dialog`, `Tooltip`), dock, command palette, app shell,
+`Field`, `Tabs`, `Dialog`, `Tooltip`), app header, command palette, app shell,
 onboarding, route error, media cards, title hero, player panel/dialog, native
 player chrome, subtitle shadows, and skeleton/container widths.
 

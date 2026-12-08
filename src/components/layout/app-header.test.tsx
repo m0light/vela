@@ -5,16 +5,16 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { strings } from '@/lib/strings';
 import { useUiStore } from '@/lib/stores/ui';
 import { renderWithProviders } from '@/test/render';
-import { AppDock } from './app-dock';
+import { AppHeader } from './app-header';
 
-function renderDock(path = '/'): void {
+function renderHeader(path = '/'): void {
   renderWithProviders(
     <Routes>
       <Route
         path="*"
         element={
           <>
-            <AppDock />
+            <AppHeader />
             <main id="main-content" />
           </>
         }
@@ -24,13 +24,13 @@ function renderDock(path = '/'): void {
   );
 }
 
-describe('AppDock', () => {
+describe('AppHeader', () => {
   beforeEach(() => {
     useUiStore.setState({ paletteOpen: false });
   });
 
   it('marks the current destination', () => {
-    renderDock('/movies');
+    renderHeader('/movies');
 
     expect(screen.getByRole('link', { name: strings.nav.movies })).toHaveAttribute(
       'aria-current',
@@ -42,7 +42,7 @@ describe('AppDock', () => {
   });
 
   it('opens the command palette from the search control', async () => {
-    renderDock();
+    renderHeader();
     const [search] = screen.getAllByRole('button', { name: strings.nav.search });
     if (!search) throw new Error('search control missing');
 
@@ -51,8 +51,17 @@ describe('AppDock', () => {
     expect(useUiStore.getState().paletteOpen).toBe(true);
   });
 
+  it('shows the search pill and the icon button on opposite sides of lg', () => {
+    renderHeader();
+    const [pill, icon] = screen.getAllByRole('button', { name: strings.nav.search });
+    if (!pill || !icon) throw new Error('search controls missing');
+
+    expect(pill).toHaveClass('lg:flex');
+    expect(icon).toHaveClass('lg:hidden');
+  });
+
   it('keeps every destination reachable from the compact menu', async () => {
-    renderDock('/tv');
+    renderHeader('/tv');
     await userEvent.click(screen.getByRole('button', { name: strings.nav.primary }));
 
     const menu = await screen.findByRole('menu');
@@ -62,5 +71,26 @@ describe('AppDock', () => {
       'page',
     );
     expect(within(menu).getByRole('menuitem', { name: strings.nav.anime })).toBeInTheDocument();
+  });
+
+  it('links the brand home', () => {
+    renderHeader('/movies');
+
+    expect(screen.getByRole('link', { name: strings.app.name })).toHaveAttribute('href', '/');
+  });
+
+  it('sends the account control to profiles', () => {
+    renderHeader('/movies');
+
+    expect(screen.getByRole('link', { name: strings.nav.settings })).toHaveAttribute(
+      'href',
+      '/settings?tab=profiles',
+    );
+  });
+
+  it('renders the account control before a profile resolves', () => {
+    renderHeader();
+
+    expect(screen.getByRole('link', { name: strings.nav.settings })).toBeInTheDocument();
   });
 });

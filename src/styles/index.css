@@ -331,20 +331,20 @@ html[dir='rtl'] * {
   animation: vela-title-copy-in var(--dur-slower) var(--ease-out) var(--dur-fast) both;
 }
 
-/* The bottom Dock settles in once on launch; menus rise from their trigger. */
-@keyframes vela-dock-in {
+/* The header settles in once on launch; menus rise from their trigger. */
+@keyframes vela-header-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@utility dock-enter {
-  animation: vela-dock-in var(--dur-slow) var(--ease-out);
+@utility header-enter {
+  animation: vela-header-in var(--dur-slow) var(--ease-out);
 }
 
 @keyframes vela-menu-in {
