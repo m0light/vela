@@ -1,4 +1,5 @@
 import { Captions, Check, LoaderCircle, SkipForward } from 'lucide-react';
+import { PlayerIcon } from '@/features/title/player-motion';
 import {
   SUBTITLE_BACKGROUND_IDS,
   SUBTITLE_DEFAULT_BACKGROUND,
@@ -50,7 +51,9 @@ function SubtitleRow({
       }`}
     >
       <span className="min-w-0 flex-1">{children}</span>
-      {selected ? <Check size={13} aria-hidden="true" className="shrink-0 text-media-ink" /> : null}
+      {selected ? (
+        <PlayerIcon icon={Check} size={13} press="none" pop className="shrink-0 text-media-ink" />
+      ) : null}
     </button>
   );
 }
@@ -133,9 +136,10 @@ function TrackRow({
           <span className="block truncate text-caption text-media-ink-faint">{secondary}</span>
         </span>
         {loading ? (
-          <LoaderCircle
+          <PlayerIcon
+            icon={LoaderCircle}
             size={13}
-            aria-hidden="true"
+            press="none"
             className="shrink-0 animate-spin text-media-ink-muted"
           />
         ) : null}
@@ -209,7 +213,7 @@ function OnlineSection({ controller }: { controller: SubtitleController }): Reac
   } else if ((status === 'loading' || status === 'idle') && onlineTracks.length === 0) {
     note = (
       <p className="flex items-center gap-2 px-3 py-2 text-caption text-media-ink-faint">
-        <LoaderCircle size={12} aria-hidden="true" className="animate-spin" />
+        <PlayerIcon icon={LoaderCircle} size={12} press="none" className="animate-spin" />
         {strings.subtitles.searching}
       </p>
     );
@@ -322,7 +326,7 @@ export function SubtitleOffsetBar({
           </output>
           {dense ? (
             <button type="button" onClick={onSync} disabled={!canSync} className={denseActionClass}>
-              <Captions size={12} aria-hidden="true" />
+              <PlayerIcon icon={Captions} size={12} />
               {strings.subtitles.syncNow}
             </button>
           ) : null}
@@ -375,7 +379,7 @@ export function SubtitleOffsetBar({
       {dense ? null : (
         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-1 gap-y-1">
           <button type="button" onClick={onSync} disabled={!canSync} className={actionClass}>
-            <Captions size={12} aria-hidden="true" />
+            <PlayerIcon icon={Captions} size={12} />
             {strings.subtitles.syncNow}
           </button>
           {showTryNext ? (
@@ -385,7 +389,7 @@ export function SubtitleOffsetBar({
               disabled={!activeTrack}
               className={`${actionClass} ms-auto justify-end text-end`}
             >
-              <SkipForward size={12} aria-hidden="true" />
+              <PlayerIcon icon={SkipForward} size={12} press="forward" />
               {strings.subtitles.tryNext}
             </button>
           ) : null}
