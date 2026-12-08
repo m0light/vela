@@ -390,7 +390,7 @@ function QualityPanel({
               >
                 <span className="text-body font-semibold tabular-nums">{level.label}</span>
                 {selected ? (
-                  <span className="absolute end-2 top-2">
+                  <span className="absolute end-2 top-2 grid place-items-center">
                     <PlayerIcon icon={Check} size={13} press="none" pop />
                   </span>
                 ) : null}
