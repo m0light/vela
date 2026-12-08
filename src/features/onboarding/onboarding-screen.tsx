@@ -161,7 +161,7 @@ export function OnboardingScreen(): React.JSX.Element {
   );
 
   return (
-    <main className="relative flex min-h-dvh justify-center bg-bg px-page py-10 sm:py-16">
+    <main className="relative flex min-h-dvh justify-center bg-bg px-6 py-10 sm:py-16">
       <div className="relative w-full max-w-onboarding">
         <header className="mb-10">
           <span dir="ltr" className="inline-flex items-center text-text">

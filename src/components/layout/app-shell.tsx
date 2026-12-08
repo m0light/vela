@@ -3,7 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useGlobalShortcuts } from '@/lib/hooks/use-global-shortcuts';
 import { useSettings } from '@/lib/settings/use-settings';
 import { strings } from '@/lib/strings';
-import { AppDock } from './app-dock';
+import { AppHeader } from './app-header';
 import { CommandPalette, ShortcutsDialog } from './command-palette';
 import { PosterTransitionLayer } from '@/components/media/poster-transition';
 
@@ -107,12 +107,12 @@ export function AppShell(): React.JSX.Element {
         {strings.nav.skipToContent}
       </a>
       <div className="relative flex h-full w-full flex-col overflow-hidden bg-surface">
-        <AppDock />
+        <AppHeader />
         <main
           ref={mainRef}
           id="main-content"
           tabIndex={-1}
-          className="min-h-0 flex-1 overflow-y-auto px-page pb-20 focus:outline-none"
+          className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-page pt-topbar pb-20 focus:outline-none"
         >
           <Outlet />
         </main>

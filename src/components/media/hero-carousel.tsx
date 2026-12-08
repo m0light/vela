@@ -24,7 +24,7 @@ interface HeroCarouselProps {
 const SLIDE_MS = 7000;
 export const HERO_SLIDE_LIMIT = 5;
 
-const HERO_HEIGHT =
+export const HERO_HEIGHT =
   'min-h-[clamp(432px,calc(120svh_-_432px),984px)] [@media(max-height:420px)]:min-h-[360px]';
 
 const glassButton = 'border-0 bg-media-ink/10 text-media-ink hover:bg-media-ink/20';
@@ -125,7 +125,7 @@ export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps):
       <section
         aria-label={strings.home.featured}
         className={cn(
-          'bleed-page relative flex flex-col justify-end overflow-hidden bg-media-deep px-page pb-12 text-media-ink',
+          'bleed-page relative flex flex-col justify-end overflow-hidden bg-media-deep px-5 pb-12 text-media-ink sm:px-6 md:px-8',
           HERO_HEIGHT,
         )}
       >
@@ -201,7 +201,7 @@ export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps):
         className="absolute inset-x-0 bottom-0 h-2/6 bg-gradient-to-t from-media-deep via-media-deep/60 to-transparent "
       />
 
-      <div className="relative flex flex-col gap-5 px-page pb-10">
+      <div className="relative flex flex-col gap-5 px-5 pb-10 sm:px-6 md:px-8">
         <div className="max-w-[72%] sm:max-w-[60ch]">
           <p className="text-caption font-medium text-media-ink-muted">
             {active.year ?? strings.home.featured}

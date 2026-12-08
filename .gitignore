@@ -2,6 +2,9 @@
 node_modules/
 .pnpm-store/
 
+# git worktrees (nested checkouts)
+.worktrees/
+
 # builds
 dist/
 dist-ssr/

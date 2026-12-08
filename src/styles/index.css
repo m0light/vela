@@ -261,12 +261,16 @@ html[dir='rtl'] * {
   background-image: var(--media-scrim-bottom);
 }
 
+/* The page gutter: one inset shared by page content, page headers and the top
+ * bar. A display cutout may inset content further, so landscape phones stay
+ * usable. */
 @utility px-page {
-  padding-inline: var(--page-gutter);
+  padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
+  padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
 }
 
 /* Full-bleed media bands: pull a child back out to the viewport edge while
- * its own content keeps the page gutter. Used for the cinematic heroes. */
+ * its own content keeps the page inset. */
 @utility bleed-page {
   margin-inline: calc(var(--page-gutter) * -1);
 }
@@ -331,20 +335,20 @@ html[dir='rtl'] * {
   animation: vela-title-copy-in var(--dur-slower) var(--ease-out) var(--dur-fast) both;
 }
 
-/* The bottom Dock settles in once on launch; menus rise from their trigger. */
-@keyframes vela-dock-in {
+/* The header settles in once on launch; menus rise from their trigger. */
+@keyframes vela-header-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-@utility dock-enter {
-  animation: vela-dock-in var(--dur-slow) var(--ease-out);
+@utility header-enter {
+  animation: vela-header-in var(--dur-slow) var(--ease-out);
 }
 
 @keyframes vela-menu-in {
@@ -360,7 +364,7 @@ html[dir='rtl'] * {
 
 @utility menu-enter {
   animation: vela-menu-in var(--dur-fast) var(--ease-out);
-  transform-origin: bottom center;
+  transform-origin: top center;
 }
 
 @utility skeleton-shimmer {

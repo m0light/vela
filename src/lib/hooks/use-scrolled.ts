@@ -9,7 +9,7 @@ export interface UseScrolledOptions {
 
 /**
  * True once the app's main scroll region has left the top of the page.
- * The floating dock uses it to strengthen its glass while content passes
+ * The app header uses it to strengthen its glass while content passes
  * underneath.
  */
 export function useScrolled({ resetKey, threshold = 12 }: UseScrolledOptions = {}): boolean {

@@ -220,27 +220,29 @@ when it is a fixed decoration.
 
 Layout containers feed `max-w-*` utilities:
 
-| Token                    | Value       | Utility                                                 |
-| ------------------------ | ----------- | ------------------------------------------------------- |
-| `--layout-content`       | 1800 px     | `max-w-content`                                         |
-| `--layout-dev`           | 1600 px     | `max-w-dev`                                             |
-| `--layout-settings`      | 1240 px     | `max-w-settings`                                        |
-| `--layout-reading`       | 65ch        | `max-w-reading`                                         |
-| `--layout-reading-tight` | 52ch        | `max-w-reading-tight`                                   |
-| `--layout-reading-wide`  | 82ch        | `max-w-reading-wide`                                    |
-| `--layout-dialog`        | 640 px      | `max-w-dialog`                                          |
-| `--layout-dialog-sm`     | 480 px      | `max-w-dialog-sm`                                       |
-| `--layout-sheet`         | 420 px      | `max-w-sheet`                                           |
-| `--layout-onboarding`    | 560 px      | `max-w-onboarding`                                      |
-| `--layout-tooltip`       | 280 px      | `max-w-tooltip`                                         |
-| `--layout-topbar`        | 64 px       | Legacy top-bar height; the bottom dock capsule is 56 px |
-| `--page-gutter`          | 16/24/32 px | `px-page`                                               |
+| Token                    | Value           | Utility                                                 |
+| ------------------------ | --------------- | ------------------------------------------------------- |
+| `--layout-content`       | none            | `max-w-content` (full width)                            |
+| `--layout-dev`           | 1600 px         | `max-w-dev`                                             |
+| `--layout-settings`      | 1240 px         | `max-w-settings`                                        |
+| `--layout-reading`       | 65ch            | `max-w-reading`                                         |
+| `--layout-reading-tight` | 52ch            | `max-w-reading-tight`                                   |
+| `--layout-reading-wide`  | 82ch            | `max-w-reading-wide`                                    |
+| `--layout-dialog`        | 640 px          | `max-w-dialog`                                          |
+| `--layout-dialog-sm`     | 480 px          | `max-w-dialog-sm`                                       |
+| `--layout-sheet`         | 420 px          | `max-w-sheet`                                           |
+| `--layout-onboarding`    | 560 px          | `max-w-onboarding`                                      |
+| `--layout-tooltip`       | 280 px          | `max-w-tooltip`                                         |
+| `--layout-topbar`        | 64 px           | `h-topbar`; content clears it, heroes run under it      |
+| `--page-gutter`          | 20 → 24 → 32 px | `px-page`; 24 px from `sm` (640), 32 px from `md` (768) |
 
 Player panel: `--layout-player-panel: 420px`; poster widths: 148/164/180/220 px.
 
 `bleed-page` is the one layout utility with no token of its own: it applies
 `margin-inline: calc(var(--page-gutter) * -1)` so a full-bleed media band can
-reach the viewport edge while its content keeps the page gutter.
+reach the viewport edge while its own content keeps the page inset. Page
+content, page headers and the top bar all share the gutter; only media bands
+cancel it.
 
 ---
 
@@ -284,7 +286,7 @@ it through the duration tokens above.
 | ------------- | ------- | ------------------------ |
 | `--z-raised`  | 10      | Badges over artwork      |
 | `--z-sticky`  | 20      | In-flow sticky elements  |
-| `--z-header`  | 30      | Floating dock            |
+| `--z-header`  | 30      | App header bar           |
 | `--z-overlay` | 40      | Scrims                   |
 | `--z-modal`   | 50      | Dialogs, command palette |
 | `--z-player`  | 60      | Full-screen player       |
@@ -364,7 +366,7 @@ z-\[|z-(10|20|30|40|50|60)\b
 ```
 
 Migrated to tokens: core primitives (`Button`, `IconButton`, `Badge`, `Input`,
-`Field`, `Tabs`, `Dialog`, `Tooltip`), dock, command palette, app shell,
+`Field`, `Tabs`, `Dialog`, `Tooltip`), app header, command palette, app shell,
 onboarding, route error, media cards, title hero, player panel/dialog, native
 player chrome, subtitle shadows, and skeleton/container widths.
 

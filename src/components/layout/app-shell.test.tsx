@@ -53,7 +53,7 @@ describe('AppShell', () => {
     expect(await screen.findByText('Movies destination')).toBeInTheDocument();
   });
 
-  it('opens settings from the dock', async () => {
+  it('opens settings from the header', async () => {
     const user = userEvent.setup();
     renderShell();
 
@@ -63,30 +63,40 @@ describe('AppShell', () => {
     expect(await screen.findByText('Settings destination')).toBeInTheDocument();
   });
 
-  it('switches the dock to its solid scrolled surface', async () => {
+  it('switches the header to its solid scrolled surface', async () => {
     renderShell();
     await screen.findByText('Home content');
     const main = document.getElementById('main-content');
-    const dock = document.querySelector<HTMLElement>('[data-dock]');
-    const capsule = dock?.firstElementChild;
+    const header = document.querySelector<HTMLElement>('[data-header]');
     if (!main) throw new Error('main-content missing');
-    if (!dock) throw new Error('dock missing');
-    if (!capsule) throw new Error('dock capsule missing');
+    if (!header) throw new Error('header missing');
 
-    expect(dock).toHaveAttribute('data-scrolled', 'false');
-    expect(capsule).toHaveClass('bg-surface/70');
-    expect(capsule).not.toHaveClass('bg-surface/90');
+    expect(header).toHaveAttribute('data-scrolled', 'false');
+    expect(header).toHaveClass('bg-transparent');
+    expect(header).not.toHaveClass('bg-surface/90');
 
     main.scrollTop = 400;
     fireEvent.scroll(main);
-    expect(dock).toHaveAttribute('data-scrolled', 'true');
-    expect(capsule).toHaveClass('bg-surface/90');
-    expect(capsule).toHaveClass('shadow-pop');
+    expect(header).toHaveAttribute('data-scrolled', 'true');
+    expect(header).toHaveClass('bg-surface/90');
+    expect(header).toHaveClass('shadow-card');
 
     main.scrollTop = 0;
     fireEvent.scroll(main);
-    expect(dock).toHaveAttribute('data-scrolled', 'false');
-    expect(capsule).toHaveClass('bg-surface/70');
+    expect(header).toHaveAttribute('data-scrolled', 'false');
+    expect(header).toHaveClass('bg-transparent');
+  });
+
+  it('lays the header over the scroll region', async () => {
+    renderShell();
+    await screen.findByText('Home content');
+    const main = document.getElementById('main-content');
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    if (!main) throw new Error('main-content missing');
+    if (!header) throw new Error('header missing');
+
+    expect(main).toHaveClass('pt-topbar');
+    expect(main.contains(header)).toBe(false);
   });
 
   it('restores a page scroll position after navigating back', async () => {

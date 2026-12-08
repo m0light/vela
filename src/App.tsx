@@ -122,14 +122,14 @@ export interface AppProvidersProps {
   platform?: Platform | undefined;
 }
 
-/** Toasts follow the app theme rather than the OS theme and clear the dock. */
+/** Toasts follow the app theme rather than the OS theme. */
 function AppToaster(): React.JSX.Element {
   const { settings } = useSettings();
   return (
     <Toaster
       theme={settings.theme}
       position={settings.appLanguage === 'ar' ? 'bottom-left' : 'bottom-right'}
-      offset={88}
+      offset={24}
       containerAriaLabel={strings.common.notifications}
     />
   );
@@ -185,7 +185,7 @@ function BrowserPreviewBadge(): React.JSX.Element | null {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed top-3 start-4 z-toast flex items-center gap-2 rounded-full bg-bg-raised/90 px-3 py-1.5 text-caption text-muted backdrop-blur"
+      className="pointer-events-none fixed top-[calc(var(--layout-topbar)+var(--space-3))] start-4 z-toast flex items-center gap-2 rounded-full bg-bg-raised/90 px-3 py-1.5 text-caption text-muted backdrop-blur"
     >
       <span aria-hidden="true" className="size-1.5 rounded-full bg-warning" />
       {strings.states.browserBanner}

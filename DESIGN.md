@@ -271,7 +271,7 @@ One centered container per screen; the settings surface defines its own width to
 
 - **Navigation dock:** the top bar is a floating capsule, not a full-width rail — 56px tall, centered with a 12–16px top inset, a soft surface and one active segment. Below `md` the destinations move into a compact menu inside the same capsule; there is never a second nav bar under it. The main column starts 80px from the top so headings clear the capsule, while heroes may pass behind it.
 - **Settings shell:** `max-w-settings` (new token `--layout-settings`, 1240px) centered in the page gutter; a two-column grid at `lg+` with a 48px column gap. The section list is a plain text rail; the active section is heavier ink with a hairline underline, not a filled pill.
-- **Page gutter:** `px-page` follows 16px → 24px (640px) → 32px (768px).
+- **Page gutter:** `px-page` follows 20px → 24px (640px) → 32px (768px); page content, page headers and the top bar all use it, and only `bleed-page` media bands cancel it.
 - **Section anatomy (docked):** a heading plus description, one hairline, then micro group labels over open rows divided by hairlines. Rows use 16–20px vertical padding and no horizontal inset; no enclosing panel and no nested surface.
 - **Row anatomy:** label-left / control-right with a 24px+ gap; the label side is capped at the reading measure so long hints wrap, controls never shrink.
 - **Media bands:** the home hero, title hero and continue feature are `bleed-page` (full viewport width, content still on the page gutter). They keep the fixed dark media layer in both themes. The home hero is content-sized at 20% above the first-rail reserve: `clamp(432px, calc(120svh - 432px), 984px)` (360px below 420px viewport height). Continue is the first rail under the hero — where the personal rail used to start — four across from `lg`, six from `xl`, seven from `2xl`; more entries page horizontally.
@@ -348,7 +348,7 @@ Fluid page title (600), body description in `muted` at the reading measure, acti
 
 ### Top bar (the Dock)
 
-One floating capsule carrying the logo mark, destinations, search and settings; the active destination is a sliding soft-ink segment, not a second pill row. It floats over the page with a light backdrop blur; on scroll it gains a denser surface and a popover shadow. Below `md`, navigation collapses into a menu anchored to the capsule. The Dock is the one page-level chrome surface — it does not license cards elsewhere.
+One floating capsule carrying the logo mark, destinations, search and settings; the active destination is a sliding soft-ink segment, not a second pill row. At the top of the page the bar is transparent so the hero runs to the edge; the destinations sit on the screen's centre line and the bar keeps the same page gutter as page content. On scroll it gains a denser surface, a hairline and a popover shadow. Below `md`, navigation collapses into a menu anchored to the capsule. The Dock is the one page-level chrome surface — it does not license cards elsewhere.
 
 ### Media bands and cards
 

@@ -97,6 +97,7 @@ export default [
       'release/**',
       'coverage/**',
       'node_modules/**',
+      '.worktrees/**',
       'playwright-report/**',
       'test-results/**',
       'docs/**',
