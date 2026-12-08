@@ -86,7 +86,7 @@ function EpisodeCard({
             </span>
           ) : item.watched ? (
             <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full bg-media-ink text-media-surface">
-              <PlayerIcon icon={Check} size={14} pop />
+              <PlayerIcon icon={Check} size={14} press="none" pop />
               <span className="sr-only">{strings.title.watched}</span>
             </span>
           ) : null}

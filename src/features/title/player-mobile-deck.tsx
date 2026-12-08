@@ -154,7 +154,7 @@ function SheetOption({
         }`}
         aria-hidden="true"
       >
-        {selected ? <PlayerIcon icon={Check} size={12} strokeWidth={3} pop /> : null}
+        {selected ? <PlayerIcon icon={Check} size={12} strokeWidth={3} press="none" pop /> : null}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-small font-medium text-media-ink">{label}</span>
@@ -369,7 +369,7 @@ function QualityPanel({
             {strings.title.qualityAutoHint}
           </span>
         </span>
-        {quality === 'auto' ? <PlayerIcon icon={Check} size={16} pop /> : null}
+        {quality === 'auto' ? <PlayerIcon icon={Check} size={16} press="none" pop /> : null}
       </button>
 
       {sorted.length > 0 ? (
@@ -390,7 +390,9 @@ function QualityPanel({
               >
                 <span className="text-body font-semibold tabular-nums">{level.label}</span>
                 {selected ? (
-                  <PlayerIcon icon={Check} size={13} pop className="absolute end-2 top-2" />
+                  <span className="absolute end-2 top-2">
+                    <PlayerIcon icon={Check} size={13} press="none" pop />
+                  </span>
                 ) : null}
               </button>
             );
