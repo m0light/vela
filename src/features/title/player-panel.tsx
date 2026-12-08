@@ -242,7 +242,13 @@ export function PlayerSidePanel({
                     className={playerMenuRow}
                   >
                     <DropdownMenu.ItemIndicator>
-                      <Check size={13} aria-hidden="true" className="shrink-0 text-media-ink" />
+                      <PlayerIcon
+                        icon={Check}
+                        size={13}
+                        press="none"
+                        pop
+                        className="shrink-0 text-media-ink"
+                      />
                     </DropdownMenu.ItemIndicator>
                     <span className="min-w-0 flex-1">
                       {option.id === AUTO_SERVER ? strings.title.sourceAuto : option.label}
