@@ -79,7 +79,7 @@ export function AppHeader(): React.JSX.Element {
       className={cn(
         'pointer-events-none absolute inset-x-0 top-0 z-header border-b border-border backdrop-blur-xl',
         'transition-[background-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)]',
-        scrolled ? 'bg-surface/90 shadow-card' : 'bg-surface/55',
+        scrolled ? 'bg-surface/90 shadow-card' : 'bg-surface/80',
       )}
     >
       <div className="header-enter pointer-events-auto mx-auto flex h-topbar w-full max-w-content items-center justify-between gap-3 px-page">

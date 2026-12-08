@@ -72,7 +72,7 @@ describe('AppShell', () => {
     if (!header) throw new Error('header missing');
 
     expect(header).toHaveAttribute('data-scrolled', 'false');
-    expect(header).toHaveClass('bg-surface/55');
+    expect(header).toHaveClass('bg-surface/80');
     expect(header).not.toHaveClass('bg-surface/90');
 
     main.scrollTop = 400;
@@ -84,7 +84,7 @@ describe('AppShell', () => {
     main.scrollTop = 0;
     fireEvent.scroll(main);
     expect(header).toHaveAttribute('data-scrolled', 'false');
-    expect(header).toHaveClass('bg-surface/55');
+    expect(header).toHaveClass('bg-surface/80');
   });
 
   it('lays the header over the scroll region', async () => {
