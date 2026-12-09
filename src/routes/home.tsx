@@ -8,7 +8,7 @@ import { Button, Skeleton, toastError, toastSuccess } from '@/components/ui';
 import { useAnimeRail } from '@/features/anime/use-anime';
 import { dedupeRails, mediaKey } from '@/features/catalog/home-rails';
 import { useHomeCatalog } from '@/features/catalog/use-home-catalog';
-import { ContinueCard } from '@/features/library/continue-card';
+import { ContinueCard, ContinueRow } from '@/features/library/continue-card';
 import { useContinueEntries } from '@/features/library/continue';
 import { usePersonalRail } from '@/features/library/recommendations';
 import {
@@ -20,6 +20,7 @@ import {
   useRemoveFromContinue,
 } from '@/features/library/use-library';
 import { useTitleDetail } from '@/features/title/use-title';
+import { useMediaQuery } from '@/lib/hooks/use-media-query';
 import { isComplete } from '@/lib/playback/progress';
 import { useSettings } from '@/lib/settings/use-settings';
 import { strings } from '@/lib/strings';
@@ -91,6 +92,65 @@ function ContinueRail({
   );
 }
 
+function ContinueRowSkeleton(): React.JSX.Element {
+  return (
+    <div aria-hidden="true" className="flex items-center gap-3">
+      <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md" />
+      <div className="min-w-0 flex-1 space-y-2">
+        <div className="skeleton-shimmer h-3 w-2/3 rounded-full" />
+        <div className="skeleton-shimmer h-2.5 w-1/2 rounded-full" />
+      </div>
+    </div>
+  );
+}
+
+function HomeContinuePanel({
+  entries,
+  isLoading,
+  onRemove,
+  removing,
+}: {
+  entries: ContinueEntry[];
+  isLoading: boolean;
+  onRemove: (rows: readonly ProgressRow[]) => void;
+  removing: boolean;
+}): React.JSX.Element {
+  return (
+    <section
+      data-home-continue="panel"
+      aria-labelledby="home-continue-heading"
+      aria-busy={isLoading ? 'true' : undefined}
+      className="flex min-h-0 flex-col pt-topbar"
+    >
+      <header className="mb-4 mt-3 flex h-control-lg items-center justify-between gap-3">
+        <h2 id="home-continue-heading" className="min-w-0 text-h3 font-semibold text-text">
+          {strings.home.continueWatching}
+        </h2>
+        <Link
+          to="/library?tab=continue"
+          className="-mx-2 inline-flex h-11 shrink-0 items-center rounded-full px-2 text-caption font-medium text-muted transition-colors hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        >
+          {strings.home.seeAll}
+        </Link>
+      </header>
+      <div className="flex flex-col gap-2">
+        {isLoading
+          ? Array.from({ length: 3 }, (_, index) => <ContinueRowSkeleton key={index} />)
+          : entries.slice(0, 3).map((entry) => (
+              <ContinueRow
+                key={entry.key}
+                row={entry.row}
+                rows={entry.rows}
+                nextUp={entry.nextUp}
+                onRemove={onRemove}
+                removing={removing}
+              />
+            ))}
+      </div>
+    </section>
+  );
+}
+
 function HistoryRailItem({ row }: { row: HistoryRow }): React.JSX.Element | null {
   const detail = useTitleDetail(row.mediaType, row.tmdbId, true);
   if (!detail.data) return null;
@@ -103,6 +163,7 @@ function HistoryRailItem({ row }: { row: HistoryRow }): React.JSX.Element | null
 
 export default function HomePage(): React.JSX.Element {
   const navigate = useNavigate();
+  const isLarge = useMediaQuery('(min-width: 1024px)');
   const { settings, isLoading } = useSettings();
   const { rails, limited, mode, isLoading: catalogLoading, retry } = useHomeCatalog();
   const animeRail = useAnimeRail();
@@ -112,6 +173,7 @@ export default function HomePage(): React.JSX.Element {
   const ratings = useRatings();
   const removeFromContinue = useRemoveFromContinue();
   const continueNow = useContinueEntries(progress.rows, library.rows, 8);
+  const split = isLarge && (continueNow.entries.length > 0 || continueNow.isLoading);
 
   const featured = useMemo(() => rails[0]?.items.slice(0, HERO_SLIDE_LIMIT) ?? [], [rails]);
 
@@ -210,14 +272,39 @@ export default function HomePage(): React.JSX.Element {
     <section aria-label={strings.nav.home} className="-mt-topbar mx-auto w-full max-w-content">
       <h1 className="sr-only">{strings.nav.home}</h1>
 
-      {catalogLoadingEmpty ? (
-        <div role="status" aria-busy="true" className="bleed-page">
-          <span className="sr-only">{strings.states.loading}</span>
-          <div aria-hidden="true" className={cn('skeleton-shimmer w-full', HERO_HEIGHT)} />
-        </div>
-      ) : (
-        <HeroCarousel items={featured} headingLevel="h2" />
-      )}
+      <div
+        className={cn(
+          split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(320px,32%,460px)] lg:gap-4',
+        )}
+      >
+        {catalogLoadingEmpty ? (
+          <div role="status" aria-busy="true" className={cn(!split && 'bleed-page')}>
+            <span className="sr-only">{strings.states.loading}</span>
+            <div
+              aria-hidden="true"
+              className={cn(
+                'skeleton-shimmer w-full',
+                split ? 'min-h-[380px] rounded-lg' : HERO_HEIGHT,
+              )}
+            />
+          </div>
+        ) : (
+          <HeroCarousel
+            items={featured}
+            headingLevel="h2"
+            className={split ? 'min-h-[380px] rounded-lg' : cn('bleed-page', HERO_HEIGHT)}
+          />
+        )}
+
+        {split ? (
+          <HomeContinuePanel
+            entries={continueNow.entries}
+            isLoading={continueNow.isLoading}
+            onRemove={handleRemoveProgress}
+            removing={removeFromContinue.pending}
+          />
+        ) : null}
+      </div>
 
       {/* The hero is the only full-bleed band; every shelf below it keeps a
           content inset so headings and first cards agree with the hero copy. */}
@@ -253,12 +340,14 @@ export default function HomePage(): React.JSX.Element {
           </div>
         ) : null}
 
-        <ContinueRail
-          entries={continueNow.entries}
-          isLoading={continueNow.isLoading}
-          onRemove={handleRemoveProgress}
-          removing={removeFromContinue.pending}
-        />
+        {!isLarge ? (
+          <ContinueRail
+            entries={continueNow.entries}
+            isLoading={continueNow.isLoading}
+            onRemove={handleRemoveProgress}
+            removing={removeFromContinue.pending}
+          />
+        ) : null}
 
         {personal.title ? (
           <Rail title={personal.title}>

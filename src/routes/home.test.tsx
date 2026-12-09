@@ -11,7 +11,21 @@ import HomePage from './home';
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
+
+function stubLargeViewport(): void {
+  vi.stubGlobal('matchMedia', (query: string): MediaQueryList => ({
+    matches: query === '(min-width: 1024px)',
+    media: query,
+    onchange: null,
+    addListener: () => undefined,
+    removeListener: () => undefined,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+    dispatchEvent: () => false,
+  }));
+}
 
 function page(results: unknown[]): Response {
   return HttpResponse.json({
@@ -134,6 +148,48 @@ describe('HomePage', () => {
 
     const page = await screen.findByRole('region', { name: strings.nav.home });
     expect(page).toHaveClass('-mt-topbar');
+  });
+
+  it('puts continue watching beside the hero on large screens', async () => {
+    vi.stubEnv('VELA_TMDB_READ_TOKEN', 'test-token');
+    vi.stubEnv('VELA_TMDB_API_KEY', '');
+    catalogHandlers();
+    stubLargeViewport();
+    const platform = createTestPlatform({ tmdbSource: 'builtin' });
+    await platform.db.progress.upsert({
+      profileId: 1,
+      mediaType: 'movie',
+      tmdbId: -9001,
+      season: 0,
+      episode: 0,
+      positionSeconds: 120,
+      durationSeconds: 600,
+    });
+
+    renderWithProviders(<HomePage />, { platform });
+
+    const heading = await screen.findByRole('heading', {
+      level: 2,
+      name: strings.home.continueWatching,
+    });
+    const panel = heading.closest('[data-home-continue="panel"]');
+    expect(panel).not.toBeNull();
+    expect(await within(panel as HTMLElement).findByRole('link', { name: /The General/ })).toBeInTheDocument();
+  });
+
+  it('lets the hero take the full width when nothing is in progress', async () => {
+    vi.stubEnv('VELA_TMDB_READ_TOKEN', 'test-token');
+    vi.stubEnv('VELA_TMDB_API_KEY', '');
+    catalogHandlers();
+    stubLargeViewport();
+
+    renderWithProviders(<HomePage />, { platform: createTestPlatform({ tmdbSource: 'builtin' }) });
+
+    await screen.findByRole('heading', { level: 2, name: strings.home.popularMovies });
+    expect(
+      screen.queryByRole('heading', { level: 2, name: strings.home.continueWatching }),
+    ).toBeNull();
+    expect(document.querySelector('[data-home-continue="panel"]')).toBeNull();
   });
 
   it('pauses the carousel and saves the hero title to My List', async () => {

@@ -19,6 +19,8 @@ interface HeroCarouselProps {
   items: MediaSummary[];
   /** Browse pages keep their own h1, so the carousel title becomes an h2. */
   headingLevel?: 'h1' | 'h2';
+  /** Layout classes from the page; the carousel fills the box it is given. */
+  className?: string | undefined;
 }
 
 const SLIDE_MS = 7000;
@@ -97,7 +99,11 @@ function HeroActions({ item }: { item: MediaSummary }): React.JSX.Element {
   );
 }
 
-export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps): React.JSX.Element {
+export function HeroCarousel({
+  items,
+  headingLevel = 'h1',
+  className,
+}: HeroCarouselProps): React.JSX.Element {
   const { settings } = useSettings();
   const slides = items.slice(0, HERO_SLIDE_LIMIT);
   const Heading = headingLevel;
@@ -125,8 +131,8 @@ export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps):
       <section
         aria-label={strings.home.featured}
         className={cn(
-          'bleed-page relative flex flex-col justify-end overflow-hidden bg-media-deep px-5 pb-12 text-media-ink sm:px-6 md:px-8',
-          HERO_HEIGHT,
+          'relative isolate flex flex-col justify-end overflow-hidden bg-media-deep px-5 pb-12 text-media-ink sm:px-6 md:px-8',
+          className,
         )}
       >
         <div
@@ -164,8 +170,8 @@ export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps):
       onFocusCapture={() => setHovered(true)}
       onBlurCapture={() => setHovered(false)}
       className={cn(
-        'bleed-page group relative isolate flex flex-col justify-end overflow-hidden bg-media-deep ',
-        HERO_HEIGHT,
+        'group relative isolate flex flex-col justify-end overflow-hidden bg-media-deep',
+        className,
       )}
     >
       {slides.map((item, slideIndex) => (
@@ -183,7 +189,7 @@ export function HeroCarousel({ items, headingLevel = 'h1' }: HeroCarouselProps):
             alt=""
             size="w1280"
             srcSizes={['w780', 'w1280']}
-            sizes="(max-width: 1200px) 100vw, 1100px"
+            sizes="(max-width: 1023px) 100vw, (max-width: 1600px) 66vw, 1100px"
             priority={slideIndex === 0}
             fallback={
               <div className="h-full w-full bg-gradient-to-br from-media-art via-media-art-deep to-media-deep " />
