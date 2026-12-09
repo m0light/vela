@@ -174,7 +174,9 @@ describe('HomePage', () => {
     });
     const panel = heading.closest('[data-home-continue="panel"]');
     expect(panel).not.toBeNull();
-    expect(await within(panel as HTMLElement).findByRole('link', { name: /The General/ })).toBeInTheDocument();
+    expect(
+      await within(panel as HTMLElement).findByRole('link', { name: /The General/ }),
+    ).toBeInTheDocument();
   });
 
   it('lets the hero take the full width when nothing is in progress', async () => {

@@ -84,10 +84,7 @@ export function AppHeader(): React.JSX.Element {
             <BrandWordmark className="hidden h-[22px] w-auto lg:block" />
           </Link>
 
-          <nav
-            aria-label={strings.nav.primary}
-            className="col-start-2 min-w-0 justify-self-center"
-          >
+          <nav aria-label={strings.nav.primary} className="col-start-2 min-w-0 justify-self-center">
             <div className="no-scrollbar max-w-full overflow-x-auto rounded-full border border-border bg-bg-raised/45 p-1">
               <div ref={navRef} className="relative flex items-center">
                 <span

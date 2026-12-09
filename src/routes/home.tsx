@@ -136,16 +136,18 @@ function HomeContinuePanel({
       <div className="flex flex-col gap-2">
         {isLoading
           ? Array.from({ length: 3 }, (_, index) => <ContinueRowSkeleton key={index} />)
-          : entries.slice(0, 3).map((entry) => (
-              <ContinueRow
-                key={entry.key}
-                row={entry.row}
-                rows={entry.rows}
-                nextUp={entry.nextUp}
-                onRemove={onRemove}
-                removing={removing}
-              />
-            ))}
+          : entries
+              .slice(0, 3)
+              .map((entry) => (
+                <ContinueRow
+                  key={entry.key}
+                  row={entry.row}
+                  rows={entry.rows}
+                  nextUp={entry.nextUp}
+                  onRemove={onRemove}
+                  removing={removing}
+                />
+              ))}
       </div>
     </section>
   );
