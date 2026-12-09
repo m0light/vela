@@ -156,6 +156,99 @@ export function FeaturedContinue({
   );
 }
 
+/**
+ * A landscape row for the home page's Continue watching column. It keeps the
+ * same resume and remove targets as `ContinueCard` but trades the poster
+ * overlay for a thumb + copy layout that stacks cleanly in a side panel.
+ */
+export function ContinueRow({
+  row,
+  rows,
+  nextUp = false,
+  onRemove,
+  removing,
+}: {
+  row: ProgressRow;
+  /** Every progress row for this title, used for the watched count. */
+  rows: readonly ProgressRow[];
+  /** Points at the episode after the last finished one, not saved playback. */
+  nextUp?: boolean | undefined;
+  onRemove: (rows: readonly ProgressRow[]) => void;
+  removing: boolean;
+}): React.JSX.Element {
+  const detail = useTitleDetail(row.mediaType, row.tmdbId, true);
+  const percent = progressPercent(row);
+  const title = detail.data?.title ?? `${strings.library.forTitle}${row.tmdbId}`;
+  const artworkPath = detail.data?.backdropPath ?? detail.data?.posterPath ?? null;
+  const meta = rowMeta(row, detail.data?.year);
+  const watched = watchedLabel(rows, detail.data?.numberOfEpisodes);
+
+  if (detail.isLoading) {
+    return (
+      <div aria-hidden="true" className="flex items-center gap-3">
+        <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="skeleton-shimmer h-3 w-2/3 rounded-full" />
+          <div className="skeleton-shimmer h-2.5 w-1/2 rounded-full" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="group/row relative min-w-0">
+      <Link
+        to={resumePath(row)}
+        className="flex items-center gap-3 rounded-lg p-1.5 transition-colors duration-[var(--dur-fast)] hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+      >
+        <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-media-art">
+          <Artwork
+            path={artworkPath}
+            alt=""
+            size="w300"
+            srcSizes={['w300', 'w500']}
+            sizes="112px"
+            className="absolute inset-0"
+            fallback={<ArtworkFallback title={title} />}
+          />
+          <div aria-hidden="true" className="absolute inset-0 media-scrim-bottom" />
+          <span aria-hidden="true" className="absolute inset-0 grid place-items-center">
+            <span className="grid size-8 place-items-center rounded-full border border-media-border-strong bg-media-scrim text-media-ink backdrop-blur">
+              <Play size={13} fill="currentColor" className="translate-x-px" />
+            </span>
+          </span>
+          {nextUp ? null : (
+            <MediaProgress
+              percent={percent}
+              label={strings.title.episodeProgress}
+              className="absolute inset-x-2 bottom-2"
+            />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="line-clamp-2 text-small font-medium leading-snug text-text">{title}</p>
+          <p className="mt-0.5 truncate text-caption text-muted">{meta}</p>
+          {watched ? <p className="truncate text-caption text-faint">{watched}</p> : null}
+          <p className={cn('mt-1 text-caption', nextUp ? 'font-medium text-accent' : 'text-faint')}>
+            {nextUp ? strings.library.upNext : `${Math.round(percent)}%`}
+          </p>
+        </div>
+      </Link>
+      {nextUp ? null : (
+        <button
+          type="button"
+          aria-label={`${strings.library.removeProgress}: ${title}`}
+          disabled={removing}
+          onClick={() => onRemove(rows)}
+          className="absolute end-1 top-1 grid size-8 place-items-center rounded-full bg-media-scrim text-media-ink opacity-0 backdrop-blur transition-opacity duration-[var(--dur-fast)] hover:bg-media-scrim-strong focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink disabled:opacity-50 group-hover/row:opacity-100 pointer-coarse:opacity-100"
+        >
+          <X size={14} aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function ContinueCard({
   row,
   rows,
