@@ -63,28 +63,26 @@ describe('AppShell', () => {
     expect(await screen.findByText('Settings destination')).toBeInTheDocument();
   });
 
-  it('switches the header to its solid scrolled surface', async () => {
+  it('keeps the header transparent over scrolled content', async () => {
     renderShell();
     await screen.findByText('Home content');
     const main = document.getElementById('main-content');
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!main) throw new Error('main-content missing');
     if (!header) throw new Error('header missing');
+    const surfaces = [
+      'bg-surface/90',
+      'bg-surface/80',
+      'shadow-card',
+      'border-b',
+      'backdrop-blur-xl',
+    ];
 
-    expect(header).toHaveAttribute('data-scrolled', 'false');
-    expect(header).toHaveClass('bg-transparent');
-    expect(header).not.toHaveClass('bg-surface/90');
+    for (const className of surfaces) expect(header).not.toHaveClass(className);
 
     main.scrollTop = 400;
     fireEvent.scroll(main);
-    expect(header).toHaveAttribute('data-scrolled', 'true');
-    expect(header).toHaveClass('bg-surface/90');
-    expect(header).toHaveClass('shadow-card');
-
-    main.scrollTop = 0;
-    fireEvent.scroll(main);
-    expect(header).toHaveAttribute('data-scrolled', 'false');
-    expect(header).toHaveClass('bg-transparent');
+    for (const className of surfaces) expect(header).not.toHaveClass(className);
   });
 
   it('lays the header over the scroll region', async () => {

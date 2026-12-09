@@ -6,6 +6,7 @@ import { strings } from '@/lib/strings';
 import { useUiStore } from '@/lib/stores/ui';
 import { renderWithProviders } from '@/test/render';
 import { AppHeader } from './app-header';
+import { primaryNav } from './navigation';
 
 function renderHeader(path = '/'): void {
   renderWithProviders(
@@ -60,24 +61,14 @@ describe('AppHeader', () => {
     expect(icon).toHaveClass('lg:hidden');
   });
 
-  it('keeps every destination reachable from the compact menu', async () => {
+  it('shows every destination directly in the bar on narrow screens', () => {
     renderHeader('/tv');
-    await userEvent.click(screen.getByRole('button', { name: strings.nav.primary }));
+    const nav = screen.getByRole('navigation', { name: strings.nav.primary });
 
-    const menu = await screen.findByRole('menu');
-    expect(within(menu).getByRole('menuitem', { name: strings.nav.movies })).toBeInTheDocument();
-    expect(within(menu).getByRole('menuitem', { name: strings.nav.tv })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    expect(within(menu).getByRole('menuitem', { name: strings.nav.anime })).toBeInTheDocument();
-  });
-
-  it('opens the compact menu below the bar', async () => {
-    renderHeader('/tv');
-    await userEvent.click(screen.getByRole('button', { name: strings.nav.primary }));
-
-    expect(await screen.findByRole('menu')).toHaveAttribute('data-side', 'bottom');
+    expect(nav).not.toHaveClass('hidden');
+    for (const item of primaryNav()) {
+      expect(within(nav).getByRole('link', { name: item.label })).toBeInTheDocument();
+    }
   });
 
   it('links the brand home', () => {

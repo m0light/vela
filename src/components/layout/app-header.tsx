@@ -2,27 +2,24 @@ import { Search, User } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconButton } from '@/components/ui/icon-button';
-import { useScrolled } from '@/lib/hooks/use-scrolled';
 import { getAppLanguage } from '@/lib/i18n';
 import { useProfile } from '@/lib/profile/provider';
 import { strings } from '@/lib/strings';
 import { useUiStore } from '@/lib/stores/ui';
 import { cn } from '@/lib/utils/cn';
 import { paletteShortcutLabel } from '@/lib/utils/platform';
-import { NavMenu } from './nav-menu';
 import { BrandSymbol, BrandWordmark } from './brand-logo';
 import { primaryNav } from './navigation';
 
 /**
  * The app header: a transparent bar pinned to the top edge, over the scroll
- * region. It carries identity, destinations, search and the active profile;
- * once content scrolls underneath it turns into a glass surface so labels stay
- * readable. The bar shares the page gutter with the content below it.
+ * region. It carries identity, destinations, search and the active profile.
+ * The bar itself never gains a surface; only its controls have one. It shares
+ * the page gutter with the content below it.
  */
 export function AppHeader(): React.JSX.Element {
   const setPaletteOpen = useUiStore((state) => state.setPaletteOpen);
   const location = useLocation();
-  const scrolled = useScrolled({ resetKey: location.key });
   const language = getAppLanguage();
   const items = primaryNav();
   const { activeProfile } = useProfile();
@@ -74,19 +71,9 @@ export function AppHeader(): React.JSX.Element {
   const profileInitial = activeProfile?.name.trim().slice(0, 1).toUpperCase();
 
   return (
-    <div
-      data-header=""
-      data-scrolled={scrolled ? 'true' : 'false'}
-      className={cn(
-        'pointer-events-none absolute inset-x-0 top-0 z-header border-b',
-        'transition-[background-color,border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)]',
-        scrolled
-          ? 'border-border bg-surface/90 shadow-card backdrop-blur-xl'
-          : 'border-transparent bg-transparent',
-      )}
-    >
+    <div data-header="" className="pointer-events-none absolute inset-x-0 top-0 z-header">
       <div className="header-enter pointer-events-auto mx-auto h-topbar w-full max-w-content px-page">
-        <div className="grid h-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+        <div className="grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
           <Link
             to="/"
             dir="ltr"
@@ -94,14 +81,14 @@ export function AppHeader(): React.JSX.Element {
             className="col-start-1 flex shrink-0 items-center gap-2.5 justify-self-start rounded-full text-text focus-visible:outline-offset-4"
           >
             <BrandSymbol className="size-[26px] shrink-0" />
-            <BrandWordmark className="hidden h-[22px] w-auto sm:block md:hidden lg:block" />
+            <BrandWordmark className="hidden h-[22px] w-auto lg:block" />
           </Link>
 
           <nav
             aria-label={strings.nav.primary}
-            className="col-start-2 hidden min-w-0 justify-self-center md:block"
+            className="col-start-2 min-w-0 justify-self-center"
           >
-            <div className="rounded-full border border-border bg-bg-raised/45 p-1">
+            <div className="no-scrollbar max-w-full overflow-x-auto rounded-full border border-border bg-bg-raised/45 p-1">
               <div ref={navRef} className="relative flex items-center">
                 <span
                   aria-hidden="true"
@@ -119,15 +106,16 @@ export function AppHeader(): React.JSX.Element {
                       key={item.to}
                       to={item.to}
                       end={item.to === '/'}
+                      aria-label={item.label}
                       className={({ isActive }) =>
                         cn(
-                          'relative flex h-9 items-center gap-2 rounded-full px-3.5 text-small font-medium transition-colors duration-[var(--dur-fast)]',
+                          'relative flex h-9 w-8 items-center justify-center rounded-full px-0 text-small font-medium transition-colors duration-[var(--dur-fast)] md:w-auto md:gap-2 md:px-3.5',
                           isActive ? 'text-text' : 'text-muted hover:text-text',
                         )
                       }
                     >
                       <Icon size={16} aria-hidden="true" />
-                      {item.label}
+                      <span className="hidden md:inline">{item.label}</span>
                     </NavLink>
                   );
                 })}
@@ -157,8 +145,6 @@ export function AppHeader(): React.JSX.Element {
               onClick={() => setPaletteOpen(true)}
               className="text-muted lg:hidden"
             />
-
-            <NavMenu items={items} />
 
             <Link
               to="/settings?tab=profiles"
