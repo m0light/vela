@@ -21,6 +21,8 @@ interface HeroCarouselProps {
   headingLevel?: 'h1' | 'h2';
   /** Layout classes from the page; the carousel fills the box it is given. */
   className?: string | undefined;
+  /** Split layouts put the slide controls at the hero's top-left. */
+  controls?: 'bottom' | 'top';
 }
 
 const SLIDE_MS = 7000;
@@ -103,6 +105,7 @@ export function HeroCarousel({
   items,
   headingLevel = 'h1',
   className,
+  controls = 'bottom',
 }: HeroCarouselProps): React.JSX.Element {
   const { settings } = useSettings();
   const slides = items.slice(0, HERO_SLIDE_LIMIT);
@@ -161,6 +164,46 @@ export function HeroCarousel({
 
   if (!active) return <></>;
   const rating = displayRating(active, fetchedRating);
+  const slideControls = (
+    <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
+        {slides.map((item, slideIndex) => (
+          <button
+            key={`${item.mediaType}-${item.id}-dot`}
+            type="button"
+            onClick={() => setIndex(slideIndex)}
+            aria-label={item.title}
+            aria-current={slideIndex === index}
+            className="group/dot grid h-11 w-8 place-items-center sm:h-8 sm:w-7"
+          >
+            <span
+              className={cn(
+                'block h-1 rounded-full transition-all duration-slow',
+                slideIndex === index
+                  ? 'w-7 bg-media-ink'
+                  : 'w-3 bg-media-ink/40 group-hover/dot:bg-media-ink/70',
+              )}
+            />
+          </button>
+        ))}
+      </div>
+      {slides.length > 1 ? (
+        <button
+          type="button"
+          onClick={() => setManualPaused((value) => !value)}
+          aria-label={manualPaused ? strings.home.playSlideshow : strings.home.pauseSlideshow}
+          aria-pressed={manualPaused}
+          className="grid size-11 place-items-center rounded-full text-media-ink-muted transition-colors hover:bg-media-scrim hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink sm:size-8"
+        >
+          {manualPaused ? (
+            <Play size={14} aria-hidden="true" fill="currentColor" />
+          ) : (
+            <Pause size={14} aria-hidden="true" fill="currentColor" />
+          )}
+        </button>
+      ) : null}
+    </div>
+  );
 
   return (
     <section
@@ -207,6 +250,12 @@ export function HeroCarousel({
         className="absolute inset-x-0 bottom-0 h-2/6 bg-gradient-to-t from-media-deep via-media-deep/60 to-transparent "
       />
 
+      {controls === 'top' ? (
+        <div className="absolute start-5 top-[calc(var(--layout-topbar)+var(--space-3))] z-10 sm:start-6 md:start-8">
+          {slideControls}
+        </div>
+      ) : null}
+
       <div className="relative flex flex-col gap-5 px-5 pb-10 sm:px-6 md:px-8">
         <div className="max-w-[72%] sm:max-w-[60ch]">
           <p className="text-caption font-medium text-media-ink-muted">
@@ -244,44 +293,7 @@ export function HeroCarousel({
 
         <div className="flex flex-wrap items-center justify-between gap-4">
           <HeroActions item={active} />
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              {slides.map((item, slideIndex) => (
-                <button
-                  key={`${item.mediaType}-${item.id}-dot`}
-                  type="button"
-                  onClick={() => setIndex(slideIndex)}
-                  aria-label={item.title}
-                  aria-current={slideIndex === index}
-                  className="group/dot grid h-11 w-8 place-items-center sm:h-8 sm:w-7"
-                >
-                  <span
-                    className={cn(
-                      'block h-1 rounded-full transition-all duration-slow',
-                      slideIndex === index
-                        ? 'w-7 bg-media-ink'
-                        : 'w-3 bg-media-ink/40 group-hover/dot:bg-media-ink/70',
-                    )}
-                  />
-                </button>
-              ))}
-            </div>
-            {slides.length > 1 ? (
-              <button
-                type="button"
-                onClick={() => setManualPaused((value) => !value)}
-                aria-label={manualPaused ? strings.home.playSlideshow : strings.home.pauseSlideshow}
-                aria-pressed={manualPaused}
-                className="grid size-11 place-items-center rounded-full text-media-ink-muted transition-colors hover:bg-media-scrim hover:text-media-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-media-ink sm:size-8"
-              >
-                {manualPaused ? (
-                  <Play size={14} aria-hidden="true" fill="currentColor" />
-                ) : (
-                  <Pause size={14} aria-hidden="true" fill="currentColor" />
-                )}
-              </button>
-            ) : null}
-          </div>
+          {controls === 'bottom' ? slideControls : null}
         </div>
       </div>
     </section>

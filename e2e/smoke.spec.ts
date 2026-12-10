@@ -103,6 +103,61 @@ test('keeps a long hero title below the header in the split band', async ({ page
   expect(result.headingTop).toBeGreaterThanOrEqual(result.headerBottom);
 });
 
+test('gives the split band cinematic 2:1 proportions at 1920', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await seedHome(page, [
+    progress(-9001, 120),
+    progress(-9002, 500),
+    progress(-9003, 300),
+    progress(-9004, 180),
+  ]);
+  await page.goto('/');
+
+  const panel = page.locator('[data-home-continue="panel"]');
+  await expect(panel.getByRole('link', { name: /The General/ })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[aria-label="Featured"]')).toBeVisible({ timeout: 10_000 });
+
+  const metrics = await page.evaluate(() => {
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const hero = document.querySelector<HTMLElement>('[aria-label="Featured"]');
+    const panel = document.querySelector<HTMLElement>('[data-home-continue="panel"]');
+    const pause = hero?.querySelector<HTMLElement>('button[aria-label="Pause slideshow"]');
+    if (!header || !hero || !panel || !pause) {
+      throw new Error('header, hero, panel or controls missing');
+    }
+    const panelHeading = panel.querySelector<HTMLElement>('h2');
+    if (!panelHeading) throw new Error('continue heading missing');
+    const headerRect = header.getBoundingClientRect();
+    const heroRect = hero.getBoundingClientRect();
+    const panelRect = panel.getBoundingClientRect();
+    const controlRect = pause.getBoundingClientRect();
+    return {
+      header: { bottom: headerRect.bottom },
+      hero: {
+        width: heroRect.width,
+        height: heroRect.height,
+        top: heroRect.top,
+        left: heroRect.left,
+      },
+      panel: { width: panelRect.width, height: panelRect.height },
+      heading: { top: panelHeading.getBoundingClientRect().top },
+      control: { top: controlRect.top, left: controlRect.left },
+      rowLinks: panel.querySelectorAll('a[href*="/title/"]').length,
+    };
+  });
+
+  expect(metrics.panel.width / metrics.hero.width).toBeGreaterThan(0.4);
+  expect(metrics.panel.width / metrics.hero.width).toBeLessThan(0.6);
+  expect(metrics.hero.height / metrics.hero.width).toBeGreaterThan(0.45);
+  expect(metrics.hero.height / metrics.hero.width).toBeLessThan(0.55);
+  expect(metrics.panel.height).toBeCloseTo(metrics.hero.height, 0);
+  expect(metrics.hero.top).toBeGreaterThanOrEqual(metrics.header.bottom);
+  expect(Math.abs(metrics.hero.top - metrics.heading.top)).toBeLessThanOrEqual(2);
+  expect(metrics.control.top).toBeLessThan(metrics.hero.top + 160);
+  expect(metrics.control.left).toBeLessThan(metrics.hero.left + 220);
+  expect(metrics.rowLinks).toBe(4);
+});
+
 test('gives the hero the full width when there is no progress', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
   await seedHome(page, []);

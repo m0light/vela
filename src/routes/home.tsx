@@ -95,7 +95,7 @@ function ContinueRail({
 function ContinueRowSkeleton(): React.JSX.Element {
   return (
     <div aria-hidden="true" className="flex items-center gap-3">
-      <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md" />
+      <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md xl:w-36 2xl:w-44" />
       <div className="min-w-0 flex-1 space-y-2">
         <div className="skeleton-shimmer h-3 w-2/3 rounded-full" />
         <div className="skeleton-shimmer h-2.5 w-1/2 rounded-full" />
@@ -120,9 +120,9 @@ function HomeContinuePanel({
       data-home-continue="panel"
       aria-labelledby="home-continue-heading"
       aria-busy={isLoading ? 'true' : undefined}
-      className="flex min-h-0 flex-col pt-topbar"
+      className="flex min-h-0 flex-col"
     >
-      <header className="mb-4 mt-3 flex h-control-lg items-center justify-between gap-3">
+      <header className="mb-4 flex items-start justify-between gap-3">
         <h2 id="home-continue-heading" className="min-w-0 text-h3 font-semibold text-text">
           {strings.home.continueWatching}
         </h2>
@@ -137,23 +137,24 @@ function HomeContinuePanel({
         {isLoading ? (
           <>
             <span className="sr-only">{strings.states.loading}</span>
-            {Array.from({ length: 3 }, (_, index) => (
-              <ContinueRowSkeleton key={index} />
+            {Array.from({ length: 4 }, (_, index) => (
+              <div key={index} className={cn(index === 3 && 'hidden 2xl:block')}>
+                <ContinueRowSkeleton />
+              </div>
             ))}
           </>
         ) : (
-          entries
-            .slice(0, 3)
-            .map((entry) => (
+          entries.slice(0, 4).map((entry, index) => (
+            <div key={entry.key} className={cn(index === 3 && 'hidden 2xl:block')}>
               <ContinueRow
-                key={entry.key}
                 row={entry.row}
                 rows={entry.rows}
                 nextUp={entry.nextUp}
                 onRemove={onRemove}
                 removing={removing}
               />
-            ))
+            </div>
+          ))
         )}
       </div>
     </section>
@@ -285,7 +286,7 @@ export default function HomePage(): React.JSX.Element {
 
       <div
         className={cn(
-          split && 'lg:grid lg:grid-cols-[minmax(0,1fr)_clamp(320px,32%,460px)] lg:gap-4',
+          split && 'lg:mt-topbar lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)] lg:gap-4',
         )}
       >
         {catalogLoadingEmpty ? (
@@ -295,7 +296,7 @@ export default function HomePage(): React.JSX.Element {
               aria-hidden="true"
               className={cn(
                 'skeleton-shimmer w-full',
-                split ? 'min-h-[380px] rounded-lg' : HERO_HEIGHT,
+                split ? 'min-h-[380px] rounded-lg lg:min-h-[clamp(380px,32vw,640px)]' : HERO_HEIGHT,
               )}
             />
           </div>
@@ -303,7 +304,12 @@ export default function HomePage(): React.JSX.Element {
           <HeroCarousel
             items={featured}
             headingLevel="h2"
-            className={split ? 'min-h-[380px] rounded-lg pt-topbar' : cn('bleed-page', HERO_HEIGHT)}
+            className={
+              split
+                ? 'min-h-[380px] rounded-lg pt-topbar lg:min-h-[clamp(380px,32vw,640px)]'
+                : cn('bleed-page', HERO_HEIGHT)
+            }
+            controls={split ? 'top' : 'bottom'}
           />
         )}
 

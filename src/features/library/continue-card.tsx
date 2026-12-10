@@ -186,7 +186,7 @@ export function ContinueRow({
   if (detail.isLoading) {
     return (
       <div aria-hidden="true" className="flex items-center gap-3">
-        <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md" />
+        <div className="skeleton-shimmer aspect-video w-28 shrink-0 rounded-md xl:w-36 2xl:w-44" />
         <div className="min-w-0 flex-1 space-y-2">
           <div className="skeleton-shimmer h-3 w-2/3 rounded-full" />
           <div className="skeleton-shimmer h-2.5 w-1/2 rounded-full" />
@@ -201,13 +201,13 @@ export function ContinueRow({
         to={resumePath(row)}
         className="flex items-center gap-3 rounded-lg p-1.5 transition-colors duration-[var(--dur-fast)] hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
       >
-        <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-media-art">
+        <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md bg-media-art xl:w-36 2xl:w-44">
           <Artwork
             path={artworkPath}
             alt=""
             size="w300"
             srcSizes={['w300', 'w500']}
-            sizes="112px"
+            sizes="(min-width: 1536px) 176px, (min-width: 1280px) 144px, 112px"
             className="absolute inset-0"
             fallback={<ArtworkFallback title={title} />}
           />
@@ -226,7 +226,9 @@ export function ContinueRow({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="line-clamp-2 text-small font-medium leading-snug text-text">{title}</p>
+          <p className="line-clamp-2 text-small font-medium leading-snug text-text xl:text-body">
+            {title}
+          </p>
           <p className="mt-0.5 truncate text-caption text-muted">{meta}</p>
           {watched ? <p className="truncate text-caption text-faint">{watched}</p> : null}
           <p className={cn('mt-1 text-caption', nextUp ? 'font-medium text-accent' : 'text-faint')}>
