@@ -25,104 +25,126 @@
  */
 :root {
   /* ==========================================================================
-   * 0. Palette
+   * 0. Palette — Graphite Mono
    *
-   * The product ships one six-step neutral ramp. Every colour below resolves
-   * to one of these values; the rgb() variants repeat the same ink with alpha
-   * for hairlines, scrims and secondary text.
+   * The neutral ramp is the Graphite Mono shadcn theme from 21st.dev: one
+   * achromatic ladder from deep black to off-white. Values are the theme's
+   * OKLCH tokens converted to sRGB. The destructive red is the theme's one
+   * hue; the light ink/faint/border steps are tuned for AA on the muted
+   * surface. Every colour below resolves to one of these values; the rgb()
+   * variants repeat the same ink with alpha for hairlines, scrims and
+   * secondary text.
    * ========================================================================== */
-  --palette-seasalt: #f8fafa;
-  --palette-silver: #c5c9c8;
-  --palette-gray: #818283;
-  --palette-davy-gray: #4f5052;
-  --palette-raisin-black: #282728;
-  --palette-night: #0d0e10;
+  --palette-graphite-deep: #0a0a0a;
+  --palette-graphite-card: #0e0e0e;
+  --palette-graphite-page: #171717;
+  --palette-graphite-raised: #262626;
+  --palette-graphite-accent: #404040;
+  --palette-graphite-ring: #737373;
+  --palette-graphite-faint: #909090;
+  --palette-graphite-muted: #a1a1a1;
+  --palette-graphite-secondary: #d4d4d4;
+  --palette-graphite-primary: #e5e5e5;
+  --palette-graphite-ink: #fafafa;
+
+  --palette-white: #ffffff;
+  --palette-light-muted: #f0f0f0;
+  --palette-light-border: #e5e5e5;
+  --palette-light-muted-ink: #6b6b6b;
+  --palette-light-faint-ink: #5f5f5f;
+
+  --palette-danger-dark: #ff7a7d;
+  --palette-danger-light: #b00005;
 
   /* ==========================================================================
    * 1. Semantic colour
    * ========================================================================== */
 
-  /* surfaces — Night is the page and floating layer, Raisin is the raised
-     control/input step, Davy is the nested step */
-  --bg: var(--palette-night);
-  --bg-elevated: var(--palette-raisin-black);
-  --bg-raised: var(--palette-raisin-black);
-  --bg-hover: var(--palette-raisin-black);
-  --surface: var(--palette-night);
-  --surface-soft: var(--palette-raisin-black);
-  --surface-strong: var(--palette-davy-gray);
-  --frame-border: rgb(248 250 250 / 0.07);
-  --frame-shadow: 0 40px 120px rgb(13 14 16 / 0.7);
-  --overlay: rgb(13 14 16 / 0.62);
+  /* surfaces — the main ground is the theme's card step (darker than its
+     #171717 background by request); raised is the control/input step, accent
+     is the nested/selected step */
+  --bg: var(--palette-graphite-card);
+  --bg-elevated: var(--palette-graphite-raised);
+  --bg-raised: var(--palette-graphite-raised);
+  --bg-hover: var(--palette-graphite-raised);
+  --surface: var(--palette-graphite-card);
+  --surface-soft: var(--palette-graphite-raised);
+  --surface-strong: var(--palette-graphite-accent);
+  --frame-border: rgb(250 250 250 / 0.07);
+  --frame-shadow: 0 40px 120px rgb(10 10 10 / 0.7);
+  --overlay: rgb(10 10 10 / 0.62);
 
-  /* lines */
-  --border: rgb(248 250 250 / 0.08);
-  --border-strong: rgb(248 250 250 / 0.16);
+  /* lines — the theme's border and accent steps */
+  --border: var(--palette-graphite-raised);
+  --border-strong: var(--palette-graphite-accent);
 
-  /* text — Seasalt 18.43:1 / Silver 11.55:1 / Silver 72% 6.37:1 on Night */
-  --text: var(--palette-seasalt);
-  --text-muted: var(--palette-silver);
-  --text-faint: rgb(197 201 200 / 0.72);
-  --text-inverse: var(--palette-night);
+  /* text — ink 18.50:1 / muted 7.47:1 / faint 6.05:1 on the main ground */
+  --text: var(--palette-graphite-ink);
+  --text-muted: var(--palette-graphite-muted);
+  --text-faint: var(--palette-graphite-faint);
+  --text-inverse: var(--palette-graphite-page);
 
-  /* accent — Seasalt ink keeps the artwork in charge */
-  --accent: var(--palette-seasalt);
-  --accent-hover: color-mix(in srgb, var(--palette-seasalt) 88%, var(--palette-silver));
-  --accent-press: var(--palette-silver);
-  --accent-soft: rgb(248 250 250 / 0.1);
+  /* accent — the theme's primary is ink, so the artwork stays in charge */
+  --accent: var(--palette-graphite-primary);
+  --accent-hover: var(--palette-graphite-secondary);
+  --accent-press: var(--palette-graphite-ink);
+  --accent-soft: var(--palette-graphite-accent);
 
-  /* status — tonal only: danger takes the brightest ink, the rest sit on
-     Silver. Copy and icons carry the meaning; hue is never the signal.
-     Each value passes 4.5:1 on that status's 15% tint. */
-  --success: var(--palette-silver);
-  --warning: var(--palette-silver);
-  --danger: var(--palette-seasalt);
-  --info: var(--palette-silver);
+  /* status — success/warning/info stay tonal; danger uses the theme's one
+     destructive red, tuned so it passes 4.5:1 on its own 15% tint. */
+  --success: var(--palette-graphite-secondary);
+  --warning: var(--palette-graphite-secondary);
+  --danger: var(--palette-danger-dark);
+  --info: var(--palette-graphite-secondary);
 
-  /* rating star — Silver reads on the dark page and media layer */
-  --star: var(--palette-silver);
+  /* rating star — secondary ink reads on the page and the media layer */
+  --star: var(--palette-graphite-secondary);
 
   /* ==========================================================================
    * 2. Media colour — theme-invariant
    *
    * Artwork, subtitles and the native player must stay legible on top of
-   * arbitrary video frames, so these values are locked to the dark theme even
-   * when the app chrome switches to light.
+   * arbitrary video frames, so these values are locked to the graphite dark
+   * end even when the app chrome switches to light.
    * ========================================================================== */
-  --media-surface: var(--palette-night);
-  --media-surface-raised: var(--palette-raisin-black);
-  --media-surface-deep: var(--palette-night);
-  --media-surface-art: var(--palette-raisin-black);
-  --media-surface-art-deep: var(--palette-night);
-  --media-ink: var(--palette-seasalt);
-  --media-ink-muted: rgb(248 250 250 / 0.72);
-  --media-ink-faint: rgb(248 250 250 / 0.55);
-  --media-border: rgb(248 250 250 / 0.14);
-  --media-border-strong: rgb(248 250 250 / 0.3);
-  --media-scrim: rgb(13 14 16 / 0.62);
-  --media-scrim-strong: rgb(13 14 16 / 0.8);
-  --media-scrim-heavy: rgb(13 14 16 / 0.85);
-  --media-scrim-soft: rgb(13 14 16 / 0.2);
-  --media-scrim-faint: rgb(13 14 16 / 0.1);
-  --media-track: rgb(248 250 250 / 0.22);
-  --media-shadow: 0 24px 60px rgb(13 14 16 / 0.5);
-  --media-play-shadow: 0 18px 50px rgb(13 14 16 / 0.4);
-  --media-hero-text-shadow: 0 2px 24px rgb(13 14 16 / 0.45);
+  --media-surface: var(--palette-graphite-card);
+  --media-surface-raised: var(--palette-graphite-page);
+  --media-surface-deep: var(--palette-graphite-deep);
+  --media-surface-art: var(--palette-graphite-page);
+  --media-surface-art-deep: var(--palette-graphite-card);
+  --media-ink: var(--palette-graphite-ink);
+  --media-ink-muted: rgb(250 250 250 / 0.72);
+  --media-ink-faint: rgb(250 250 250 / 0.55);
+  --media-border: rgb(250 250 250 / 0.14);
+  --media-border-strong: rgb(250 250 250 / 0.3);
+  --media-scrim: rgb(10 10 10 / 0.62);
+  --media-scrim-strong: rgb(10 10 10 / 0.8);
+  --media-scrim-heavy: rgb(10 10 10 / 0.85);
+  --media-scrim-soft: rgb(10 10 10 / 0.2);
+  --media-scrim-faint: rgb(10 10 10 / 0.1);
+  --media-track: rgb(250 250 250 / 0.22);
+  --media-shadow: 0 24px 60px rgb(10 10 10 / 0.5);
+  --media-play-shadow: 0 18px 50px rgb(10 10 10 / 0.4);
+  --media-hero-text-shadow: 0 2px 24px rgb(10 10 10 / 0.45);
   --media-text-shadow:
-    0 1px 2px rgb(13 14 16 / 0.95), 0 0 8px rgb(13 14 16 / 0.9), 0 0 2px rgb(13 14 16 / 0.85);
+    0 1px 2px rgb(10 10 10 / 0.95), 0 0 8px rgb(10 10 10 / 0.9), 0 0 2px rgb(10 10 10 / 0.85);
   --media-scrim-top: linear-gradient(
     to bottom,
-    rgb(13 14 16 / 0.85),
-    rgb(13 14 16 / 0.35),
+    rgb(10 10 10 / 0.85),
+    rgb(10 10 10 / 0.35),
     transparent
   );
   --media-scrim-bottom: linear-gradient(
     to top,
-    rgb(13 14 16 / 0.9),
-    rgb(13 14 16 / 0.25),
+    rgb(10 10 10 / 0.9),
+    rgb(10 10 10 / 0.25),
     transparent
   );
-  --avatar-gradient: linear-gradient(135deg, var(--palette-davy-gray), var(--palette-raisin-black));
+  --avatar-gradient: linear-gradient(
+    135deg,
+    var(--palette-graphite-accent),
+    var(--palette-graphite-page)
+  );
 
   /* ==========================================================================
    * 3. Typography
@@ -291,9 +313,9 @@
   --focus-ring-offset: 2px;
   --focus-ring-color: var(--accent);
 
-  --vela-shadow-card: 0 10px 28px rgb(13 14 16 / 0.35);
-  --vela-shadow-pop: 0 24px 70px rgb(13 14 16 / 0.62);
-  --vela-shadow-glow: 0 0 0 1px rgb(248 250 250 / 0.18), 0 0 30px rgb(248 250 250 / 0.12);
+  --vela-shadow-card: 0 10px 28px rgb(10 10 10 / 0.45);
+  --vela-shadow-pop: 0 24px 70px rgb(10 10 10 / 0.7);
+  --vela-shadow-glow: 0 0 0 1px rgb(250 250 250 / 0.18), 0 0 30px rgb(250 250 250 / 0.12);
   --shadow-card: var(--vela-shadow-card);
   --shadow-pop: var(--vela-shadow-pop);
   --shadow-glow: var(--vela-shadow-glow);
@@ -341,47 +363,47 @@
 /* ==========================================================================
  * Light theme
  *
- * Faint ink and status hues are darker than the dark-theme values so they
- * keep ≥ 4.5:1 on white, --surface-soft and the page wallpaper. The star can
- * sit at 3:1 because it is only used as a graphical rating cue.
+ * Faint ink and status inks are darker than the dark-theme values so they
+ * keep ≥ 4.5:1 on white, the muted surface and the page wallpaper. The star
+ * can sit at 3:1 because it is only used as a graphical rating cue.
  * ========================================================================== */
 html[data-theme='light'] {
-  --bg: var(--palette-seasalt);
-  --bg-elevated: var(--palette-silver);
-  --bg-raised: var(--palette-silver);
-  --bg-hover: var(--palette-silver);
-  --surface: var(--palette-seasalt);
-  --surface-soft: var(--palette-silver);
-  --surface-strong: var(--palette-gray);
-  --frame-border: rgb(13 14 16 / 0.05);
-  --frame-shadow: 0 40px 120px rgb(13 14 16 / 0.16);
-  --overlay: rgb(13 14 16 / 0.52);
+  --bg: var(--palette-white);
+  --bg-elevated: var(--palette-light-muted);
+  --bg-raised: var(--palette-light-muted);
+  --bg-hover: var(--palette-light-muted);
+  --surface: var(--palette-white);
+  --surface-soft: var(--palette-light-muted);
+  --surface-strong: var(--palette-graphite-secondary);
+  --frame-border: rgb(10 10 10 / 0.05);
+  --frame-shadow: 0 40px 120px rgb(10 10 10 / 0.16);
+  --overlay: rgb(10 10 10 / 0.52);
 
-  --border: rgb(13 14 16 / 0.08);
-  --border-strong: rgb(13 14 16 / 0.16);
+  --border: var(--palette-light-border);
+  --border-strong: var(--palette-graphite-secondary);
 
-  /* text — Night 18.43:1 / Davy 7.70:1 / Night 70% 7.13:1 on Seasalt */
-  --text: var(--palette-night);
-  --text-muted: var(--palette-davy-gray);
-  --text-faint: rgb(13 14 16 / 0.7);
-  --text-inverse: var(--palette-seasalt);
+  /* text — ink 19.80:1 / muted 5.33:1 / faint 6.39:1 on white */
+  --text: var(--palette-graphite-deep);
+  --text-muted: var(--palette-light-muted-ink);
+  --text-faint: var(--palette-light-faint-ink);
+  --text-inverse: var(--palette-graphite-ink);
 
-  --accent: var(--palette-night);
-  --accent-hover: var(--palette-davy-gray);
-  --accent-press: var(--palette-night);
-  --accent-soft: rgb(13 14 16 / 0.06);
+  --accent: var(--palette-graphite-page);
+  --accent-hover: var(--palette-graphite-deep);
+  --accent-press: var(--palette-graphite-deep);
+  --accent-soft: var(--palette-light-muted);
 
-  --success: var(--palette-davy-gray);
-  --warning: var(--palette-davy-gray);
-  --danger: var(--palette-night);
-  --info: var(--palette-davy-gray);
+  --success: var(--palette-graphite-accent);
+  --warning: var(--palette-graphite-accent);
+  --danger: var(--palette-danger-light);
+  --info: var(--palette-graphite-accent);
 
-  /* graphical rating cue: 3.68:1 on Seasalt, 5.02:1 on the media layer */
-  --star: var(--palette-gray);
+  /* graphical rating cue: 4.74:1 on white, 4.07:1 on the media layer */
+  --star: var(--palette-graphite-ring);
 
-  --vela-shadow-card: 0 14px 30px rgb(13 14 16 / 0.12);
-  --vela-shadow-pop: 0 28px 80px rgb(13 14 16 / 0.2);
-  --vela-shadow-glow: 0 0 0 1px rgb(13 14 16 / 0.12), 0 0 30px rgb(13 14 16 / 0.08);
+  --vela-shadow-card: 0 14px 30px rgb(10 10 10 / 0.12);
+  --vela-shadow-pop: 0 28px 80px rgb(10 10 10 / 0.2);
+  --vela-shadow-glow: 0 0 0 1px rgb(10 10 10 / 0.12), 0 0 30px rgb(10 10 10 / 0.08);
 }
 
 /* Page gutter steps match the page content inset: 20px → 24px (sm) → 32px (md). */

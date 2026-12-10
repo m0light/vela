@@ -2,28 +2,28 @@
 name: Vela
 description: Local-first media hub — a darkened room where the artwork leads and every panel states its condition.
 colors:
-  bg: '#0d0e10'
-  surface: '#0d0e10'
-  surface-soft: '#282728'
-  surface-strong: '#4f5052'
-  bg-raised: '#282728'
-  bg-hover: '#282728'
-  text: '#f8fafa'
-  muted: '#c5c9c8'
-  faint: 'rgb(197 201 200 / 0.72)'
-  inverse: '#0d0e10'
-  accent: '#f8fafa'
-  accent-hover: 'color-mix(in srgb, #f8fafa 88%, #c5c9c8)'
-  accent-press: '#c5c9c8'
-  accent-soft: 'rgb(248 250 250 / 0.1)'
-  border: 'rgb(248 250 250 / 0.08)'
-  border-strong: 'rgb(248 250 250 / 0.16)'
-  overlay: 'rgb(13 14 16 / 0.62)'
-  success: '#c5c9c8'
-  warning: '#c5c9c8'
-  danger: '#f8fafa'
-  info: '#c5c9c8'
-  star: '#c5c9c8'
+  bg: '#0e0e0e'
+  surface: '#0e0e0e'
+  surface-soft: '#262626'
+  surface-strong: '#404040'
+  bg-raised: '#262626'
+  bg-hover: '#262626'
+  text: '#fafafa'
+  muted: '#a1a1a1'
+  faint: '#909090'
+  inverse: '#171717'
+  accent: '#e5e5e5'
+  accent-hover: '#d4d4d4'
+  accent-press: '#fafafa'
+  accent-soft: '#404040'
+  border: '#262626'
+  border-strong: '#404040'
+  overlay: 'rgb(10 10 10 / 0.62)'
+  success: '#d4d4d4'
+  warning: '#d4d4d4'
+  danger: '#ff7a7d'
+  info: '#d4d4d4'
+  star: '#d4d4d4'
 typography:
   display:
     fontFamily: "'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
@@ -192,13 +192,13 @@ components:
 
 **Creative North Star: "The Darkened Room"**
 
-Vela is built like a room with the lights down: a near-black ground (the page at `--bg`, the app frame at `--surface`) that recedes so posters, artwork and video are the brightest things on screen. Depth is tonal, not literal — but docked content sits **directly on the page**. Hierarchy is carried by type, space and a single hairline; a surface appears only for a media artifact (poster, still, logo) or a layer that genuinely floats (dialog, menu, player chrome). The accent is ink, not color: the primary action is a light-on-dark pill (`--accent` with `--text-inverse`), the same cool white as headline ink, so no hue competes with the artwork.
+Vela is built like a room with the lights down: a graphite ground (the page at `--bg`, the app frame at `--surface`) that recedes so posters, artwork and video are the brightest things on screen. Depth is tonal, not literal — but docked content sits **directly on the page**. Hierarchy is carried by type, space and a single hairline; a surface appears only for a media artifact (poster, still, logo) or a layer that genuinely floats (dialog, menu, player chrome). The accent is ink, not color: the primary action is a light-on-dark pill (`--accent` with `--text-inverse`), one step below headline ink, so only the destructive red is allowed to carry urgency.
 
-Density is calm and legible. One Inter ramp carries everything from the fluid page title down to 12px captions; rows breathe on a 16px rhythm against the page gutter; controls are generous pills (44px for primary actions). Large media bands (home hero, title hero, continue feature) run full-bleed and stay locked to the dark media layer, so the room around them can be light without dimming the picture. Colour comes from one six-step neutral ramp — Seasalt, Silver, Gray, Davy's gray, Raisin black and Night — and status is reported with tone, icon and copy, never as decoration. Both themes are first-class (dark is the default; `html[data-theme='light']` swaps every semantic token), and the media layer stays locked to dark in both so anything drawn over video remains legible.
+Density is calm and legible. One Inter ramp carries everything from the fluid page title down to 12px captions; rows breathe on a 16px rhythm against the page gutter; controls are generous pills (44px for primary actions). Large media bands (home hero, title hero, continue feature) run full-bleed and stay locked to the dark media layer, so the room around them can be light without dimming the picture. Colour comes from the Graphite Mono neutral ramp — deep, card, page, raised, accent, ring, muted, primary and ink — and status is reported with tone, icon and copy; the theme's destructive red is the one hue, reserved for danger and failure. Both themes are first-class (dark is the default; `html[data-theme='light']` swaps every semantic token), and the media layer stays locked to dark in both so anything drawn over video remains legible.
 
 **Key Characteristics:**
 
-- Near-black open ground; hairline rules and whitespace instead of docked cards
+- Graphite open ground; hairline rules and whitespace instead of docked cards
 - One floating navigation dock — the only page-level surface in the chrome
 - Full-bleed cinematic media bands that fade into the page or end on a clean edge
 - Monochrome ink accent — light-on-dark pills for primary actions
@@ -209,34 +209,34 @@ Density is calm and legible. One Inter ramp carries everything from the fluid pa
 
 ## Colors
 
-One six-step neutral ramp — Seasalt, Silver, Gray, Davy's gray, Raisin black and Night — carries every surface, ink and status. There are no hues: hierarchy is luminance, and status is distinguished by tone, icon and copy. Dark values below are the shipped default theme; the light theme swaps each semantic token (documented in `DESIGN_TOKENS.md` §2), and the media layer never swaps.
+One graphite neutral ramp — deep, card, page, raised, accent, ring, muted, primary and ink — carries every surface and ink. The only hue is the theme's destructive red; hierarchy is luminance, and status is distinguished by tone, icon and copy. Dark values below are the shipped default theme; the light theme swaps each semantic token (documented in `DESIGN_TOKENS.md` §2), and the media layer never swaps.
 
 ### Primary
 
-- **Seasalt Ink** (`accent`): the primary action fill and focus ring — deliberately the same value as primary text, so accent reads as "the loudest ink," not as a brand color. `accent-hover` is a 12% Silver mix, `accent-press` is Silver, and `accent-soft` (Seasalt 10%) is its whisper (selection, selected rows).
+- **Graphite primary** (`accent`, `#e5e5e5`): the primary action fill and focus ring — a light-on-dark ink one step below primary text, so accent reads as the loudest control, not a brand color. `accent-hover` is secondary `#d4d4d4`, `accent-press` is ink `#fafafa`, and `accent-soft` is accent `#404040`, the selection step.
 
 ### Neutral
 
-- **Night** (`bg`, `surface`): page wallpaper, app frame, dialogs and floating layers.
-- **Raisin black** (`surface-soft`, `bg-raised`, `bg-hover`, `bg-elevated`): inputs, secondary buttons, chips, selected rows and the raised control step.
-- **Davy's gray** (`surface-strong`): nested rails and the control step above Raisin.
-- **Seasalt** (`text`) / **Silver** (`muted`) / **Silver 72%** (`faint`): the three ink steps — primary copy, secondary copy, metadata. All verified ≥ 4.5:1 on Night and Raisin.
-- **Night** (`inverse`): ink used only on top of the accent fill.
-- **Seasalt 8%** (`border`) and **Seasalt 16%** (`border-strong`): every visible boundary in the app is one of these two.
-- **Overlay** (Night 62%): modal scrim, with a light backdrop blur on dialogs.
+- **Graphite card** (`bg`, `surface`): the main ground — page wallpaper, app frame, dialogs and floating layers. It sits one step darker than the theme's `#171717` background by request.
+- **Graphite raised** (`surface-soft`, `bg-raised`, `bg-hover`, `bg-elevated`): inputs, secondary buttons, chips, selected rows and the raised control step.
+- **Graphite accent** (`surface-strong`): nested rails and the control step above the raised surface.
+- **Graphite ink** (`text`) / **muted** (`muted`) / **faint** (`faint`): the three ink steps — primary copy, secondary copy, metadata. All verified ≥ 4.5:1 on the page and raised surfaces.
+- **Graphite page** (`inverse`): ink used only on top of the accent fill.
+- **Graphite raised** (`border`) and **accent** (`border-strong`): every visible boundary in the app is one of these two.
+- **Overlay** (deep 62%): modal scrim, with a light backdrop blur on dialogs.
 
 ### Status tones (status only — never decoration)
 
-- **Silver** (`success`, `warning`, `info`): saved, connected, working — calm status ink on the dark page.
-- **Seasalt** (`danger`): the brightest ink is reserved for destructive and failed states. Light theme swaps success/warning/info to Davy's gray and danger to Night so both stay ≥ 4.5:1.
-- **Silver** (`star`): graphical rating cue only (≥ 3:1), never body text. Light theme uses Gray so the cue survives both the page and the fixed-dark media layer.
-- Severity is carried by tone, icon and copy; the palette has no hue to spend, so status never becomes decoration.
+- **Graphite secondary** (`success`, `warning`, `info`): saved, connected, working — calm status ink on the dark page.
+- **Danger red** (`danger`, `#ff7a7d`; `#b00005` in light): the theme's destructive hue is reserved for destructive and failed states, tuned to stay ≥ 4.5:1 on its 15% tint.
+- **Graphite secondary** (`star`): graphical rating cue only (≥ 3:1), never body text. Light theme uses graphite ring so the cue survives both the page and the fixed-dark media layer.
+- Severity is carried by tone, icon and copy; the palette spends its one hue on danger, so status never becomes decoration.
 
-Media tokens (`--media-*`: Night shells, Seasalt inks at fixed alphas, Night scrims, shadows) are theme-invariant and apply to anything over artwork or video, including the settings avatar discs' `--media-ink`.
+Media tokens (`--media-*`: graphite card/page/deep shells, ink at fixed alphas, deep scrims, shadows) are theme-invariant and apply to anything over artwork or video, including the settings avatar discs' `--media-ink`.
 
 ### Named Rules
 
-**The Artwork Leads Rule.** The accent is ink, not chroma. No hue outside the six-step ramp may appear on screen; status is reported with tone, icon and copy, and the moment color decorates, it stops signaling.
+**The Artwork Leads Rule.** The accent is ink, not chroma. No hue outside the graphite ramp and the destructive red may appear on screen; status is reported with tone, icon and copy, and the moment color decorates, it stops signaling.
 **The No-Docked-Card Rule.** A section that lives in the page flow is not a card. No rounded panel, no filled surface, no nesting: heading, hairline, rows. Cards are reserved for media artifacts and floating layers, which is why removing them does not make the interface look unfinished.
 **The No-Orphan-Value Rule.** Every literal lives in `src/styles/tokens.css`. A one-off value in a component is a missing token or a documented exception; `src/` currently audits clean of raw hex, arbitrary sizes/radii and invented z-indexes.
 
@@ -305,7 +305,7 @@ Borders are 1px hairlines at `border` (rest) and `border-strong` (hover, interac
 
 Pill, semibold, 2px inner icon gap; press is a 1.5% scale-in, disabled is 50% opacity. `loading` swaps in a centered spinner while keeping the label's width.
 
-- **Primary:** accent fill, inverse ink, 44px tall (md) — the light-on-dark pill. Hover mixes 12% Silver, press drops to Silver.
+- **Primary:** accent fill, inverse ink, 44px tall (md) — the light-on-dark pill. Hover drops to graphite secondary, press rises to graphite ink.
 - **Secondary:** `surface-soft` fill, hairline border, full-ink text; hover firms the border and moves to `bg-hover`. The workhorse inside cards (`size="sm"`, 40px).
 - **Ghost:** transparent, `muted` → `text` on hover; for cancel and low-stakes actions.
 - **Danger:** tonal pill — `danger` ink, 10% danger fill and a `danger` hairline; the hairline and tint firm on hover. Without a red hue, the outline and copy carry the warning instead of a second filled accent.

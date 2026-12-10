@@ -40,74 +40,94 @@ states need a `role="status"` or an `aria-busy` announcement.
 
 ## 2. Colour
 
-### Palette — the only six colours
+### Palette — Graphite Mono
 
-The semantic tokens resolve to this ramp; no other hue is allowed. The alpha
-variants repeat the same RGB with opacity.
+The semantic tokens resolve to the Graphite Mono ramp from 21st.dev. The only
+hue is the theme's destructive red. Values are the theme's OKLCH tokens
+converted to sRGB; the light ink, faint and border steps are tuned for AA on the
+muted surface. The dark main ground uses the theme's `card` step (`#0e0e0e`),
+one step darker than its `background` (`#171717`), at the owner's request. The
+alpha variants repeat the same RGB with opacity.
 
-| Name         | Value     |
-| ------------ | --------- |
-| Seasalt      | `#f8fafa` |
-| Silver       | `#c5c9c8` |
-| Gray         | `#818283` |
-| Davy's gray  | `#4f5052` |
-| Raisin black | `#282728` |
-| Night        | `#0d0e10` |
+| Name               | Value     |
+| ------------------ | --------- |
+| Graphite deep      | `#0a0a0a` |
+| Graphite card      | `#0e0e0e` |
+| Graphite page      | `#171717` |
+| Graphite raised    | `#262626` |
+| Graphite accent    | `#404040` |
+| Graphite ring      | `#737373` |
+| Graphite faint     | `#909090` |
+| Graphite muted     | `#a1a1a1` |
+| Graphite secondary | `#d4d4d4` |
+| Graphite primary   | `#e5e5e5` |
+| Graphite ink       | `#fafafa` |
+| White              | `#ffffff` |
+| Light muted        | `#f0f0f0` |
+| Light border       | `#e5e5e5` |
+| Light muted ink    | `#6b6b6b` |
+| Light faint ink    | `#5f5f5f` |
+| Danger dark        | `#ff7a7d` |
+| Danger light       | `#b00005` |
 
 ### Semantic surfaces and ink
 
-| Token              | Dark                   | Light             | Use                         |
-| ------------------ | ---------------------- | ----------------- | --------------------------- |
-| `--bg`             | `#0d0e10` Night        | `#f8fafa` Seasalt | Page wallpaper              |
-| `--bg-elevated`    | `#282728` Raisin       | `#c5c9c8` Silver  | Popovers, elevated sections |
-| `--bg-raised`      | `#282728`              | `#c5c9c8`         | Skeletons, chips            |
-| `--bg-hover`       | `#282728`              | `#c5c9c8`         | Hover/selected rows         |
-| `--surface`        | `#0d0e10`              | `#f8fafa`         | App frame, dialogs          |
-| `--surface-soft`   | `#282728`              | `#c5c9c8`         | Panels, inputs              |
-| `--surface-strong` | `#4f5052` Davy         | `#818283` Gray    | Nested panels               |
-| `--border`         | Seasalt 8%             | Night 8%          | Default hairlines           |
-| `--border-strong`  | Seasalt 16%            | Night 16%         | Hover boundaries, controls  |
-| `--text`           | `#f8fafa`              | `#0d0e10`         | Primary ink                 |
-| `--text-muted`     | `#c5c9c8`              | `#4f5052`         | Secondary copy              |
-| `--text-faint`     | Silver 72%             | Night 70%         | Metadata, placeholders      |
-| `--text-inverse`   | `#0d0e10`              | `#f8fafa`         | Ink on `--accent`           |
-| `--accent`         | `#f8fafa`              | `#0d0e10`         | Primary action / focus      |
-| `--accent-hover`   | 88% Seasalt/12% Silver | `#4f5052`         | Hover                       |
-| `--accent-press`   | `#c5c9c8`              | `#0d0e10`         | Press                       |
-| `--accent-soft`    | Seasalt 10%            | Night 6%          | Soft selected background    |
-| `--overlay`        | Night 62%              | Night 52%         | Modal scrim                 |
-| `--frame-border`   | Seasalt 7%             | Night 5%          | Floating app frame          |
+| Token              | Dark      | Light     | Use                         |
+| ------------------ | --------- | --------- | --------------------------- |
+| `--bg`             | `#0e0e0e` | `#ffffff` | Page wallpaper              |
+| `--bg-elevated`    | `#262626` | `#f0f0f0` | Popovers, elevated sections |
+| `--bg-raised`      | `#262626` | `#f0f0f0` | Skeletons, chips            |
+| `--bg-hover`       | `#262626` | `#f0f0f0` | Hover/selected rows         |
+| `--surface`        | `#0e0e0e` | `#ffffff` | App frame, dialogs          |
+| `--surface-soft`   | `#262626` | `#f0f0f0` | Panels, inputs              |
+| `--surface-strong` | `#404040` | `#d4d4d4` | Nested panels               |
+| `--border`         | `#262626` | `#e5e5e5` | Default hairlines           |
+| `--border-strong`  | `#404040` | `#d4d4d4` | Hover boundaries, controls  |
+| `--text`           | `#fafafa` | `#0a0a0a` | Primary ink                 |
+| `--text-muted`     | `#a1a1a1` | `#6b6b6b` | Secondary copy              |
+| `--text-faint`     | `#909090` | `#5f5f5f` | Metadata, placeholders      |
+| `--text-inverse`   | `#171717` | `#fafafa` | Ink on `--accent`           |
+| `--accent`         | `#e5e5e5` | `#171717` | Primary action / focus      |
+| `--accent-hover`   | `#d4d4d4` | `#0a0a0a` | Hover                       |
+| `--accent-press`   | `#fafafa` | `#0a0a0a` | Press                       |
+| `--accent-soft`    | `#404040` | `#f0f0f0` | Soft selected background    |
+| `--overlay`        | Deep 62%  | Deep 52%  | Modal scrim                 |
+| `--frame-border`   | Ink 7%    | Deep 5%   | Floating app frame          |
 
 ### Status tones (status only — never decoration)
 
 | Token       | Dark      | Light     | Notes                                          |
 | ----------- | --------- | --------- | ---------------------------------------------- |
-| `--success` | `#c5c9c8` | `#4f5052` | Calm ink; passes on its 15% tint.              |
-| `--warning` | `#c5c9c8` | `#4f5052` | Calm ink; passes on its 15% tint.              |
-| `--danger`  | `#f8fafa` | `#0d0e10` | Brightest ink; passes on its 15% tint.         |
-| `--info`    | `#c5c9c8` | `#4f5052` | Calm ink; passes on its 15% tint.              |
-| `--star`    | `#c5c9c8` | `#818283` | Graphical rating cue, ≥ 3:1 on page and media. |
+| `--success` | `#d4d4d4` | `#404040` | Calm ink; passes on its 15% tint.              |
+| `--warning` | `#d4d4d4` | `#404040` | Calm ink; passes on its 15% tint.              |
+| `--danger`  | `#ff7a7d` | `#b00005` | Theme destructive, tuned for its 15% tint.     |
+| `--info`    | `#d4d4d4` | `#404040` | Calm ink; passes on its 15% tint.              |
+| `--star`    | `#d4d4d4` | `#737373` | Graphical rating cue, ≥ 3:1 on page and media. |
 
-Status has no hue: severity is carried by tone, icon and copy. Danger buttons
-use a tonal outline instead of a filled accent so they never read as primary.
+Success, warning and info stay tonal. Danger is the theme's one hue; it is
+darkened in the light theme and lifted in the dark theme so it passes 4.5:1 on
+its own 15% tint. Danger buttons still use a tonal outline instead of a filled
+accent so they never read as primary.
 
 ### Verified contrast
 
-Measured against `--surface` unless stated. Dark ratios use Night (`#0d0e10`);
-light ratios use Seasalt (`#f8fafa`) and the raised Silver step in parentheses.
-Dark text on Raisin (`#282728`) measures 14.21:1, muted 8.90:1, faint 5.37:1;
-light text on Silver measures 11.55:1, muted 4.83:1, faint 5.68:1.
+Measured against `--surface` unless stated. Dark ratios use the main ground
+`#0e0e0e` and the raised `#262626` in parentheses; light ratios use `#ffffff`
+and the muted `#f0f0f0` in parentheses.
 
-| Pair                           | Dark    | Light           |
-| ------------------------------ | ------- | --------------- |
-| `--text`                       | 18.43:1 | 18.43:1 (11.55) |
-| `--text-muted`                 | 11.55:1 | 7.70:1 (4.83)   |
-| `--text-faint`                 | 6.37:1  | 7.13:1 (5.68)   |
-| `--text-inverse` on `--accent` | 18.43:1 | 18.43:1         |
-| `--success`                    | 11.55:1 | 7.70:1 (4.83)   |
-| `--warning`                    | 11.55:1 | 7.70:1 (4.83)   |
-| `--danger`                     | 18.43:1 | 18.43:1 (11.55) |
-| `--info`                       | 11.55:1 | 7.70:1 (4.83)   |
+| Pair                           | Dark            | Light           |
+| ------------------------------ | --------------- | --------------- |
+| `--text`                       | 18.50:1 (14.50) | 19.80:1 (17.37) |
+| `--text-muted`                 | 7.47:1 (5.86)   | 5.33:1 (4.68)   |
+| `--text-faint`                 | 6.05:1 (4.74)   | 6.39:1 (5.60)   |
+| `--text-inverse` on `--accent` | 14.23:1         | 17.18:1         |
+| `--success`                    | 13.02:1 (10.21) | 10.37:1 (9.10)  |
+| `--warning`                    | 13.02:1 (10.21) | 10.37:1 (9.10)  |
+| `--danger`                     | 7.66:1          | 7.37:1          |
+| `--info`                       | 13.02:1 (10.21) | 10.37:1 (9.10)  |
+| `--star` on media              | 13.02:1         | 4.07:1          |
+
+Danger measures 6.21:1 on its 15% tint in dark and 5.53:1 in light.
 
 ### Media colour — locked to dark
 
@@ -115,31 +135,30 @@ Artwork, subtitles, the native player and anything drawn over video must stay
 legible on arbitrary frames. These tokens do **not** change with the light
 theme.
 
-| Token                      | Value                   | Use                    |
-| -------------------------- | ----------------------- | ---------------------- |
-| `--media-surface`          | `#0d0e10`               | Player shell           |
-| `--media-surface-raised`   | `#282728`               | Player popovers/cards  |
-| `--media-surface-deep`     | `#0d0e10`               | Full-screen backdrop   |
-| `--media-surface-art`      | `#282728`               | Artwork fallback       |
-| `--media-ink`              | `#f8fafa`               | Primary ink on media   |
-| `--media-ink-muted`        | Seasalt 72%             | Secondary              |
-| `--media-ink-faint`        | Seasalt 55%             | Metadata               |
-| `--media-border`           | Seasalt 14%             | Default media hairline |
-| `--media-border-strong`    | Seasalt 30%             | Emphasis               |
-| `--media-scrim`            | Night 62%               | Badge/chip backing     |
-| `--media-scrim-strong`     | Night 80%               | Dialog scrim           |
-| `--media-scrim-heavy`      | Night 85%               | Hero scrim             |
-| `--media-scrim-soft`       | Night 20%               | Hero gradient mid-stop |
-| `--media-scrim-faint`      | Night 10%               | Hero gradient end      |
-| `--media-track`            | Seasalt 22%             | Slider rail            |
-| `--media-shadow`           | `0 24px 60px` Night 50% | Floating media cards   |
-| `--media-play-shadow`      | `0 18px 50px` Night 40% | Hero play button       |
-| `--media-hero-text-shadow` | drop shadow             | Hero copy over artwork |
-| `--media-text-shadow`      | layered Night shadow    | Subtitles              |
-| `--media-scrim-top/bottom` | Night gradients         | Player/hero scrims     |
+| Token                      | Value                  | Use                    |
+| -------------------------- | ---------------------- | ---------------------- |
+| `--media-surface`          | `#0e0e0e`              | Player shell           |
+| `--media-surface-raised`   | `#171717`              | Player popovers/cards  |
+| `--media-surface-deep`     | `#0a0a0a`              | Full-screen backdrop   |
+| `--media-surface-art`      | `#171717`              | Artwork fallback       |
+| `--media-ink`              | `#fafafa`              | Primary ink on media   |
+| `--media-ink-muted`        | Ink 72%                | Secondary              |
+| `--media-ink-faint`        | Ink 55%                | Metadata               |
+| `--media-border`           | Ink 14%                | Default media hairline |
+| `--media-border-strong`    | Ink 30%                | Emphasis               |
+| `--media-scrim`            | Deep 62%               | Badge/chip backing     |
+| `--media-scrim-strong`     | Deep 80%               | Dialog scrim           |
+| `--media-scrim-heavy`      | Deep 85%               | Hero scrim             |
+| `--media-scrim-soft`       | Deep 20%               | Hero gradient mid-stop |
+| `--media-scrim-faint`      | Deep 10%               | Hero gradient end      |
+| `--media-track`            | Ink 22%                | Slider rail            |
+| `--media-shadow`           | `0 24px 60px` Deep 50% | Floating media cards   |
+| `--media-play-shadow`      | `0 18px 50px` Deep 40% | Hero play button       |
+| `--media-hero-text-shadow` | drop shadow            | Hero copy over artwork |
+| `--media-text-shadow`      | layered Deep shadow    | Subtitles              |
+| `--media-scrim-top/bottom` | Deep gradients         | Player/hero scrims     |
 
-The only non-media gradient is `--avatar-gradient` (Davy's gray → Raisin
-black).
+The only non-media gradient is `--avatar-gradient` (Graphite accent → page).
 
 ---
 
@@ -375,7 +394,7 @@ raw z-index values, raw hex/rgb colours or `white`/`black` colour utilities
 remain in feature components. The remaining `var(--token)` utility pairs are
 token-backed (for example `text-[var(--text-muted)]`). The one exception is
 `SUBTITLE_DEFAULT_COLOR` in `src/lib/subtitles/appearance.ts` — that is user
-data (the initial subtitle colour, now Seasalt), not a design token.
+data (the initial subtitle colour, now `#FAFAFA`), not a design token.
 
 Light theme is a first-class theme, not a filter: verify every changed surface
 in both themes and check status text against its tinted background.

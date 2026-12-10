@@ -100,7 +100,7 @@ export interface SubtitleBackgroundStyle {
   textShadow: string;
 }
 
-export const SUBTITLE_DEFAULT_COLOR = '#F8FAFA';
+export const SUBTITLE_DEFAULT_COLOR = '#FAFAFA';
 export const SUBTITLE_COLOR_PATTERN = /^#[0-9a-f]{6}$/i;
 
 export function subtitleSizeCss(id: SubtitleSize): string {
@@ -114,9 +114,7 @@ export function subtitleSizePreviewPx(id: SubtitleSize): number {
 }
 
 export function subtitlePositionCss(id: SubtitlePosition): string {
-  return (
-    SUBTITLE_POSITIONS.find((option) => option.id === id)?.css ?? SUBTITLE_POSITIONS[0]!.css
-  );
+  return SUBTITLE_POSITIONS.find((option) => option.id === id)?.css ?? SUBTITLE_POSITIONS[0]!.css;
 }
 
 export function subtitlePositionPreviewPx(id: SubtitlePosition): number {

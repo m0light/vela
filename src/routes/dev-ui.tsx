@@ -18,12 +18,18 @@ import { Toaster, toastError, toastInfo, toastSuccess } from '@/components/ui/to
 import { Tooltip } from '@/components/ui/tooltip';
 
 const PALETTE = [
-  '--palette-seasalt',
-  '--palette-silver',
-  '--palette-gray',
-  '--palette-davy-gray',
-  '--palette-raisin-black',
-  '--palette-night',
+  '--palette-graphite-deep',
+  '--palette-graphite-card',
+  '--palette-graphite-page',
+  '--palette-graphite-raised',
+  '--palette-graphite-accent',
+  '--palette-graphite-ring',
+  '--palette-graphite-faint',
+  '--palette-graphite-muted',
+  '--palette-graphite-secondary',
+  '--palette-graphite-primary',
+  '--palette-graphite-ink',
+  '--palette-danger-dark',
 ];
 
 const COLORS = [
