@@ -1,7 +1,7 @@
 # Home hero split, transparent header and phone navigation
 
 **Date:** 2026-12-09
-**Status:** Draft for approval
+**Status:** Approved 2026-12-09; implemented 2026-12-10 on `feature/home-hero-split`
 **Scope:** Home page top band and the app header. No route, data, playback or settings behaviour changes.
 
 ## 1. Intent
