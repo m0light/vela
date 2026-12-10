@@ -155,7 +155,7 @@ export function useContinueEntries(
   rows: readonly ProgressRow[],
   libraryRows: readonly LibraryItem[] = [],
   limit?: number,
-): { entries: ContinueEntry[]; isLoading: boolean } {
+): { entries: ContinueEntry[]; isLoading: boolean; isDetailLoading: boolean } {
   const locale = useCatalogLocale();
   const includeAdult = useIncludeAdult();
 
@@ -175,8 +175,8 @@ export function useContinueEntries(
     groups,
     queries.map((query) => query.data ?? undefined),
   );
-  const isLoading =
-    groups.length > 0 && entries.length === 0 && queries.some((query) => query.isLoading);
+  const isDetailLoading = queries.some((query) => query.isLoading);
+  const isLoading = groups.length > 0 && entries.length === 0 && isDetailLoading;
 
-  return { entries, isLoading };
+  return { entries, isLoading, isDetailLoading };
 }

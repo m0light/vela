@@ -133,21 +133,28 @@ function HomeContinuePanel({
           {strings.home.seeAll}
         </Link>
       </header>
-      <div className="flex flex-col gap-2">
-        {isLoading
-          ? Array.from({ length: 3 }, (_, index) => <ContinueRowSkeleton key={index} />)
-          : entries
-              .slice(0, 3)
-              .map((entry) => (
-                <ContinueRow
-                  key={entry.key}
-                  row={entry.row}
-                  rows={entry.rows}
-                  nextUp={entry.nextUp}
-                  onRemove={onRemove}
-                  removing={removing}
-                />
-              ))}
+      <div className="flex flex-col gap-2" role={isLoading ? 'status' : undefined}>
+        {isLoading ? (
+          <>
+            <span className="sr-only">{strings.states.loading}</span>
+            {Array.from({ length: 3 }, (_, index) => (
+              <ContinueRowSkeleton key={index} />
+            ))}
+          </>
+        ) : (
+          entries
+            .slice(0, 3)
+            .map((entry) => (
+              <ContinueRow
+                key={entry.key}
+                row={entry.row}
+                rows={entry.rows}
+                nextUp={entry.nextUp}
+                onRemove={onRemove}
+                removing={removing}
+              />
+            ))
+        )}
       </div>
     </section>
   );
@@ -175,7 +182,9 @@ export default function HomePage(): React.JSX.Element {
   const ratings = useRatings();
   const removeFromContinue = useRemoveFromContinue();
   const continueNow = useContinueEntries(progress.rows, library.rows, 8);
-  const split = isLarge && (continueNow.entries.length > 0 || continueNow.isLoading);
+  const continueLoading =
+    progress.isLoading || library.isLoading || continueNow.isLoading || continueNow.isDetailLoading;
+  const split = isLarge && (continueNow.entries.length > 0 || continueLoading);
 
   const featured = useMemo(() => rails[0]?.items.slice(0, HERO_SLIDE_LIMIT) ?? [], [rails]);
 
@@ -294,14 +303,14 @@ export default function HomePage(): React.JSX.Element {
           <HeroCarousel
             items={featured}
             headingLevel="h2"
-            className={split ? 'min-h-[380px] rounded-lg' : cn('bleed-page', HERO_HEIGHT)}
+            className={split ? 'min-h-[380px] rounded-lg pt-topbar' : cn('bleed-page', HERO_HEIGHT)}
           />
         )}
 
         {split ? (
           <HomeContinuePanel
             entries={continueNow.entries}
-            isLoading={continueNow.isLoading}
+            isLoading={continueLoading}
             onRemove={handleRemoveProgress}
             removing={removeFromContinue.pending}
           />
@@ -345,7 +354,7 @@ export default function HomePage(): React.JSX.Element {
         {!isLarge ? (
           <ContinueRail
             entries={continueNow.entries}
-            isLoading={continueNow.isLoading}
+            isLoading={continueLoading}
             onRemove={handleRemoveProgress}
             removing={removeFromContinue.pending}
           />

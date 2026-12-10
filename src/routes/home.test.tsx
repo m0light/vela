@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -8,6 +8,7 @@ import { movie550 } from '@/test/fixtures/tmdb';
 import { server } from '@/test/msw';
 import { createTestPlatform, renderWithProviders } from '@/test/render';
 import HomePage from './home';
+import type { ProgressRow } from '@/lib/db/types';
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -179,6 +180,54 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('reserves the continue panel while saved progress loads', async () => {
+    vi.stubEnv('VELA_TMDB_READ_TOKEN', 'test-token');
+    vi.stubEnv('VELA_TMDB_API_KEY', '');
+    catalogHandlers();
+    stubLargeViewport();
+    const platform = createTestPlatform({ tmdbSource: 'builtin' });
+    let resolveProgress: (rows: ProgressRow[]) => void = () => undefined;
+    vi.spyOn(platform.db.progress, 'list').mockImplementation(
+      () =>
+        new Promise<ProgressRow[]>((resolve) => {
+          resolveProgress = resolve;
+        }),
+    );
+
+    renderWithProviders(<HomePage />, { platform });
+
+    const heading = await screen.findByRole('heading', {
+      level: 2,
+      name: strings.home.continueWatching,
+    });
+    const panel = heading.closest('[data-home-continue="panel"]');
+    expect(panel).not.toBeNull();
+    expect(panel).toHaveAttribute('aria-busy', 'true');
+    expect(within(panel as HTMLElement).getByRole('status')).toHaveTextContent(
+      strings.states.loading,
+    );
+
+    await act(async () => {
+      resolveProgress([
+        {
+          profileId: 1,
+          mediaType: 'movie',
+          tmdbId: -9001,
+          season: 0,
+          episode: 0,
+          positionSeconds: 120,
+          durationSeconds: 600,
+          updatedAt: '2026-12-09T00:00:00.000Z',
+        },
+      ]);
+    });
+
+    expect(
+      await within(panel as HTMLElement).findByRole('link', { name: /The General/ }),
+    ).toBeInTheDocument();
+    expect(panel).not.toHaveAttribute('aria-busy');
+  });
+
   it('lets the hero take the full width when nothing is in progress', async () => {
     vi.stubEnv('VELA_TMDB_READ_TOKEN', 'test-token');
     vi.stubEnv('VELA_TMDB_API_KEY', '');
@@ -188,9 +237,11 @@ describe('HomePage', () => {
     renderWithProviders(<HomePage />, { platform: createTestPlatform({ tmdbSource: 'builtin' }) });
 
     await screen.findByRole('heading', { level: 2, name: strings.home.popularMovies });
-    expect(
-      screen.queryByRole('heading', { level: 2, name: strings.home.continueWatching }),
-    ).toBeNull();
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('heading', { level: 2, name: strings.home.continueWatching }),
+      ).toBeNull(),
+    );
     expect(document.querySelector('[data-home-continue="panel"]')).toBeNull();
   });
 
