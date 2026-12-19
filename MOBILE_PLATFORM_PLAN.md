@@ -505,4 +505,61 @@ Next:
 - PiP, lock-screen MediaSession and volume boost (`LoudnessEnhancer`) through
   the plugin.
 - Signed release keystore, versionCode bump and the update manifest.
-- iOS platform after the Android gate passes (see the stop rule in §7).
+- On-device iOS acceptance (see below).
+
+## 10. iOS implementation log
+
+Status 2026-12-19: the iOS shell, Swift `VelaNative` bridge, AVPlayer engine and
+unsigned-IPA CI are landed on `feature/ios-platform` (pushed to the public
+`m0light/vela` repo; keep private-repo billing in mind — standard macOS runners
+are free only on public repos without a payment method). The full Xcode build is
+green and readable, but **nothing has been run on an iPhone yet**; the owner is
+installing the artifact through SideStore/a free Apple ID (`docs/ios-install.md`).
+
+Landed:
+
+- **Capacitor 9 iOS (SPM)** (`ios/`, `@capacitor/ios` 9.0.0): `App.xcodeproj`
+  target `App`, id `app.vela.mobile`, name CeeMax, iOS 16 minimum, no CocoaPods.
+  `.nvmrc`/engine moved to Node 24 because the Capacitor 9 CLI requires it.
+- **Swift `VelaNativePlugin`** (`ios/App/App/VelaNativePlugin.swift`): every
+  `VelaNative` method (26 promise methods + listener channel). HTTPS-only HTTP
+  via per-request ephemeral URLSession delegates with redirect control, limits
+  and cancellation; SQLite3 in Application Support with WAL/foreign keys and
+  typed rows; six-key Keychain allowlist; app methods; player forwarding. Player
+  opens add the WKWebView User-Agent to the media headers.
+- **AVPlayer engine** (`VelaPlayer.swift`, `VelaResourceLoader.swift`):
+  `vela-https://` custom scheme mapped back to HTTPS by the resource loader,
+  per-host/path provider header rules, Range proxying for segments/progressive
+  files, full-body HLS playlist rewrite of absolute `https://` URLs back to the
+  custom scheme, master-playlist level parsing. Player layer sits below the
+  transparent WKWebView; events (`position`, `ended`, `error`, `tracks`,
+  `levels`, `cues`) match `native-player-types.ts`. Tracks from media selection
+  groups, cues from `AVPlayerItemLegibleOutput`, quality via bitrate cap,
+  display modes, rate/volume, background pause, DASH rejected so
+  `PlaybackSession` tries the next lane.
+- **Shell hardening** (`VelaViewController.swift`): registers the plugin before
+  the page loads, replaces Capacitor's delegates so only app origins navigate
+  (no Safari hand-off), blocks downloads and popups, disables link previews.
+  Fullscreen hides the status bar and toggles the home indicator through
+  Capacitor's `SystemBars` plugin (the base controller's
+  `prefersHomeIndicatorAutoHidden` is non-open and cannot be overridden);
+  rotation lock uses `supportedInterfaceOrientations` + `requestGeometryUpdate`.
+- **CI** (`.github/workflows/ios.yml`, `scripts/build-ios-ipa.sh`): manual-dispatch
+  macOS runner builds renderer with mobile CSP, `cap sync ios`, unsigned
+  `xcodebuild`, packages `Payload/App.app` into `vela-ios-unsigned.ipa` and
+  uploads artifact `vela-ios-unsigned-ipa`. Four build credentials come from
+  repository secrets; none are Apple credentials. Run 50500406444 (2026-12-19)
+  compiled the Swift binary and uploaded the 2.15 MB IPA.
+- **Install guide** (`docs/ios-install.md`): SideStore one-time PC setup plus
+  on-device refresh, Sideloadly USB fallback, friend/multi-device signing with
+  each friend's own Apple ID, free-ID limits and the built-in-key sharing
+  warning.
+
+Next (device gates, none verified yet):
+
+- Boot on iPhone through SideStore, real TMDB catalogue, SQLite persistence
+  across relaunch and a 7-day refresh, Keychain secrets.
+- `#/dev/providers` matrix on-device; HLS playback, seek/resume, tracks, cues
+  with offset, display modes, rotation, background pause.
+- Confirm AVPlayer custom-scheme playlist/key requests really traverse the
+  resource loader and that the transparent WKWebView surface lines up.
