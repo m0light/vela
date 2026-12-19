@@ -178,10 +178,19 @@ final class VelaMediaProxyServer {
                 return
             }
 
+            // Accepted sockets can inherit the listener's O_NONBLOCK flag; clear
+            // it so the request read blocks until AVPlayer sends its headers.
+            let clientFlags = fcntl(client, F_GETFL, 0)
+            if clientFlags >= 0 {
+                _ = fcntl(client, F_SETFL, clientFlags & ~O_NONBLOCK)
+            }
+
             var noSignal: Int32 = 1
             setsockopt(client, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, socklen_t(MemoryLayout<Int32>.size))
-            var timeout = timeval(tv_sec: 10, tv_usec: 0)
-            setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout, socklen_t(MemoryLayout<timeval>.size))
+            var receiveTimeout = timeval(tv_sec: 10, tv_usec: 0)
+            setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &receiveTimeout, socklen_t(MemoryLayout<timeval>.size))
+            var sendTimeout = timeval(tv_sec: 15, tv_usec: 0)
+            setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &sendTimeout, socklen_t(MemoryLayout<timeval>.size))
 
             workQueue.async { [weak self] in
                 self?.serve(client)
@@ -289,14 +298,19 @@ final class VelaMediaProxyServer {
                 if data.range(of: terminator) != nil { break }
             } else if count == 0 {
                 break
-            } else if errno == EINTR {
+            } else if errno == EINTR || errno == EAGAIN || errno == EWOULDBLOCK {
+                usleep(2000)
                 continue
             } else {
+                VelaDebugLog.log("proxy recv error errno=\(errno)")
                 return nil
             }
         }
 
-        guard let end = data.range(of: terminator)?.lowerBound else { return nil }
+        guard let end = data.range(of: terminator)?.lowerBound else {
+            VelaDebugLog.log("proxy read incomplete bytes=\(data.count)")
+            return nil
+        }
         let head = data.subdata(in: 0..<end)
         guard let text = String(data: head, encoding: .utf8) else { return nil }
         let lines = text.components(separatedBy: "\r\n")
