@@ -1,7 +1,7 @@
 name: iOS Build
 
-# Manual only: the private-repo free plan includes ~200 macOS minutes a month,
-# so builds are dispatched on demand instead of on every push/PR.
+# Manual only: the private-repo free plan includes roughly 200 macOS minutes
+# a month, so builds are dispatched on demand instead of on every push/PR.
 on:
   workflow_dispatch:
 
