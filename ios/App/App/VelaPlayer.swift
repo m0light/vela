@@ -156,6 +156,7 @@ final class VelaPlayer: NSObject {
         }
         let treatsAsHLS = format.lowercased() == "hls"
             || originalURL.pathExtension.lowercased() == "m3u8"
+        VelaDebugLog.log("player open fmt=\(format.lowercased()) hls=\(treatsAsHLS)")
         let remainder = stream.dropFirst("https://".count)
         guard let customURL = URL(string: "\(VelaResourceLoader.scheme)://\(remainder)") else {
             throw VelaPlayer.playerError("Invalid stream URL")
@@ -858,8 +859,8 @@ final class VelaPlayer: NSObject {
         player?.pause()
         let nsError = error as NSError?
         let underlying = nsError?.userInfo[NSUnderlyingErrorKey] as? NSError
-        NSLog(
-            "VelaPlayer failed domain=\(nsError?.domain ?? "none") code=\(nsError?.code ?? 0) underlying=\(underlying?.code ?? 0)"
+        VelaDebugLog.log(
+            "player failed domain=\(nsError?.domain ?? "none") code=\(nsError?.code ?? 0) underlying=\(underlying?.code ?? 0)"
         )
         let message = error?.localizedDescription ?? "Playback failed"
         send([

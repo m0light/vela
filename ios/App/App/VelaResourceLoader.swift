@@ -87,6 +87,7 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
                 self.proxyBaseURL = baseURL
             }
         }
+        VelaDebugLog.log("loader init hls=\(isHLS) proxy=\(proxyBaseURL != nil)")
     }
 
     deinit {
@@ -177,6 +178,9 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
         }
 
         let isPlaylist = mapped.pathExtension.lowercased() == "m3u8" || playlistURLs.contains(urlString)
+        VelaDebugLog.log(
+            "loader request playlist=\(isPlaylist) ext=\(mapped.pathExtension.lowercased()) knownPlaylist=\(playlistURLs.contains(urlString)) key=\(keyURLs.contains(urlString))"
+        )
         if isPlaylist {
             if let cached = playlistCache[urlString] {
                 VelaResourceLoader.fillAndRespond(entry: cached, to: loadingRequest)
@@ -207,6 +211,7 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
     ) {
         guard let base = proxyBaseURL,
               var components = URLComponents(url: base, resolvingAgainstBaseURL: false) else {
+            VelaDebugLog.log("redirect unavailable")
             loadingRequest.finishLoading(
                 with: VelaResourceLoader.error("Media proxy is unavailable")
             )
@@ -215,14 +220,15 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
         components.path = "/segment"
         components.queryItems = [URLQueryItem(name: "u", value: upstream.absoluteString)]
         guard let redirectURL = components.url else {
+            VelaDebugLog.log("redirect url build failed")
             loadingRequest.finishLoading(with: VelaResourceLoader.error("Could not build proxy URL"))
             return
         }
 
-        let responseURL = loadingRequest.request.url ?? redirectURL
+        VelaDebugLog.log("redirect segment port=\(base.port ?? 0)")
         loadingRequest.redirect = URLRequest(url: redirectURL)
         if let response = HTTPURLResponse(
-            url: responseURL,
+            url: redirectURL,
             statusCode: 302,
             httpVersion: "HTTP/1.1",
             headerFields: ["Location": redirectURL.absoluteString]
@@ -286,6 +292,7 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
         }
         let mime = (response.mimeType ?? "").lowercased()
         let isPlaylistResponse = mime.contains("mpegurl")
+        VelaDebugLog.log("loader response status=\(status) mime=\(mime) playlist=\(ctx.isPlaylist) range=\(ctx.rangeRequested)")
         if ctx.isPlaylist || isPlaylistResponse {
             if !ctx.isPlaylist && ctx.rangeRequested {
                 // The URL did not look like a playlist, but the server returned one
@@ -403,6 +410,10 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
     private func finalizePlaylist(_ ctx: ActiveLoading) {
         registerPlaylistResources(ctx.playlistBody, baseURL: ctx.url)
         playlistURLs.insert(ctx.url.absoluteString)
+        let master = String(data: ctx.playlistBody, encoding: .utf8)?.contains("#EXT-X-STREAM-INF") ?? false
+        VelaDebugLog.log(
+            "playlist finalize bytes=\(ctx.playlistBody.count) master=\(master) playlists=\(playlistURLs.count) keys=\(keyURLs.count)"
+        )
         let rewritten = VelaResourceLoader.rewritePlaylist(ctx.playlistBody)
         let contentType = ctx.playlistContentType ?? VelaResourceLoader.playlistFallbackContentType
         let entry = PlaylistEntry(data: rewritten, contentType: contentType)

@@ -1,6 +1,38 @@
 import Darwin
 import Foundation
 
+/// Append-only file log in the app's Documents directory, pulled from the
+/// device with `pymobiledevice3 apps pull` while debugging. Never log URLs,
+/// tokens, credentials or subtitle contents.
+enum VelaDebugLog {
+    private static let queue = DispatchQueue(label: "app.vela.debug-log")
+    private static let fileURL: URL? = {
+        guard let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+            return nil
+        }
+        let url = directory.appendingPathComponent("vela-debug.log")
+        if !FileManager.default.fileExists(atPath: url.path) {
+            FileManager.default.createFile(atPath: url.path, contents: nil)
+        }
+        return url
+    }()
+
+    static func log(_ message: String) {
+        NSLog("VELA %@", message)
+        queue.async {
+            guard let url = fileURL else { return }
+            let line = "\(Date().timeIntervalSince1970) \(message)\n"
+            guard let data = line.data(using: .utf8),
+                  let handle = try? FileHandle(forWritingTo: url) else {
+                return
+            }
+            defer { try? handle.close() }
+            _ = try? handle.seekToEnd()
+            try? handle.write(contentsOf: data)
+        }
+    }
+}
+
 /**
  * Loopback HTTP server that applies Vela's provider headers to media segments.
  *
@@ -52,7 +84,10 @@ final class VelaMediaProxyServer {
         }
 
         let fd = socket(AF_INET, SOCK_STREAM, 0)
-        guard fd >= 0 else { return nil }
+        guard fd >= 0 else {
+            VelaDebugLog.log("proxy start failed stage=socket")
+            return nil
+        }
 
         var reuse: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &reuse, socklen_t(MemoryLayout<Int32>.size))
@@ -69,6 +104,7 @@ final class VelaMediaProxyServer {
             }
         }
         guard bound == 0, listen(fd, 64) == 0 else {
+            VelaDebugLog.log("proxy start failed stage=bind-listen errno=\(errno)")
             close(fd)
             return nil
         }
@@ -86,6 +122,7 @@ final class VelaMediaProxyServer {
             }
         }
         guard named == 0 else {
+            VelaDebugLog.log("proxy start failed stage=getsockname errno=\(errno)")
             close(fd)
             return nil
         }
@@ -107,6 +144,7 @@ final class VelaMediaProxyServer {
         readSource = source
         boundPort = port
         started = true
+        VelaDebugLog.log("proxy start ok port=\(port)")
         return URL(string: "http://127.0.0.1:\(port)")
     }
 
@@ -134,6 +172,9 @@ final class VelaMediaProxyServer {
             }
             if client < 0 {
                 if errno == EINTR { continue }
+                if errno != EAGAIN && errno != EWOULDBLOCK {
+                    VelaDebugLog.log("proxy accept error errno=\(errno)")
+                }
                 return
             }
 
@@ -160,14 +201,17 @@ final class VelaMediaProxyServer {
         defer { close(client) }
 
         guard let request = readRequest(client) else {
+            VelaDebugLog.log("proxy read failed")
             writeResponse(client, status: 400, headers: [:], body: Data())
             return
         }
         guard (request.method == "GET" || request.method == "HEAD"),
               let upstream = upstreamURL(from: request.target) else {
+            VelaDebugLog.log("proxy bad request method=\(request.method) targetLen=\(request.target.count)")
             writeResponse(client, status: 400, headers: [:], body: Data())
             return
         }
+        VelaDebugLog.log("proxy fetch range=\(request.headers["range"] != nil)")
 
         var headers = headers(for: upstream)
         if let range = request.headers["range"] {
@@ -200,19 +244,20 @@ final class VelaMediaProxyServer {
 
         if semaphore.wait(timeout: .now() + 35) == .timedOut {
             task.cancel()
+            VelaDebugLog.log("proxy upstream timeout")
             writeResponse(client, status: 504, headers: [:], body: Data())
             return
         }
 
         guard let outcome = result.value() else {
-            NSLog("VelaProxy fetch failed")
+            VelaDebugLog.log("proxy upstream failed code=\(result.errorCode() ?? 0)")
             writeResponse(client, status: 502, headers: [:], body: Data())
             return
         }
         let (data, http) = outcome
 
         let rangeUsed = request.headers["range"] != nil
-        NSLog("VelaProxy status=\(http.statusCode) bytes=\(data.count) range=\(rangeUsed)")
+        VelaDebugLog.log("proxy upstream status=\(http.statusCode) bytes=\(data.count) range=\(rangeUsed)")
 
         var responseHeaders: [String: String] = [
             "Content-Type": http.value(forHTTPHeaderField: "Content-Type") ?? "application/octet-stream"
@@ -371,6 +416,7 @@ private final class ProxyOutcome {
     private var data: Data?
     private var response: HTTPURLResponse?
     private var failed = false
+    private var failureCode: Int?
 
     func set(data: Data, response: HTTPURLResponse) {
         lock.lock()
@@ -382,7 +428,14 @@ private final class ProxyOutcome {
     func set(error: Error) {
         lock.lock()
         failed = true
+        failureCode = (error as NSError).code
         lock.unlock()
+    }
+
+    func errorCode() -> Int? {
+        lock.lock()
+        defer { lock.unlock() }
+        return failureCode
     }
 
     func value() -> (Data, HTTPURLResponse)? {
