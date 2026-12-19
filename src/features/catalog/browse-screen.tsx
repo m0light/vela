@@ -112,7 +112,7 @@ function BackToTop(): React.JSX.Element | null {
         const main = document.getElementById('main-content');
         main?.scrollTo({ top: 0, behavior: 'smooth' });
       }}
-      className="fixed bottom-6 end-6 z-sticky inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-small font-semibold text-text shadow-card transition-colors hover:border-border-strong"
+      className="fixed bottom-[calc(var(--space-16)+env(safe-area-inset-bottom,0px)+var(--space-3))] end-6 z-sticky inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 text-small font-semibold text-text shadow-card transition-colors hover:border-border-strong md:bottom-6"
     >
       <ArrowUp size={15} aria-hidden="true" />
       {strings.browse.backToTop}

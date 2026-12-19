@@ -11,14 +11,14 @@ Android as requested.
 
 ## Decisions
 
-| # | Decision | Consequence |
-|---|---|---|
-| D1 | **SQLite from day one** on both platforms | 3–4 extra days, no data migration later; `Repository` contract must pass |
-| D2 | **Vela's own player UI** on a native engine | ExoPlayer/AVPlayer carry the stream; the React chrome from `NativePlayer` is reused |
-| D3 | **No iframe fallback on mobile** | Every provider must resolve natively; an unresolved provider is an error, not an ad page |
-| D4 | **Capacitor**, not React Native | Reuses the renderer, i18n, `Platform` seam and `playback/*` unchanged |
-| D5 | **On-device resolution, no proxy** | Same legal posture as desktop; the shell adds `Referer`/`Origin`, not a server |
-| D6 | **Free distribution first**, $99 later | Android APK + iOS SideStore now; TestFlight is a signing swap, not a rewrite |
+| #   | Decision                                    | Consequence                                                                              |
+| --- | ------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| D1  | **SQLite from day one** on both platforms   | 3–4 extra days, no data migration later; `Repository` contract must pass                 |
+| D2  | **Vela's own player UI** on a native engine | ExoPlayer/AVPlayer carry the stream; the React chrome from `NativePlayer` is reused      |
+| D3  | **No iframe fallback on mobile**            | Every provider must resolve natively; an unresolved provider is an error, not an ad page |
+| D4  | **Capacitor**, not React Native             | Reuses the renderer, i18n, `Platform` seam and `playback/*` unchanged                    |
+| D5  | **On-device resolution, no proxy**          | Same legal posture as desktop; the shell adds `Referer`/`Origin`, not a server           |
+| D6  | **Free distribution first**, $99 later      | Android APK + iOS SideStore now; TestFlight is a signing swap, not a rewrite             |
 
 Non-goals for v1: App Store / Play Store, push notifications, background
 downloads, offline playback, AirPlay on the custom-scheme path, online subtitle
@@ -139,28 +139,28 @@ Vela's player with no ads and no server.
 
 ### 2.2 Architecture
 
-| Layer | Choice |
-|---|---|
-| Shell | Capacitor `ios` (WKWebView, hash routing) |
-| Network | URLSession via `VelaNative.http` (no CORS, full headers) |
-| Player engine | `AVPlayer` + `AVAssetResourceLoaderDelegate` |
-| Player UI | React chrome over a native `AVPlayerLayer` |
-| Storage | SQLite via the shared schema |
-| Secrets | Keychain (fixed allowlist, unchanged) |
-| Signing | SideStore, free Apple ID, on-device |
-| Distribution | Unsigned IPA from CI, one file for everyone |
+| Layer         | Choice                                                   |
+| ------------- | -------------------------------------------------------- |
+| Shell         | Capacitor `ios` (WKWebView, hash routing)                |
+| Network       | URLSession via `VelaNative.http` (no CORS, full headers) |
+| Player engine | `AVPlayer` + `AVAssetResourceLoaderDelegate`             |
+| Player UI     | React chrome over a native `AVPlayerLayer`               |
+| Storage       | SQLite via the shared schema                             |
+| Secrets       | Keychain (fixed allowlist, unchanged)                    |
+| Signing       | SideStore, free Apple ID, on-device                      |
+| Distribution  | Unsigned IPA from CI, one file for everyone              |
 
 ### 2.3 Work breakdown
 
-| # | Milestone | Est. | Acceptance |
-|---|---|---|---|
-| 0 | Add `ios`, build on CI | 2–3 d | unsigned IPA installs on one device |
-| 1 | HTTP bridge + provider matrix | 2–3 d | **7/7 on an iPhone** |
-| 2 | Player engine | 4–6 d | HLS plays with provider headers; seek, resume, tracks |
-| 3 | Vela player chrome over native | 3–4 d | existing chrome, controls, progress, next/prev |
-| 4 | SQLite + Keychain | 2–3 d | contract suite passes; data survives re-signing |
-| 5 | SideStore onboarding ×3 | 1–2 d | three testers run it |
-| 6 | Guide + rollout | 1 d | 10 users unassisted |
+| #   | Milestone                      | Est.  | Acceptance                                            |
+| --- | ------------------------------ | ----- | ----------------------------------------------------- |
+| 0   | Add `ios`, build on CI         | 2–3 d | unsigned IPA installs on one device                   |
+| 1   | HTTP bridge + provider matrix  | 2–3 d | **7/7 on an iPhone**                                  |
+| 2   | Player engine                  | 4–6 d | HLS plays with provider headers; seek, resume, tracks |
+| 3   | Vela player chrome over native | 3–4 d | existing chrome, controls, progress, next/prev        |
+| 4   | SQLite + Keychain              | 2–3 d | contract suite passes; data survives re-signing       |
+| 5   | SideStore onboarding ×3        | 1–2 d | three testers run it                                  |
+| 6   | Guide + rollout                | 1 d   | 10 users unassisted                                   |
 
 Total: **3–4 weeks part-time**.
 
@@ -222,13 +222,13 @@ these are needed.
 
 ### 2.9 Risks
 
-| Risk | Mitigation |
-|---|---|
-| Free-ID 7-day expiry discourages users | Start with 3 testers; automate refresh reminders; budget the $99 |
-| Certificate revocation | Never share certs; each user signs with their own ID |
-| Cloudflare blocks URLSession | Hidden-WKWebView resolver per provider |
-| AirPlay absent | Communicate it; revisit with a header-injecting proxy only if it becomes a blocker |
-| iOS background limits | No background work in v1 |
+| Risk                                   | Mitigation                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| Free-ID 7-day expiry discourages users | Start with 3 testers; automate refresh reminders; budget the $99                   |
+| Certificate revocation                 | Never share certs; each user signs with their own ID                               |
+| Cloudflare blocks URLSession           | Hidden-WKWebView resolver per provider                                             |
+| AirPlay absent                         | Communicate it; revisit with a header-injecting proxy only if it becomes a blocker |
+| iOS background limits                  | No background work in v1                                                           |
 
 ### 2.10 Definition of done
 
@@ -247,28 +247,28 @@ player with no ads. No store, no account, no expiry.
 
 ### 3.2 Architecture
 
-| Layer | Choice |
-|---|---|
-| Shell | Capacitor `android` (WebView, hash routing) |
-| Network | OkHttp via `VelaNative.http` |
-| Player engine | `ExoPlayer` (HLS + DASH) |
-| Player UI | React chrome over a `TextureView` surface |
-| Storage | SQLite via the shared schema |
-| Secrets | Android Keystore / EncryptedSharedPreferences |
-| Signing | Your own keystore |
-| Distribution | Signed APK by link |
+| Layer         | Choice                                        |
+| ------------- | --------------------------------------------- |
+| Shell         | Capacitor `android` (WebView, hash routing)   |
+| Network       | OkHttp via `VelaNative.http`                  |
+| Player engine | `ExoPlayer` (HLS + DASH)                      |
+| Player UI     | React chrome over a `TextureView` surface     |
+| Storage       | SQLite via the shared schema                  |
+| Secrets       | Android Keystore / EncryptedSharedPreferences |
+| Signing       | Your own keystore                             |
+| Distribution  | Signed APK by link                            |
 
 ### 3.3 Work breakdown
 
-| # | Milestone | Est. | Acceptance |
-|---|---|---|---|
-| 0 | Capacitor + renderer boots | 1–2 d | catalogue and navigation work |
-| 1 | HTTP bridge + provider matrix | 2–3 d | **7/7 on a device** |
-| 2 | ExoPlayer engine | 3–4 d | HLS/DASH, quality, seek, resume |
-| 3 | Vela chrome over native | 2–3 d | existing controls and progress |
-| 4 | SQLite + Keystore | 2–3 d | contract suite passes |
-| 5 | Settings, update check, polish | 2 d | full flow |
-| 6 | Signing + distribution | 0.5 d | APK installs on a friend's phone |
+| #   | Milestone                      | Est.  | Acceptance                       |
+| --- | ------------------------------ | ----- | -------------------------------- |
+| 0   | Capacitor + renderer boots     | 1–2 d | catalogue and navigation work    |
+| 1   | HTTP bridge + provider matrix  | 2–3 d | **7/7 on a device**              |
+| 2   | ExoPlayer engine               | 3–4 d | HLS/DASH, quality, seek, resume  |
+| 3   | Vela chrome over native        | 2–3 d | existing controls and progress   |
+| 4   | SQLite + Keystore              | 2–3 d | contract suite passes            |
+| 5   | Settings, update check, polish | 2 d   | full flow                        |
+| 6   | Signing + distribution         | 0.5 d | APK installs on a friend's phone |
 
 Total: **2–3 weeks part-time**.
 
@@ -304,12 +304,12 @@ hardcoded provider list in the declarations.
 
 ### 3.7 Risks
 
-| Risk | Mitigation |
-|---|---|
+| Risk                              | Mitigation                                              |
+| --------------------------------- | ------------------------------------------------------- |
 | Play Protect warning alarms users | Write it in the guide; it is normal for sideloaded apps |
-| Keystore lost | Back it up before the first release |
-| OEM WebView differences | Test on one Samsung and one stock-Android device |
-| Cloudflare blocks OkHttp | Hidden-WebView resolver fallback |
+| Keystore lost                     | Back it up before the first release                     |
+| OEM WebView differences           | Test on one Samsung and one stock-Android device        |
+| Cloudflare blocks OkHttp          | Hidden-WebView resolver fallback                        |
 
 ### 3.8 Definition of done
 
@@ -343,15 +343,15 @@ TypeScript side. `package.json` gains `mobile:sync`, `mobile:android`,
 
 Measured on the desktop (2026-12-04). Re-measure on-device before trusting it.
 
-| Provider | Needs `Referer` | Notes |
-|---|---|---|
-| vidnest.fun | no | proxies through its own Worker; CORS is provider-origin only |
-| vidy.st | playlist yes, segments inconsistent | retest per title |
-| vidsrc.pm | yes (playlist + segments) | |
-| vidspark.to | yes (playlist + segments + key) | catalogue is partial |
-| vsembed.ru | yes | token carries `ip_cidr`; resolve must run on-device |
-| megaplay.buzz | yes (playlist + segments) | |
-| settlar.io | unknown | Cloudflare WAF blocks non-browser clients |
+| Provider      | Needs `Referer`                     | Notes                                                        |
+| ------------- | ----------------------------------- | ------------------------------------------------------------ |
+| vidnest.fun   | no                                  | proxies through its own Worker; CORS is provider-origin only |
+| vidy.st       | playlist yes, segments inconsistent | retest per title                                             |
+| vidsrc.pm     | yes (playlist + segments)           |                                                              |
+| vidspark.to   | yes (playlist + segments + key)     | catalogue is partial                                         |
+| vsembed.ru    | yes                                 | token carries `ip_cidr`; resolve must run on-device          |
+| megaplay.buzz | yes (playlist + segments)           |                                                              |
+| settlar.io    | unknown                             | Cloudflare WAF blocks non-browser clients                    |
 
 The single most important consequence: **`vsembed.ru` proves the resolver must
 run on the user's device**, not on a server, or its token will not match the
@@ -372,13 +372,13 @@ viewer's IP.
 
 ## 7. Sequencing
 
-| Week | Work |
-|---|---|
-| 1 | Shared `VelaNative` + Capacitor + provider matrix on Android |
-| 2 | ExoPlayer + Vela chrome + SQLite → signed APK for 3 testers |
-| 3 | iOS platform + CI + unsigned IPA |
-| 4 | iOS HTTP bridge + AVPlayer + resource loader |
-| 5 | SideStore for 3 devices; expand to 10 |
+| Week | Work                                                         |
+| ---- | ------------------------------------------------------------ |
+| 1    | Shared `VelaNative` + Capacitor + provider matrix on Android |
+| 2    | ExoPlayer + Vela chrome + SQLite → signed APK for 3 testers  |
+| 3    | iOS platform + CI + unsigned IPA                             |
+| 4    | iOS HTTP bridge + AVPlayer + resource loader                 |
+| 5    | SideStore for 3 devices; expand to 10                        |
 
 Stop rule: if the provider matrix does not reach 7/7 on Android, do not start
 iOS. The problem is in the resolution logic or the network stack, not the
@@ -513,8 +513,10 @@ Status 2026-12-19: the iOS shell, Swift `VelaNative` bridge, AVPlayer engine and
 unsigned-IPA CI are landed on `feature/ios-platform` (pushed to the public
 `m0light/vela` repo; keep private-repo billing in mind — standard macOS runners
 are free only on public repos without a payment method). The full Xcode build is
-green and readable, but **nothing has been run on an iPhone yet**; the owner is
-installing the artifact through SideStore/a free Apple ID (`docs/ios-install.md`).
+green, the unsigned IPA is installed on the owner's iPhone through Sideloadly
+with a free Apple ID (`docs/ios-install.md`), and playback was verified on device.
+Small screens move primary navigation into a bottom tab bar (`MobileNav`,
+`app-header` keeps brand/search/profile below `md`).
 
 Landed:
 
@@ -537,6 +539,12 @@ Landed:
   groups, cues from `AVPlayerItemLegibleOutput`, quality via bitrate cap,
   display modes, rate/volume, background pause, DASH rejected so
   `PlaybackSession` tries the next lane.
+- **HLS segment proxy** (`VelaMediaProxyServer.swift`): AVPlayer rejects
+  `AVAssetResourceLoader` responses for media segments (`-12881`/`-11800`), so
+  the loader serves playlists/keys itself and redirects segments (302) to a
+  loopback HTTP proxy that re-applies provider headers. `NSAllowsLocalNetworking`
+  covers the loopback; accepted sockets are forced blocking after `accept` (they
+  inherit `O_NONBLOCK` on iOS), verified on device after `fb959c0`.
 - **Shell hardening** (`VelaViewController.swift`): registers the plugin before
   the page loads, replaces Capacitor's delegates so only app origins navigate
   (no Safari hand-off), blocks downloads and popups, disables link previews.
@@ -555,11 +563,8 @@ Landed:
   each friend's own Apple ID, free-ID limits and the built-in-key sharing
   warning.
 
-Next (device gates, none verified yet):
+Next (remaining QA):
 
-- Boot on iPhone through SideStore, real TMDB catalogue, SQLite persistence
-  across relaunch and a 7-day refresh, Keychain secrets.
-- `#/dev/providers` matrix on-device; HLS playback, seek/resume, tracks, cues
-  with offset, display modes, rotation, background pause.
-- Confirm AVPlayer custom-scheme playlist/key requests really traverse the
-  resource loader and that the transparent WKWebView surface lines up.
+- `#/dev/providers` matrix on-device; seek/resume, tracks, cues with offset,
+  display modes, rotation and background pause.
+- SideStore 7-day refresh and Keychain persistence across relaunch.

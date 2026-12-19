@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, Route, Routes, useNavigate } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -95,6 +95,22 @@ describe('AppShell', () => {
 
     expect(main).toHaveClass('pt-topbar');
     expect(main.contains(header)).toBe(false);
+  });
+
+  it('docks the primary navigation under the scroll region on small screens', async () => {
+    const user = userEvent.setup();
+    renderShell();
+    await screen.findByText('Home content');
+    const main = document.getElementById('main-content');
+    const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+    if (!main) throw new Error('main-content missing');
+    if (!mobileNav) throw new Error('mobile navigation missing');
+
+    expect(mobileNav).toHaveClass('md:hidden');
+    expect(main.nextElementSibling).toBe(mobileNav);
+
+    await user.click(within(mobileNav).getByRole('link', { name: strings.nav.movies }));
+    expect(await screen.findByText('Movies destination')).toBeInTheDocument();
   });
 
   it('restores a page scroll position after navigating back', async () => {

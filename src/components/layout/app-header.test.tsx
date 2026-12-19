@@ -61,11 +61,12 @@ describe('AppHeader', () => {
     expect(icon).toHaveClass('lg:hidden');
   });
 
-  it('shows every destination directly in the bar on narrow screens', () => {
+  it('keeps every destination in the header bar from md up', () => {
     renderHeader('/tv');
     const nav = screen.getByRole('navigation', { name: strings.nav.primary });
 
-    expect(nav).not.toHaveClass('hidden');
+    expect(nav).toHaveClass('hidden');
+    expect(nav).toHaveClass('md:block');
     for (const item of primaryNav()) {
       expect(within(nav).getByRole('link', { name: item.label })).toBeInTheDocument();
     }

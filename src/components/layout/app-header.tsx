@@ -86,7 +86,7 @@ export function AppHeader(): React.JSX.Element {
 
           <nav
             aria-label={strings.nav.primary}
-            className="col-start-2 min-w-0 max-w-full justify-self-center"
+            className="col-start-2 hidden min-w-0 max-w-full justify-self-center md:block"
           >
             <div className="no-scrollbar max-w-full overflow-x-auto rounded-full border border-border bg-bg-raised/45 p-1">
               <div ref={navRef} className="relative flex items-center">

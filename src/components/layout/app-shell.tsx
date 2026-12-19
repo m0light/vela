@@ -5,6 +5,7 @@ import { useSettings } from '@/lib/settings/use-settings';
 import { strings } from '@/lib/strings';
 import { AppHeader } from './app-header';
 import { CommandPalette, ShortcutsDialog } from './command-palette';
+import { MobileNav } from './mobile-nav';
 import { PosterTransitionLayer } from '@/components/media/poster-transition';
 
 const scrollPositions = new Map<string, number>();
@@ -116,6 +117,7 @@ export function AppShell(): React.JSX.Element {
         >
           <Outlet />
         </main>
+        <MobileNav />
       </div>
       <CommandPalette />
       <ShortcutsDialog />

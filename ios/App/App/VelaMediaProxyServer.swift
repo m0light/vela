@@ -1,35 +1,14 @@
 import Darwin
 import Foundation
 
-/// Append-only file log in the app's Documents directory, pulled from the
-/// device with `pymobiledevice3 apps pull` while debugging. Never log URLs,
-/// tokens, credentials or subtitle contents.
+/// Debug-only log line. Release builds compile this away so diagnostics never
+/// add file I/O or leave a log behind. Never log URLs, tokens, credentials or
+/// subtitle contents.
 enum VelaDebugLog {
-    private static let queue = DispatchQueue(label: "app.vela.debug-log")
-    private static let fileURL: URL? = {
-        guard let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
-            return nil
-        }
-        let url = directory.appendingPathComponent("vela-debug.log")
-        if !FileManager.default.fileExists(atPath: url.path) {
-            FileManager.default.createFile(atPath: url.path, contents: nil)
-        }
-        return url
-    }()
-
     static func log(_ message: String) {
+        #if DEBUG
         NSLog("VELA %@", message)
-        queue.async {
-            guard let url = fileURL else { return }
-            let line = "\(Date().timeIntervalSince1970) \(message)\n"
-            guard let data = line.data(using: .utf8),
-                  let handle = try? FileHandle(forWritingTo: url) else {
-                return
-            }
-            defer { try? handle.close() }
-            _ = try? handle.seekToEnd()
-            try? handle.write(contentsOf: data)
-        }
+        #endif
     }
 }
 
