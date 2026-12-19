@@ -1,0 +1,53 @@
+name: iOS Build
+
+# Manual only: the private-repo free plan includes ~200 macOS minutes a month,
+# so builds are dispatched on demand instead of on every push/PR.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ios-ipa:
+    name: Unsigned IPA
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build renderer and sync iOS project
+        env:
+          VELA_TMDB_READ_TOKEN: ${{ secrets.VELA_TMDB_READ_TOKEN }}
+          VELA_TMDB_API_KEY: ${{ secrets.VELA_TMDB_API_KEY }}
+          VELA_OPENSUBTITLES_API_KEY: ${{ secrets.VELA_OPENSUBTITLES_API_KEY }}
+          VELA_WYZIE_API_KEY: ${{ secrets.VELA_WYZIE_API_KEY }}
+        run: node scripts/build-mobile.mjs ios
+
+      - name: Build unsigned IPA
+        run: bash scripts/build-ios-ipa.sh
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: vela-ios-unsigned-ipa
+          path: dist/vela-ios-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

@@ -20,6 +20,13 @@ const config: CapacitorConfig = {
     allowMixedContent: false,
     backgroundColor: '#0d0e10',
   },
+  ios: {
+    // The renderer lays out its own safe-area padding; letting the scroll view
+    // add its own inset would double it. Link previews and external navigation
+    // are developer-hostile in a shell, so they stay off.
+    contentInset: 'never',
+    allowLinkPreviews: false,
+  },
   server: {
     androidScheme: 'https',
   },
