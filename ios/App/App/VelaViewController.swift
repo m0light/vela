@@ -111,8 +111,19 @@ final class VelaViewController: CAPBridgeViewController {
 
     // MARK: - Fullscreen
 
-    override var prefersHomeIndicatorAutoHidden: Bool {
-        return fullscreenActive
+    // CAPBridgeViewController owns `prefersHomeIndicatorAutoHidden` (it reads
+    // Capacitor's SystemBars plugin), so this subclass cannot override it.
+    // Toggle both bars through the built-in SystemBars JS plugin instead; the
+    // status bar still flips immediately via the native setter.
+    private func setHomeIndicatorHidden(_ hidden: Bool) {
+        let method = hidden ? "hide" : "show"
+        let js = """
+        try {
+          var sb = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SystemBars;
+          if (sb && sb.\(method)) { sb.\(method)({ bar: 'NavigationBar' }); }
+        } catch (e) {}
+        """
+        bridge?.eval(js: js)
     }
 
     func setFullscreen(_ fullscreen: Bool) {
@@ -125,7 +136,7 @@ final class VelaViewController: CAPBridgeViewController {
 
         fullscreenActive = fullscreen
         setStatusBarVisible(!fullscreen)
-        setNeedsUpdateOfHomeIndicatorAutoHidden()
+        setHomeIndicatorHidden(fullscreen)
     }
 
     // MARK: - Orientation
