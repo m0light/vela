@@ -7,7 +7,7 @@
   "main": "dist-electron/main.cjs",
   "packageManager": "pnpm@11.5.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "vite",

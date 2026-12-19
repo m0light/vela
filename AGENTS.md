@@ -4,14 +4,16 @@ Vela is a local-first desktop media hub: React 19 + Vite renderer, Electron shel
 
 ## Commands
 
-- Node 22 (`.nvmrc`) and pnpm 11 (`packageManager`).
+- Node 24 (`.nvmrc`; Capacitor 9's CLI requires >=24) and pnpm 11 (`packageManager`).
 - `pnpm dev:web` — browser preview on `http://localhost:1420`; uses the in-memory repository, not SQLite. `pnpm dev` is the same command.
 - `pnpm dev:desktop` — full app: starts Vite, bundles `electron/` once, then launches Electron. There is no Electron watch, so restart after editing `electron/**`, a migration, or `.env`.
 - `pnpm check` — the full gate: renderer + Electron typecheck, ESLint (`--max-warnings=0`), then Vitest once.
 - `pnpm exec vitest run src/lib/playback/progress.test.ts` — one test file. `pnpm test` is watch mode; `pnpm test:run` runs the suite once.
 - `pnpm test:e2e` — Playwright against the browser preview (`pnpm dev:web`). It does not cover Electron IPC or native playback.
 - `pnpm build:desktop` — renderer build plus Electron bundle. Plain `pnpm build` does not build `electron/`; `pnpm package` adds electron-builder.
-- `pnpm mobile:sync` — renderer build with the mobile CSP and dev routes, then `cap sync android`. `pnpm mobile:android` also assembles `android/app/build/outputs/apk/debug/app-debug.apk`. `pnpm mobile:ios` exists once the iOS platform is added.
+- `pnpm mobile:sync` — renderer build with the mobile CSP and dev routes, then `cap sync android`. `pnpm mobile:android` also assembles `android/app/build/outputs/apk/debug/app-debug.apk`. `pnpm mobile:ios` builds the same renderer and runs `cap sync ios` (the Xcode build itself runs on the macOS GitHub Actions runner; see `docs/ios-install.md`).
+- iOS is built by the manual **iOS Build** workflow (`.github/workflows/ios.yml`): `pnpm install`, `node scripts/build-mobile.mjs ios`, `bash scripts/build-ios-ipa.sh`, upload `dist/vela-ios-unsigned.ipa` as artifact `vela-ios-unsigned-ipa`. The repo is public so standard macOS runners are free; keeping it private blocks macOS jobs without a payment method. Free Apple ID signing uses SideStore/Sideloadly per `docs/ios-install.md`; there is no Apple credential in CI.
+- Native iOS sources live in `ios/App/App/` (`VelaNativePlugin.swift` HTTP/SQLite/Keychain/app, `VelaPlayer.swift` + `VelaResourceLoader.swift` AVPlayer engine, `VelaViewController.swift` shell hardening/surface/orientation). They are outside `tsc`/ESLint like `android/`; Capacitor iOS is SPM (no CocoaPods).
 - Android builds need Java 21 and platform 37.2 (`android/variables.gradle` compiles against API 37). Install to a device with `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`; launch with `adb shell am start -n app.vela.mobile/.MainActivity`.
 - `pnpm format` / `pnpm format:check`; there is no lint autofix script.
 - `#/dev/providers` (mobile builds and `pnpm dev:web`) resolves every provider and probes its playlist, variant, segment and AES key with and without the provider referer. It is the device acceptance gate from `MOBILE_PLATFORM_PLAN.md`.
