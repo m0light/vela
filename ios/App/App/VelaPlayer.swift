@@ -154,6 +154,8 @@ final class VelaPlayer: NSObject {
         if format.lowercased() == "dash" || originalURL.pathExtension.lowercased() == "mpd" {
             throw VelaPlayer.playerError("DASH playback is not supported")
         }
+        let treatsAsHLS = format.lowercased() == "hls"
+            || originalURL.pathExtension.lowercased() == "m3u8"
         let remainder = stream.dropFirst("https://".count)
         guard let customURL = URL(string: "\(VelaResourceLoader.scheme)://\(remainder)") else {
             throw VelaPlayer.playerError("Invalid stream URL")
@@ -166,7 +168,8 @@ final class VelaPlayer: NSObject {
 
         let loader = VelaResourceLoader(
             defaultHeaders: VelaPlayer.sanitizedHeaders(headers),
-            rules: headerRules
+            rules: headerRules,
+            isHLS: treatsAsHLS
         )
         self.loader = loader
         loader.onLevels = { [weak self] newLevels in
@@ -853,6 +856,11 @@ final class VelaPlayer: NSObject {
         guard player != nil, !didEmitFailure else { return }
         didEmitFailure = true
         player?.pause()
+        let nsError = error as NSError?
+        let underlying = nsError?.userInfo[NSUnderlyingErrorKey] as? NSError
+        NSLog(
+            "VelaPlayer failed domain=\(nsError?.domain ?? "none") code=\(nsError?.code ?? 0) underlying=\(underlying?.code ?? 0)"
+        )
         let message = error?.localizedDescription ?? "Playback failed"
         send([
             "type": "error",

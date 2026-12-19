@@ -21,6 +21,7 @@
 		A1B2C3D4E5F6071829400002 /* VelaPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829300002 /* VelaPlayer.swift */; };
 		A1B2C3D4E5F6071829400003 /* VelaResourceLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829300003 /* VelaResourceLoader.swift */; };
 		A1B2C3D4E5F6071829400004 /* VelaViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829300004 /* VelaViewController.swift */; };
+		A1B2C3D4E5F6071829400005 /* VelaMediaProxyServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829300005 /* VelaMediaProxyServer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -39,6 +40,7 @@
 		A1B2C3D4E5F6071829300002 /* VelaPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelaPlayer.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6071829300003 /* VelaResourceLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelaResourceLoader.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6071829300004 /* VelaViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelaViewController.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6071829300005 /* VelaMediaProxyServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelaMediaProxyServer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,6 +79,7 @@
 				A1B2C3D4E5F6071829300001 /* VelaNativePlugin.swift */,
 				A1B2C3D4E5F6071829300002 /* VelaPlayer.swift */,
 				A1B2C3D4E5F6071829300003 /* VelaResourceLoader.swift */,
+				A1B2C3D4E5F6071829300005 /* VelaMediaProxyServer.swift */,
 				9575E844302683A6004C1ED7 /* App.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -177,6 +180,7 @@
 				A1B2C3D4E5F6071829400001 /* VelaNativePlugin.swift in Sources */,
 				A1B2C3D4E5F6071829400002 /* VelaPlayer.swift in Sources */,
 				A1B2C3D4E5F6071829400003 /* VelaResourceLoader.swift in Sources */,
+				A1B2C3D4E5F6071829400005 /* VelaMediaProxyServer.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

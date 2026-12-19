@@ -49,26 +49,48 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
     private let queue = DispatchQueue(label: "app.vela.resource-loader")
     private let defaultHeaders: [String: String]
     private let rules: [ProviderHeaderRule]
+    private let isHLS: Bool
 
     private var active: [ObjectIdentifier: ActiveLoading] = [:]
     private var playlistCache: [String: PlaylistEntry] = [:]
     private var lastReportedLevels: [VelaLevel] = []
     private var didCancelAll = false
 
-    init(defaultHeaders: [String: String], rules: [ProviderHeaderRule]) {
-        self.defaultHeaders = VelaResourceLoader.sanitizeHeaders(defaultHeaders)
-        self.rules = rules.map { rule in
+    /// Playlist and key URLs discovered while parsing manifests. Everything
+    /// else on an HLS asset is a media segment (or init segment) and is
+    /// redirected to the loopback proxy: AVPlayer rejects data responses for
+    /// those with error -12881.
+    private var playlistURLs: Set<String> = []
+    private var keyURLs: Set<String> = []
+    private var seededInitialURL = false
+    private var segmentProxy: VelaMediaProxyServer?
+    private var proxyBaseURL: URL?
+
+    init(defaultHeaders: [String: String], rules: [ProviderHeaderRule], isHLS: Bool = false) {
+        let sanitizedDefaults = VelaResourceLoader.sanitizeHeaders(defaultHeaders)
+        let sanitizedRules = rules.map { rule in
             ProviderHeaderRule(
                 host: rule.host,
                 pathPrefix: rule.pathPrefix,
                 headers: VelaResourceLoader.sanitizeHeaders(rule.headers)
             )
         }
+        self.defaultHeaders = sanitizedDefaults
+        self.rules = sanitizedRules
+        self.isHLS = isHLS
         super.init()
         queue.setSpecific(key: VelaResourceLoader.queueKey, value: true)
+        if isHLS {
+            let proxy = VelaMediaProxyServer(defaultHeaders: sanitizedDefaults, rules: sanitizedRules)
+            if let baseURL = proxy.start() {
+                self.segmentProxy = proxy
+                self.proxyBaseURL = baseURL
+            }
+        }
     }
 
     deinit {
+        segmentProxy?.stop()
         for ctx in active.values {
             ctx.isCancelled = true
             ctx.isFinished = true
@@ -94,6 +116,9 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
                 ctx.isFinished = true
                 ctx.task?.cancel()
             }
+            self.segmentProxy?.stop()
+            self.segmentProxy = nil
+            self.proxyBaseURL = nil
         }
         if DispatchQueue.getSpecific(key: VelaResourceLoader.queueKey) == true {
             work()
@@ -142,21 +167,69 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
             loadingRequest.finishLoading()
             return
         }
+
         let urlString = mapped.absoluteString
-        let isPlaylistURL = mapped.pathExtension.lowercased() == "m3u8"
-        if isPlaylistURL, let cached = playlistCache[urlString] {
-            VelaResourceLoader.fillAndRespond(entry: cached, to: loadingRequest)
-            loadingRequest.finishLoading()
+        if isHLS, !seededInitialURL {
+            // The stream URL can be extensionless and served with a generic
+            // content type; the HLS format makes it the top-level playlist.
+            seededInitialURL = true
+            playlistURLs.insert(urlString)
+        }
+
+        let isPlaylist = mapped.pathExtension.lowercased() == "m3u8" || playlistURLs.contains(urlString)
+        if isPlaylist {
+            if let cached = playlistCache[urlString] {
+                VelaResourceLoader.fillAndRespond(entry: cached, to: loadingRequest)
+                loadingRequest.finishLoading()
+                return
+            }
+        } else if isHLS, !keyURLs.contains(urlString) {
+            redirectToProxy(loadingRequest, upstream: mapped)
             return
         }
+
         let ctx = ActiveLoading(
             request: loadingRequest,
             url: mapped,
-            isPlaylist: isPlaylistURL,
+            isPlaylist: isPlaylist,
             rangeRequested: false
         )
         active[ObjectIdentifier(loadingRequest)] = ctx
         startTask(for: ctx)
+    }
+
+    /// HLS media segments must be loaded by AVFoundation itself. Hand it a 302
+    /// to our loopback proxy, which re-applies the provider headers; serving
+    /// segment bytes via the data request is rejected by AVPlayer.
+    private func redirectToProxy(
+        _ loadingRequest: AVAssetResourceLoadingRequest,
+        upstream: URL
+    ) {
+        guard let base = proxyBaseURL,
+              var components = URLComponents(url: base, resolvingAgainstBaseURL: false) else {
+            loadingRequest.finishLoading(
+                with: VelaResourceLoader.error("Media proxy is unavailable")
+            )
+            return
+        }
+        components.path = "/segment"
+        components.queryItems = [URLQueryItem(name: "u", value: upstream.absoluteString)]
+        guard let redirectURL = components.url else {
+            loadingRequest.finishLoading(with: VelaResourceLoader.error("Could not build proxy URL"))
+            return
+        }
+
+        let responseURL = loadingRequest.request.url ?? redirectURL
+        loadingRequest.redirect = URLRequest(url: redirectURL)
+        if let response = HTTPURLResponse(
+            url: responseURL,
+            statusCode: 302,
+            httpVersion: "HTTP/1.1",
+            headerFields: ["Location": redirectURL.absoluteString]
+        ) {
+            loadingRequest.response = response
+        }
+        loadingRequest.finishLoading()
     }
 
     private func startTask(for ctx: ActiveLoading) {
@@ -222,6 +295,7 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
                 return
             }
             ctx.isPlaylist = true
+            playlistURLs.insert(ctx.url.absoluteString)
             ctx.playlistContentType = VelaResourceLoader.playlistContentType(from: response.mimeType)
             ctx.playlistBody = Data()
             return
@@ -258,6 +332,7 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
         let request = ctx.request
         let key = ObjectIdentifier(request)
         ctx.isFinished = true
+        playlistURLs.insert(ctx.url.absoluteString)
         active.removeValue(forKey: key)
         ctx.task?.cancel()
         let replacement = ActiveLoading(
@@ -326,6 +401,8 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
     }
 
     private func finalizePlaylist(_ ctx: ActiveLoading) {
+        registerPlaylistResources(ctx.playlistBody, baseURL: ctx.url)
+        playlistURLs.insert(ctx.url.absoluteString)
         let rewritten = VelaResourceLoader.rewritePlaylist(ctx.playlistBody)
         let contentType = ctx.playlistContentType ?? VelaResourceLoader.playlistFallbackContentType
         let entry = PlaylistEntry(data: rewritten, contentType: contentType)
@@ -333,6 +410,74 @@ final class VelaResourceLoader: NSObject, AVAssetResourceLoaderDelegate {
         reportLevelsIfMaster(rewritten)
         VelaResourceLoader.fillAndRespond(entry: entry, to: ctx.request)
         finish(ctx)
+    }
+
+    /// Records which URLs in a playlist are nested playlists or encryption
+    /// keys. Everything else in an HLS manifest is a segment and takes the
+    /// redirect path to the local proxy.
+    private func registerPlaylistResources(_ data: Data, baseURL: URL) {
+        guard let text = String(data: data, encoding: .utf8) else { return }
+        let isMaster = text.contains("#EXT-X-STREAM-INF")
+        for rawLine in text.components(separatedBy: .newlines) {
+            let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
+            if line.isEmpty { continue }
+
+            if line.hasPrefix("#") {
+                let upper = line.uppercased()
+                let uris = VelaResourceLoader.extractURIs(line)
+                guard !uris.isEmpty else { continue }
+                for uri in uris {
+                    guard let resolved = VelaResourceLoader.resolveHTTPS(uri, against: baseURL) else {
+                        continue
+                    }
+                    if upper.hasPrefix("#EXT-X-KEY") || upper.hasPrefix("#EXT-X-SESSION-KEY") {
+                        keyURLs.insert(resolved)
+                    } else if upper.hasPrefix("#EXT-X-MEDIA")
+                        || upper.hasPrefix("#EXT-X-I-FRAME-STREAM-INF")
+                        || upper.hasPrefix("#EXT-X-RENDITION-REPORT")
+                        || upper.hasPrefix("#EXT-X-IMAGE-STREAM-INF") {
+                        playlistURLs.insert(resolved)
+                    }
+                }
+                continue
+            }
+
+            guard isMaster,
+                  let resolved = VelaResourceLoader.resolveHTTPS(line, against: baseURL) else {
+                continue
+            }
+            playlistURLs.insert(resolved)
+        }
+    }
+
+    private static func extractURIs(_ line: String) -> [String] {
+        var results: [String] = []
+        var searchStart = line.startIndex
+        while searchStart < line.endIndex,
+              let match = line.range(
+                  of: "URI=\"",
+                  options: [.caseInsensitive],
+                  range: searchStart..<line.endIndex
+              ) {
+            let valueStart = match.upperBound
+            guard let end = line[valueStart...].firstIndex(of: "\"") else { break }
+            let value = String(line[valueStart..<end])
+            if !value.isEmpty {
+                results.append(value)
+            }
+            searchStart = line.index(after: end)
+        }
+        return results
+    }
+
+    private static func resolveHTTPS(_ raw: String, against baseURL: URL) -> String? {
+        guard let url = URL(string: raw, relativeTo: baseURL)?.absoluteURL,
+              url.scheme?.lowercased() == "https",
+              let host = url.host,
+              !host.isEmpty else {
+            return nil
+        }
+        return url.absoluteString
     }
 
     private func reportLevelsIfMaster(_ data: Data) {
